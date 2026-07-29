@@ -1,0 +1,102 @@
+/* =========================
+   MindBook Global Styles
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    padding-bottom: 100px;
+}
+
+.header {
+    text-align: center;
+    padding: 25px;
+}
+
+.logo {
+    font-size: 45px;
+    color: #FFD700;
+    font-weight: bold;
+    text-shadow: 0 0 15px #FFD700;
+}
+
+.subtitle {
+    color: #bbb;
+    margin-top: 10px;
+}
+
+.card {
+    background: #111;
+    border: 1px solid #FFD700;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px;
+}
+
+.card h2 {
+    color: #FFD700;
+}
+
+button {
+    background: #FFD700;
+    color: #000;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+.search {
+    display: block;
+    margin: 20px auto;
+    width: 80%;
+    padding: 15px;
+    border-radius: 30px;
+    background: #111;
+    border: 1px solid #FFD700;
+    color: white;
+    font-size: 16px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.nav {
+    position: fixed;
+    bottom: 20px;
+    left: 5%;
+    width: 90%;
+    height: 85px;
+    background: #111;
+    border: 1px solid #FFD700;
+    border-radius: 25px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 0 15px #FFD700;
+}
+
+.nav div {
+    flex: 1;
+    text-align: center;
+    color: #FFD700;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav span {
+    display: block;
+    font-size: 32px;
+}
+
+.nav p {
+    margin-top: 5px;
+    font-size: 15px;
+}

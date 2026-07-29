@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MindBook Home</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#000;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+.header{
+    background:#111;
+    padding:20px;
+    text-align:center;
+    border-bottom:2px solid gold;
+}
+
+.header h1{
+    color:gold;
+    margin:0;
+}
+
+.header p{
+    margin-top:8px;
+}
+
+.card{
+    background:#111;
+    border:1px solid gold;
+    border-radius:15px;
+    margin:15px;
+    padding:15px;
+}
+
+.card h2{
+    color:gold;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border:none;
+    border-radius:25px;
+    background:gold;
+    color:black;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    margin:20px;
+    color:#aaa;
+}
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#111;
+  border-top:1px solid #333;
+  display:flex;
+  justify-content:space-around;
+  padding:12px 0;
+}
+
+.bottom-nav a{
+  color:#888;
+  text-decoration:none;
+  text-align:center;
+  font-size:14px;
+}
+
+.bottom-nav a.active{
+  color:gold;
+}
+
+body{
+  padding-bottom:80px;
+}.search-box{
+  padding:15px;
+}
+
+.search-box input{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:30px;
+  background:#222;
+  color:white;
+  font-size:16px;
+  box-sizing:border-box;
+}
+
+.search-box input::placeholder{
+  color:#aaa;
+}.course-card{
+  background:#1b1b1b;
+  border:1px solid gold;
+  border-radius:15px;
+  padding:15px;
+  margin:15px;
+}
+
+.course-card h3{
+  color:gold;
+  margin:0;
+}
+
+.course-card p{
+  color:white;
+  margin:8px 0;
+}
+
+.course-card small{
+  color:#bbb;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>🧠📖 MindBook</h1>
+<p>Welcome, Bekalu!</p>
+</div>
+<div class="search-box">
+  <input type="text" placeholder="🔍 Search courses...">
+</div>
+<div class="card">
+<h2>📚 Continue Learning</h2>
+<div class="course-card">
+  <h3>💻 Programming</h3>
+  <p>Learn Flutter from Zero</p>
+  <small>⭐ 4.9 • 120 Lessons</small>
+</div>
+
+<div class="course-card">
+  <h3>🤖 Artificial Intelligence</h3>
+  <p>Build AI Projects</p>
+  <small>⭐ 4.8 • 95 Lessons</small>
+</div>
+
+<div class="course-card">
+  <h3>🛡 Cyber Security</h3>
+  <p>Ethical Hacking Basics</p>
+  <small>⭐ 4.9 • 110 Lessons</small>
+</div>
+<button>💻 Programming</button>
+<button>🤖 Artificial Intelligence</button>
+<button>🔐 Cyber Security</button>
+<button>🌍 English</button>
+<button>📈 Business</button>
+<button>💰 Financial Literacy</button>
+</div>
+
+<div class="card">
+<h2>📊 Progress</h2>
+
+<p>Daily Goal: 30 Minutes</p>
+<p>Completed: 12%</p>
+
+</div>
+
+<div class="footer">
+Build Your Mind. Build Your Future.
+</div>
+<nav class="bottom-nav">
+  <a href="#" class="active">🏠<br>Home</a>
+  <a href="#">📚<br>Library</a>
+  <a href="#">🎯<br>Goals</a>
+  <a href="#">👤<br>Profile</a>
+</nav>
+</body>
+</html>

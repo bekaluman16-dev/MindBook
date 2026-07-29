@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MindBook</title>
+
+<style>
+
+body {
+    margin: 0;
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding-bottom: 90px;
+}
+
+.header {
+    text-align: center;
+    padding: 25px;
+}
+
+.logo {
+    color: #FFD700;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 18px;
+}
+
+.search {
+    display: block;
+    margin: 10px auto;
+    width: 80%;
+    padding: 15px;
+    border-radius: 30px;
+    background: #111;
+    border: 1px solid #FFD700;
+    color: white;
+    font-size: 16px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #FFD700;
+}
+
+button {
+    background: #FFD700;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+
+/* Bottom Navigation */
+
+.nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    background: #111;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #FFD700;
+}
+
+.nav div {
+    flex: 1;
+    text-align: center;
+    color: #FFD700;
+    font-size: 14px;
+}
+
+.nav span {
+    display: block;
+    font-size: 28px;
+}
+
+.nav p {
+    margin: 3px 0;
+}
+
+
+</style>
+
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">📖 MindBook</div>
+    <p class="subtitle">Build Your Mind. Build Your Future.</p>
+</div>
+
+<input class="search" placeholder="Search knowledge...">
+
+<div class="container">
+
+<div class="card">
+<h2>💻 Programming</h2>
+<p>Learn coding and build technology.</p>
+<button>Explore</button>
+</div>
+
+<div class="card">
+<h2>🤖 Artificial Intelligence</h2>
+<p>Understand AI and the future.</p>
+<button>Explore</button>
+</div>
+
+<div class="card">
+<h2>🔐 Cyber Security</h2>
+<p>Learn ethical hacking and protect systems.</p>
+<button>Explore</button>
+</div>
+
+<div class="card">
+<h2>📈 Business & Finance</h2>
+<p>Develop skills for financial freedom.</p>
+<button>Explore</button>
+</div>
+<div class="nav">
+    <div>
+        <span>🏠</span>
+        <p>Home</p>
+    </div>
+
+    <div>
+        <span>📚</span>
+        <p>Books</p>
+    </div>
+
+    <div>
+        <span>🎯</span>
+        <p>Goals</p>
+    </div>
+
+    <div>
+        <span>👤</span>
+        <p>Profile</p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title>MindBook Books</title>
+
+<style>
+body {
+    background:#000;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding:30px;
+}
+
+h1 {
+    color:#FFD700;
+    font-size:40px;
+}
+
+.card {
+    background:#111;
+    border:1px solid #FFD700;
+    border-radius:20px;
+    padding:20px;
+    margin:20px;
+}
+
+.nav {
+    position: fixed;
+    bottom: 20px;
+    left: 5%;
+    width: 90%;
+    height: 85px;
+    background:#111;
+    border:1px solid #FFD700;
+    border-radius:25px;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.nav div {
+    flex:1;
+    text-align:center;
+    color:#FFD700;
+    font-weight:bold;
+}
+
+.nav span {
+    font-size:32px;
+}
+
+.nav p {
+    margin:3px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📚 Books</h1>
+
+<div class="card">
+<h2>Atomic Habits</h2>
+<p>Build better habits and improve your life.</p>
+</div>
+
+<div class="card">
+<h2>Psychology of Money</h2>
+<p>Understand money and human behavior.</p>
+</div>
+
+<div class="card">
+<h2>Rich Dad Poor Dad</h2>
+<p>Learn financial mindset.</p>
+</div>
+
+<div class="nav">
+
+<div onclick="location.href='index.html'">
+<span>🏠</span>
+<p>Home</p>
+</div>
+
+<div onclick="location.href='books.html'">
+<span>📚</span>
+<p>Books</p>
+</div>
+
+<div onclick="location.href='goals.html'">
+<span>🎯</span>
+<p>Goals</p>
+</div>
+
+<div onclick="location.href='profile.html'">
+<span>👤</span>
+<p>Profile</p>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title>MindBook Goals</title>
+
+<style>
+
+body {
+    background:#000;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding:30px;
+}
+
+h1 {
+    color:#FFD700;
+    font-size:40px;
+}
+
+.goal {
+    background:#111;
+    border:1px solid #FFD700;
+    border-radius:20px;
+    padding:20px;
+    margin:20px;
+}
+
+.progress {
+    background:#333;
+    height:15px;
+    border-radius:20px;
+}
+
+.bar {
+    background:#FFD700;
+    height:15px;
+    width:60%;
+    border-radius:20px;
+}
+
+.nav {
+    position: fixed;
+    bottom: 20px;
+    left: 5%;
+    width: 90%;
+    height: 85px;
+    background:#111;
+    border:1px solid #FFD700;
+    border-radius:25px;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.nav div {
+    flex:1;
+    text-align:center;
+    color:#FFD700;
+    font-weight:bold;
+}
+
+.nav span {
+    font-size:32px;
+}
+
+.nav p {
+    margin:3px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎯 My Goals</h1>
+
+<div class="goal">
+<h2>💻 Learn Programming</h2>
+<p>Progress: 60%</p>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+</div>
+
+
+<div class="goal">
+<h2>🤖 Learn AI</h2>
+<p>Start building future technology.</p>
+</div>
+
+
+<div class="goal">
+<h2>📖 Read More Books</h2>
+<p>Grow your knowledge every day.</p>
+</div>
+<div class="nav">
+
+<div onclick="location.href='index.html'">
+<span>🏠</span>
+<p>Home</p>
+</div>
+
+<div onclick="location.href='books.html'">
+<span>📚</span>
+<p>Books</p>
+</div>
+
+<div onclick="location.href='goals.html'">
+<span>🎯</span>
+<p>Goals</p>
+</div>
+
+<div onclick="location.href='profile.html'">
+<span>👤</span>
+<p>Profile</p>
+</div>
+
+</div>
+
+</body>
+</html>
