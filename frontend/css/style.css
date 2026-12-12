@@ -1,6 +1,5 @@
-/* =========================
-   MindBook Global Styles
-========================= */
+
+/* MindBook Responsive Design */
 
 * {
     margin: 0;
@@ -8,85 +7,108 @@
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
 body {
-    background: #000;
+    width: 100%;
+    min-height: 100vh;
+    background: #050505;
     color: #fff;
     font-family: Arial, sans-serif;
-    padding-bottom: 120px;
+    padding-bottom: 110px;
+    overflow-x: hidden;
 }
 
 /* Header */
 
 .header {
+    width: 100%;
     text-align: center;
-    padding: 35px 20px;
+    padding: 28px 16px;
+}
+
+.logo-image {
+    display: block;
+    width: min(100%, 300px);
+    height: auto;
+    margin: 0 auto 12px;
+    object-fit: contain;
 }
 
 .logo {
-    font-size: 50px;
+    font-size: clamp(30px, 8vw, 50px);
     color: #FFD700;
     font-weight: bold;
-    text-shadow: 0 0 20px #FFD700;
+    text-shadow: 0 0 15px #FFD700;
 }
 
 .welcome {
     margin-top: 15px;
-    font-size: 28px;
+    font-size: clamp(20px, 5vw, 28px);
 }
 
 .subtitle {
     color: #bbb;
-    margin-top: 12px;
-    font-size: 18px;
+    margin-top: 10px;
+    font-size: 15px;
 }
 
 .quote {
-    margin-top: 20px;
+    margin-top: 18px;
     color: #FFD700;
     font-style: italic;
+    font-size: 13px;
 }
-
 
 /* Search */
 
 .search {
     display: block;
-    margin: 20px auto;
-    width: 85%;
-    padding: 18px;
-    border-radius: 35px;
+    width: calc(100% - 32px);
+    max-width: 600px;
+    margin: 16px auto 24px;
+    padding: 15px 18px;
+    border-radius: 30px;
     background: #111;
     border: 1px solid #FFD700;
     color: white;
-    font-size: 17px;
+    font-size: 16px;
 }
-
 
 /* Learning Cards */
 
 .container {
-    padding: 10px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 16px;
 }
 
 .card {
+    width: 100%;
     background: #111;
     border: 1px solid #FFD700;
-    border-radius: 25px;
-    padding: 25px;
-    margin: 20px;
-    box-shadow: 0 0 12px rgba(255,215,0,0.3);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 0 0 18px;
+    box-shadow: 0 0 12px rgba(255,215,0,0.2);
 }
 
 .card h2 {
     color: #FFD700;
     margin-bottom: 12px;
+    font-size: 20px;
 }
 
 .card p {
     color: #ccc;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.5;
 }
-
 
 /* Buttons */
 
@@ -94,43 +116,67 @@ button {
     background: #FFD700;
     color: #000;
     border: none;
-    padding: 16px 40px;
+    padding: 13px 28px;
     border-radius: 30px;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
 }
-
 
 /* Bottom Navigation */
 
 .nav {
     position: fixed;
-    bottom: 20px;
-    left: 5%;
-    width: 90%;
-    height: 90px;
+    z-index: 1000;
+    bottom: 12px;
+    left: 3%;
+    width: 94%;
+    min-height: 68px;
     background: #111;
     border: 1px solid #FFD700;
-    border-radius: 30px;
+    border-radius: 22px;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    box-shadow: 0 0 20px #FFD700;
+    box-shadow: 0 0 14px rgba(255,215,0,0.35);
+    padding: 8px 4px;
 }
 
-.nav div {
+.nav a {
     flex: 1;
     text-align: center;
     color: #FFD700;
+    text-decoration: none;
 }
 
 .nav span {
     display: block;
-    font-size: 34px;
+    font-size: 24px;
 }
 
 .nav p {
-    margin-top: 5px;
-    font-size: 15px;
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+/* Empty search result */
+
+#noResults {
+    color: #ccc;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Larger screens */
+
+@media (min-width: 700px) {
+    .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .card {
+        margin: 0;
+    }
 }
