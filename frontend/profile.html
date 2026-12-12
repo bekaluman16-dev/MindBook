@@ -1,148 +1,206 @@
-<!DOCTYPE html>
-<html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<title>MindBook Profile</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>MindBook | Profile</title>
 <style>
-
-body {
-    background:#000;
-    color:white;
-    font-family:Arial;
-    text-align:center;
-    padding:30px;
-}
-
-h1 {
-    color:#FFD700;
-    font-size:40px;
-}
-
-.profile {
-    background:#111;
-    border:1px solid #FFD700;
-    border-radius:25px;
-    padding:25px;
-    margin:20px auto;
-    max-width:350px;
-}
-
-.avatar {
-    font-size:70px;
-}
-
-.info {
-    background:#111;
-    border-radius:20px;
-    padding:20px;
-    margin:15px;
-}
-
-button {
-    background:#FFD700;
-    border:none;
-    padding:15px 30px;
-    border-radius:30px;
-    font-weight:bold;
-}
-
-.nav {
-    position: fixed;
-    bottom: 20px;
-    left: 5%;
-    width: 90%;
-    height: 85px;
-    background:#111;
-    border:1px solid #FFD700;
-    border-radius:25px;
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-}
-
-.nav div {
-    flex:1;
-    text-align:center;
-    color:#FFD700;
-    font-weight:bold;
-}
-
-.nav span {
-    font-size:32px;
-}
-
-.nav p {
-    margin:3px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;padding:20px 14px 110px;line-height:1.6}
+.container{max-width:750px;margin:auto}
+header{text-align:center;padding:20px}
+h1,h2,h3{color:#FFD700}
+.panel{background:#111;border:1px solid #383838;border-radius:16px;padding:20px;margin:15px 0}
+.profile{text-align:center;border-color:#806900}
+.avatar{font-size:75px}
+.name{font-size:25px;font-weight:bold}
+.level{color:#FFD700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#191919;padding:15px;border-radius:12px;text-align:center}
+.stat strong{display:block;color:#FFD700;font-size:25px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#1a1a1a;color:white;border:1px solid #555;border-radius:9px;font:inherit}
+button{background:#FFD700;color:#050505;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+button.secondary{background:#252525;color:#FFD700;border:1px solid #555}
+.muted{color:#aaa;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.academy{padding:10px 0;border-bottom:1px solid #333}
+.academy:last-child{border:0}
+.nav{position:fixed;bottom:10px;left:4%;width:92%;height:70px;background:#111;border:1px solid #665500;border-radius:18px;display:flex;justify-content:space-around;align-items:center;z-index:5}
+.nav a{flex:1;text-align:center;text-decoration:none;color:#FFD700;font-size:12px;font-weight:bold}
+.nav span{display:block;font-size:22px}
+.hidden{display:none}
 </style>
-
 </head>
-
-
 <body>
+<div class="container">
+<header>
+<div style="color:#FFD700;font-weight:bold">MINDBOOK</div>
+<h1>👤 My Profile</h1>
+<p class="muted">Your learning journey, all in one place.</p>
+</header>
 
-<h1>👤 Profile</h1>
+<section class="panel profile">
+<div class="avatar" id="avatarDisplay">👨‍💻</div>
+<div class="name" id="nameDisplay">MindBook Learner</div>
+<p class="level" id="bioDisplay">Building knowledge every day 🚀</p>
+<p class="muted">MINDBOOK MEMBER</p>
+<button onclick="showEditor()">Edit Profile</button>
+</section>
 
+<section class="panel hidden" id="editor">
+<h2>Edit Your Profile</h2>
+<label for="nameInput">Your Name</label>
+<input id="nameInput" maxlength="35" placeholder="Enter your name">
+<label for="bioInput">Your Bio</label>
+<textarea id="bioInput" maxlength="120" rows="3" placeholder="Tell us about yourself"></textarea>
+<label for="avatarInput">Choose Avatar</label>
+<select id="avatarInput">
+<option value="👨‍💻">👨‍💻 Developer</option>
+<option value="🧑‍🎓">🧑‍🎓 Student</option>
+<option value="👩‍💻">👩‍💻 Creator</option>
+<option value="🧠">🧠 Thinker</option>
+<option value="🚀">🚀 Dreamer</option>
+<option value="📚">📚 Reader</option>
+</select>
+<div class="row">
+<button onclick="saveProfile()">Save Profile</button>
+<button class="secondary" onclick="hideEditor()">Cancel</button>
+</div>
+<p class="muted" id="saveMessage"></p>
+</section>
 
-<div class="profile">
+<section class="panel">
+<h2>📊 My Learning Statistics</h2>
+<div class="stats">
+<div class="stat"><strong id="bookCount">0</strong>Books Completed</div>
+<div class="stat"><strong id="goalCount">0</strong>Goals Completed</div>
+<div class="stat"><strong id="activeGoals">0</strong>Active Goals</div>
+<div class="stat"><strong id="academyCount">0</strong>Academies Started</div>
+</div>
+</section>
 
-<div class="avatar">
-👨‍💻
+<section class="panel">
+<h2>🎓 My Academies</h2>
+<div id="academyList"></div>
+<p class="muted">Academy activity is detected from progress saved in this browser.</p>
+</section>
+
+<section class="panel">
+<h2>🌟 My Journey</h2>
+<p id="journeyText">Your learning journey starts here. Explore an academy, read a book and set your goals.</p>
+</section>
+
+<section class="panel">
+<h2>🔒 Your Data</h2>
+<p class="muted">Your profile and learning statistics are currently stored in this browser on this device. They are not yet synchronized across accounts or devices.</p>
+</section>
 </div>
 
-<h2>Mind Builder</h2>
+<nav class="nav">
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="books.html"><span>📚</span>Books</a>
+<a href="goals.html"><span>🎯</span>Goals</a>
+<a href="profile.html"><span>👤</span>Profile</a>
+</nav>
 
-<p>Level 1 Beginner</p>
+<script>
+const PROFILE_KEY="mindbook_profile_v1";
+let profile={name:"MindBook Learner",bio:"Building knowledge every day 🚀",avatar:"👨‍💻"};
 
-</div>
+try{
+const saved=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null");
+if(saved&&typeof saved==="object")profile={...profile,...saved};
+}catch(e){}
 
+function renderProfile(){
+document.getElementById("nameDisplay").textContent=profile.name;
+document.getElementById("bioDisplay").textContent=profile.bio;
+document.getElementById("avatarDisplay").textContent=profile.avatar;
+}
 
+function showEditor(){
+document.getElementById("editor").classList.remove("hidden");
+document.getElementById("nameInput").value=profile.name;
+document.getElementById("bioInput").value=profile.bio;
+document.getElementById("avatarInput").value=profile.avatar;
+}
+function hideEditor(){
+document.getElementById("editor").classList.add("hidden");
+}
+function saveProfile(){
+const name=document.getElementById("nameInput").value.trim();
+if(!name){alert("Please enter your name.");return;}
+profile={
+name,
+bio:document.getElementById("bioInput").value.trim()||"Building knowledge every day 🚀",
+avatar:document.getElementById("avatarInput").value
+};
+try{
+localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
+}catch(e){
+alert("Could not save your profile.");
+return;
+}
+renderProfile();
+document.getElementById("saveMessage").textContent="✓ Profile saved successfully!";
+hideEditor();
+}
 
-<div class="info">
+function readData(key){
+try{return JSON.parse(localStorage.getItem(key)||"null");}
+catch(e){return null;}
+}
 
-<h2>📚 Learning</h2>
+function updateStats(){
+const library=readData("mindbook_library_reader_v2")||{};
+const goals=readData("mindbook_goals_v2")||[];
+const completedBooks=Object.values(library).filter(x=>x&&x.status==="Completed").length;
+const completedGoals=Array.isArray(goals)?goals.filter(g=>Number(g.progress)>=Number(g.target)&&Number(g.target)>0).length:0;
+const activeGoals=Array.isArray(goals)?goals.filter(g=>Number(g.progress)<Number(g.target)).length:0;
 
-<p>Courses: 0</p>
+document.getElementById("bookCount").textContent=completedBooks;
+document.getElementById("goalCount").textContent=completedGoals;
+document.getElementById("activeGoals").textContent=activeGoals;
 
-<p>Books Read: 0</p>
+const academies=[
+{name:"Programming Academy",key:"mindbook_programming_academy_v1",url:"courses/programming.html"},
+{name:"AI Academy",key:"mindbook_ai_academy_v2",url:"courses/ai.html"},
+{name:"Cybersecurity Academy",key:"mindbook_cyber_academy_v2",url:"courses/cybersecurity.html"},
+{name:"English Academy",key:"mindbook_english_v3",url:"english.html"}
+];
 
-<p>Skills: Starting 🚀</p>
+const started=academies.filter(a=>localStorage.getItem(a.key)!==null);
+document.getElementById("academyCount").textContent=started.length;
 
-</div>
+const list=document.getElementById("academyList");
+list.innerHTML="";
+academies.forEach(a=>{
+const active=localStorage.getItem(a.key)!==null;
+const item=document.createElement("div");
+item.className="academy row";
+const title=document.createElement("strong");
+title.textContent=a.name;
+const link=document.createElement("a");
+link.href=a.url;
+link.textContent=active?"Continue →":"Start →";
+link.style.color="#FFD700";
+link.style.textDecoration="none";
+item.append(title,link);
+list.appendChild(item);
+});
 
+let messages=[];
+if(completedBooks)messages.push("You have completed "+completedBooks+" book(s).");
+if(completedGoals)messages.push("You have achieved "+completedGoals+" goal(s).");
+if(started.length)messages.push("You have started "+started.length+" learning academies.");
+document.getElementById("journeyText").textContent=
+messages.length?messages.join(" "):"Your learning journey starts here. Explore an academy, read a book and set your goals.";
+}
 
-<button>
-Edit Profile
-</button>
-
-<div class="nav">
-
-<div onclick="location.href='index.html'">
-<span>🏠</span>
-<p>Home</p>
-</div>
-
-<div onclick="location.href='books.html'">
-<span>📚</span>
-<p>Books</p>
-</div>
-
-<div onclick="location.href='goals.html'">
-<span>🎯</span>
-<p>Goals</p>
-</div>
-
-<div onclick="location.href='profile.html'">
-<span>👤</span>
-<p>Profile</p>
-</div>
-
-</div>
-
+renderProfile();
+updateStats();
+</script>
 </body>
-
 </html>
