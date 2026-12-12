@@ -4,321 +4,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
 <title>Programming Academy | MindBook</title>
 <link rel="stylesheet" href="../css/style.css">
+
 <style>
-.lesson {
-  background:#111;
-  border:1px solid #444;
-  border-radius:18px;
-  padding:20px;
-  margin:16px 0;
-}
-.lesson h3,.lesson h4 {color:#FFD700;margin:12px 0;}
-.lesson p,.lesson li {color:#ddd;line-height:1.7;}
-.lesson pre {
-  background:#050505;
-  color:#FFD700;
-  padding:14px;
-  border-radius:10px;
-  overflow-x:auto;
-}
-.lesson summary {color:#FFD700;font-weight:bold;cursor:pointer;}
-.answer {
-  display:block;
-  background:#222;
-  padding:12px;
-  margin:10px 0;
-  border-radius:10px;
-  color:white;
-}
-.answer input {margin-right:8px;}
-.feedback {margin:12px 0;}
-.complete {margin-top:12px;}
-.progress-track {
-  height:12px;background:#333;border-radius:20px;overflow:hidden;
-  margin:12px 0;
-}
-.progress-fill {
-  height:100%;width:0;background:#FFD700;transition:width .3s;
-}
-.back-link {color:#FFD700;display:block;margin:18px;}
+*{box-sizing:border-box}
+body{background:#050505;color:#eee;font-family:Arial,sans-serif;line-height:1.7}
+.wrap{width:min(94%,850px);margin:auto;padding-bottom:35px}
+header{text-align:center;padding:28px 10px}
+.logo{color:#FFD700;font-size:25px;font-weight:bold}
+h1,h2,h3{color:#FFD700}
+.panel,.level,.lesson{background:#111;border:1px solid #333;border-radius:15px;padding:18px;margin:16px 0}
+.level{border-color:#555}
+.level.active{border-color:#FFD700}
+.level.locked{opacity:.55}
+.level button,.lesson button{background:#FFD700;color:#050505;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;margin:5px 3px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:12px;background:#333;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:#FFD700;transition:.3s}
+.lesson pre{background:#050505;color:#FFD700;padding:14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap}
+.lesson p,.lesson li{line-height:1.7}
+.lesson details summary{color:#FFD700;font-weight:bold;cursor:pointer}
+.option{display:block;background:#222;padding:11px;border-radius:9px;margin:8px 0;cursor:pointer}
+.option input{margin-right:8px}
+.feedback{font-weight:bold;min-height:24px}
+.small{color:#aaa;font-size:13px}
+.back{color:#FFD700}
+#lessonArea{display:none}
 </style>
 </head>
+
 <body>
+<div class="wrap">
 
-<a class="back-link" href="../index.html">← Back to MindBook</a>
-
-<header class="header">
-  <div class="logo">💻 Programming Academy</div>
-  <h2 class="welcome">Level 1: Programming Foundations</h2>
-  <p class="subtitle">Learn the fundamentals before writing real code.</p>
+<header>
+<div class="logo">💻 MINDBOOK</div>
+<h1>Programming Academy</h1>
+<p>From beginner to practical developer.</p>
 </header>
 
-<section class="card">
-  <h2>🎯 Your Level 1 Progress</h2>
-  <p id="progressText">0 of 5 lessons completed</p>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
+<section class="panel">
+<h2>Your Learning Progress</h2>
+<p id="overall">0 of 30 lessons completed</p>
+<div class="progress"><div class="bar" id="overallBar"></div></div>
+<p class="small">Complete lessons and pass quizzes to unlock the next level.</p>
 </section>
 
-<main class="container">
+<div id="levelList"></div>
 
-<!-- LESSON 1 -->
-<section class="lesson">
-<details open>
-<summary>📖 Lesson 1: What is Programming?</summary>
-<h3>What is programming?</h3>
-<p>Programming is writing instructions that tell a computer what to do.</p>
-<h4>Why do we use programming?</h4>
-<ul>
-<li>Build websites and applications.</li>
-<li>Automate repetitive tasks.</li>
-<li>Solve real-world problems.</li>
-<li>Create new technology.</li>
-</ul>
-<h4>Example</h4>
-<pre>console.log("Hello, MindBook!");</pre>
-<p>This JavaScript instruction displays a message.</p>
-<p>A programmer understands a problem, creates instructions, tests them and improves the solution.</p>
-<div class="quiz" data-id="1" data-correct="b">
-<h4>🧠 Knowledge Check</h4>
-<p>What is programming?</p>
-<label class="answer"><input type="radio" name="q1" value="a"> Playing games</label>
-<label class="answer"><input type="radio" name="q1" value="b"> Giving instructions to a computer</label>
-<label class="answer"><input type="radio" name="q1" value="c"> Buying a computer</label>
-<button onclick="checkQuiz(1)">Check Answer</button>
-<p class="feedback" id="feedback1"></p>
-<button class="complete" id="complete1" onclick="completeLesson(1)" disabled>Mark Complete</button>
+<section id="lessonArea" class="panel">
+<button onclick="showLevels()">← All Levels</button>
+<h2 id="levelTitle"></h2>
+<p id="levelDescription"></p>
+<p id="levelProgress"></p>
+<div class="progress"><div class="bar" id="levelBar"></div></div>
+<div id="lessons"></div>
+<p id="levelMessage"></p>
+</section>
+
+<section class="panel">
+<h2>🎯 The MindBook Developer Mission</h2>
+<p>Learn the concepts, write code, solve problems and build real projects. Your goal is not to memorize code. Your goal is to become a problem solver.</p>
+<a class="back" href="../index.html">← Back to MindBook Home</a>
+</section>
+
 </div>
-</details>
-</section>
-
-<!-- LESSON 2 -->
-<section class="lesson">
-<details>
-<summary>📖 Lesson 2: How Computers Work</summary>
-<h3>Understanding a computer</h3>
-<p>A computer is an electronic machine that receives data, processes it, stores information and produces output.</p>
-<h4>The four basic operations</h4>
-<ul>
-<li><b>Input:</b> Data entered into a computer, such as keyboard typing.</li>
-<li><b>Processing:</b> The computer works on the input.</li>
-<li><b>Storage:</b> Information is saved for later use.</li>
-<li><b>Output:</b> The result, such as text displayed on a screen.</li>
-</ul>
-<h4>Example: Using a calculator</h4>
-<pre>Input: 5 + 3
-Processing: Addition
-Output: 8</pre>
-<h4>Hardware and Software</h4>
-<p><b>Hardware</b> means physical computer components, such as the screen, keyboard and processor.</p>
-<p><b>Software</b> means programs and instructions that run on the hardware.</p>
-<p>The CPU (Central Processing Unit) executes instructions. RAM provides temporary working memory.</p>
-<div class="quiz" data-id="2" data-correct="c">
-<h4>🧠 Knowledge Check</h4>
-<p>Which component executes program instructions?</p>
-<label class="answer"><input type="radio" name="q2" value="a"> Keyboard</label>
-<label class="answer"><input type="radio" name="q2" value="b"> Monitor</label>
-<label class="answer"><input type="radio" name="q2" value="c"> CPU</label>
-<button onclick="checkQuiz(2)">Check Answer</button>
-<p class="feedback" id="feedback2"></p>
-<button class="complete" id="complete2" onclick="completeLesson(2)" disabled>Mark Complete</button>
-</div>
-</details>
-</section>
-
-<!-- LESSON 3 -->
-<section class="lesson">
-<details>
-<summary>📖 Lesson 3: Algorithms and Problem Solving</summary>
-<h3>What is an algorithm?</h3>
-<p>An algorithm is a clear sequence of steps used to solve a problem or complete a task.</p>
-<h4>Everyday example: Making tea</h4>
-<ol>
-<li>Boil water.</li>
-<li>Put tea in a cup.</li>
-<li>Pour hot water into the cup.</li>
-<li>Wait for it to brew.</li>
-<li>Serve the tea.</li>
-</ol>
-<p>That sequence is an algorithm because it describes how to achieve a result.</p>
-<h4>Programming example</h4>
-<pre>START
-  Read two numbers
-  Add the numbers
-  Display the result
-END</pre>
-<h4>Good algorithms</h4>
-<ul>
-<li>Have clear steps.</li>
-<li>Follow a logical order.</li>
-<li>Have a defined result.</li>
-<li>Avoid unnecessary steps.</li>
-</ul>
-<p>Problem solving starts by understanding the problem, dividing it into smaller parts, planning a solution and testing it.</p>
-<div class="quiz" data-id="3" data-correct="a">
-<h4>🧠 Knowledge Check</h4>
-<p>What is an algorithm?</p>
-<label class="answer"><input type="radio" name="q3" value="a"> A sequence of steps to solve a problem</label>
-<label class="answer"><input type="radio" name="q3" value="b"> A computer screen</label>
-<label class="answer"><input type="radio" name="q3" value="c"> A programming language only</label>
-<button onclick="checkQuiz(3)">Check Answer</button>
-<p class="feedback" id="feedback3"></p>
-<button class="complete" id="complete3" onclick="completeLesson(3)" disabled>Mark Complete</button>
-</div>
-</details>
-</section>
-
-<!-- LESSON 4 -->
-<section class="lesson">
-<details>
-<summary>📖 Lesson 4: Programming Languages</summary>
-<h3>What is a programming language?</h3>
-<p>A programming language is a formal language used to write instructions that a computer can execute.</p>
-<h4>Examples</h4>
-<ul>
-<li><b>JavaScript:</b> Commonly used for interactive websites and web applications.</li>
-<li><b>Python:</b> Used in automation, data science, AI and web development.</li>
-<li><b>Java:</b> Used in many enterprise and Android applications.</li>
-<li><b>C:</b> Used in systems programming and embedded development.</li>
-</ul>
-<h4>How does code run?</h4>
-<p>Computers ultimately execute machine instructions. Depending on the language, source code may be compiled, interpreted or processed using a combination of methods.</p>
-<h4>Example in JavaScript</h4>
-<pre>let name = "Bekalu";
-console.log(name);</pre>
-<p>This stores a name in a variable and displays it.</p>
-<div class="quiz" data-id="4" data-correct="b">
-<h4>🧠 Knowledge Check</h4>
-<p>Which language is widely used for interactive websites?</p>
-<label class="answer"><input type="radio" name="q4" value="a"> HTML only</label>
-<label class="answer"><input type="radio" name="q4" value="b"> JavaScript</label>
-<label class="answer"><input type="radio" name="q4" value="c"> SQL only</label>
-<button onclick="checkQuiz(4)">Check Answer</button>
-<p class="feedback" id="feedback4"></p>
-<button class="complete" id="complete4" onclick="completeLesson(4)" disabled>Mark Complete</button>
-</div>
-</details>
-</section>
-
-<!-- LESSON 5 -->
-<section class="lesson">
-<details>
-<summary>📖 Lesson 5: Your First JavaScript Program</summary>
-<h3>Meet JavaScript</h3>
-<p>JavaScript is a programming language that makes websites interactive. You can also use it outside browsers with environments such as Node.js.</p>
-<h4>Your first instruction</h4>
-<pre>console.log("Hello, World!");</pre>
-<p><code>console.log()</code> displays information in the developer console.</p>
-<h4>Variables</h4>
-<p>A variable stores a value that a program can use.</p>
-<pre>let age = 19;
-let name = "Bekalu";
-
-console.log(name);
-console.log(age);</pre>
-<h4>Practice challenge</h4>
-<p>Imagine you are building a learning app. Create a variable for the learner's name and display a welcome message.</p>
-<pre>let learner = "Mind Builder";
-console.log("Welcome " + learner);</pre>
-<p>Expected output:</p>
-<pre>Welcome Mind Builder</pre>
-<h4>Important</h4>
-<p>JavaScript is case-sensitive. That means <code>name</code> and <code>Name</code> are different identifiers.</p>
-<div class="quiz" data-id="5" data-correct="c">
-<h4>🧠 Knowledge Check</h4>
-<p>Which command displays a message in the JavaScript console?</p>
-<label class="answer"><input type="radio" name="q5" value="a"> print.screen()</label>
-<label class="answer"><input type="radio" name="q5" value="b"> show.message()</label>
-<label class="answer"><input type="radio" name="q5" value="c"> console.log()</label>
-<button onclick="checkQuiz(5)">Check Answer</button>
-<p class="feedback" id="feedback5"></p>
-<button class="complete" id="complete5" onclick="completeLesson(5)" disabled>Mark Complete</button>
-</div>
-</details>
-</section>
-
-<section class="card" id="levelResult">
-<h2>🏆 Level 1 Completion</h2>
-<p>Complete all five lessons and their quizzes to finish Programming Foundations.</p>
-<p id="levelMessage">Your journey starts here. Keep learning!</p>
-</section>
-
-</main>
 
 <script>
-const KEY = "mindbook_programming_level1";
-let passed = {};
+const KEY="mindbook_programming_academy_v1";
 
-function getCompleted() {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) || "[]");
-  } catch (error) {
-    return [];
-  }
+const levels=[
+{
+title:"Level 1 — Programming Foundations",
+desc:"Understand computers, programming logic and the foundations of coding.",
+lessons:[
+["What Is Programming?","Programming means writing instructions that a computer can execute. Programmers solve problems by breaking them into clear steps.","console.log('Hello, MindBook!');","Write down three problems that software could help solve.","What is programming?",["Giving instructions to a computer","Playing games","Buying hardware"],0],
+["How Computers Work","A computer receives input, processes data, stores information and produces output. Hardware is physical equipment. Software is the instructions that run on it.","Input → Processing → Output\nExample: 5 + 3 → Addition → 8","Identify one input and one output when using a calculator.","Which component executes program instructions?",["Monitor","CPU","Keyboard"],1],
+["Algorithms and Logic","An algorithm is a clear sequence of steps for solving a problem. Good algorithms have a logical order and a defined result.","START\nRead two numbers\nAdd the numbers\nDisplay result\nEND","Write an algorithm for logging into a website.","What is an algorithm?",["A computer screen","A sequence of steps to solve a problem","A programming language"],1],
+["Programming Languages","Programming languages let developers express instructions. JavaScript is common on websites, Python is used in automation and AI, and Java is used in many applications.","let name = 'Bekalu';\nconsole.log(name);","Research one programming language and write down what it is used for.","Which language is widely used for interactive websites?",["JavaScript","SQL only","HTML only"],0],
+["Your First Program","JavaScript can display information using console.log(). Variables store values. Strings contain text, while numbers represent numeric values.","let learner = 'Mind Builder';\nconsole.log('Welcome ' + learner);","Change the learner variable and create your own welcome message.","Which command displays a message in JavaScript?",["show.message()","print.screen()","console.log()"],2]
+]},
+{
+title:"Level 2 — HTML and CSS",
+desc:"Build web pages, structure content and design responsive interfaces.",
+lessons:[
+["How the Web Works","A browser requests a web page from a server. HTML provides structure, CSS controls appearance and JavaScript adds interaction.","Browser → Request → Server\nBrowser ← Response ← Server","Open a website and identify its visible heading, image and navigation.","What is HTML mainly used for?",["Page structure","Database storage","Network routing"],0],
+["HTML Structure","HTML uses elements and tags to describe content. A page normally contains a document declaration, html, head and body elements.","<!DOCTYPE html>\n<html>\n<head><title>My Page</title></head>\n<body><h1>Hello!</h1></body>\n</html>","Create a page containing a heading and two paragraphs.","Which tag creates the largest standard heading?",["<p>","<h1>","<img>"],1],
+["Links, Images and Forms","Links navigate between pages. Images display visual content. Forms collect information through inputs and buttons.","<a href='about.html'>About</a>\n<img src='photo.jpg' alt='Photo'>\n<input type='text' placeholder='Your name'>","Create a page with one link and one text input.","Which HTML element creates a link?",["<a>","<div>","<table>"],0],
+["CSS Styling","CSS controls colors, spacing, borders, typography and layout. Selectors target HTML elements and declarations apply styles.","body {\n  background: #050505;\n  color: white;\n}\nh1 { color: gold; }","Style a heading with a gold color and a dark page background.","What does CSS control?",["Database records","Visual appearance","Server passwords"],1],
+["Responsive Design","Responsive design makes pages usable on phones, tablets and computers. Flexible layouts and media queries adapt the interface to screen size.","@media (max-width:600px) {\n  .container {\n    padding: 12px;\n  }\n}","Design a simple card that fits a mobile screen.","What is the purpose of responsive design?",["Make websites adapt to screen sizes","Make text disappear","Disable mobile browsers"],0]
+]},
+{
+title:"Level 3 — JavaScript Programming",
+desc:"Learn variables, conditions, loops, functions and data structures.",
+lessons:[
+["Variables and Data Types","Variables store information. Use let for values that may change and const for values that should not be reassigned. Common types include strings, numbers and booleans.","const name = 'Bekalu';\nlet age = 19;\nlet active = true;","Create three variables for a learner's name, age and learning status.","Which keyword declares a variable that can be reassigned?",["const","let","fixed"],1],
+["Conditions","Conditional statements allow a program to make decisions. An if statement runs code when its condition is true. else handles another path.","let score = 80;\nif (score >= 50) {\n console.log('Pass');\n} else {\n console.log('Try again');\n}","Write a condition that checks whether someone is old enough to register.","Which keyword handles the alternative branch?",["else","repeat","return"],0],
+["Loops","Loops repeat instructions. A for loop is useful when you know how many repetitions are needed. A while loop repeats while a condition remains true.","for (let i = 1; i <= 5; i++) {\n console.log(i);\n}","Write a loop that displays numbers from 1 to 10.","Which loop is commonly used for a known number of repetitions?",["for","if","switch"],0],
+["Functions","Functions group reusable instructions. They can accept parameters and return results. This helps reduce repeated code.","function add(a, b) {\n return a + b;\n}\nconsole.log(add(4, 3));","Create a function that multiplies two numbers.","Which keyword returns a value from a function?",["break","return","const"],1],
+["Arrays and Objects","Arrays store ordered collections. Objects store related information using key-value pairs. Both help organize program data.","const skills = ['HTML','CSS','JavaScript'];\nconst learner = {name:'Bekalu', level:3};","Create an array of three skills and an object describing a learner.","Which structure stores values using named keys?",["Object","Loop","String"],0]
+]},
+{
+title:"Level 4 — DOM, APIs and Modern JavaScript",
+desc:"Build interactive websites and connect them to external services.",
+lessons:[
+["The Document Object Model","The DOM represents a web page as objects. JavaScript can select elements and change their content, attributes and styles.","const heading = document.querySelector('h1');\nheading.textContent = 'Welcome!';","Select a paragraph and change its text using JavaScript.","What does DOM stand for?",["Document Object Model","Data Output Method","Digital Object Machine"],0],
+["Events and Interaction","Events happen when users interact with a page. JavaScript can respond to clicks, typing, form submissions and other actions.","button.addEventListener('click', () => {\n alert('Button clicked!');\n});","Build a button that changes a heading when clicked.","Which event commonly represents a button press?",["click","paint","resize-only"],0],
+["Forms and Validation","Forms collect user input. Validation checks that data is present and correctly formatted before an application accepts it. Server-side validation is also necessary.","if (email.includes('@')) {\n console.log('Email format looks valid');\n} else {\n console.log('Check email');\n}","Create a registration form and check that required fields are filled.","Why validate user input?",["To check data before processing","To change screen brightness","To delete HTML"],0],
+["APIs and JSON","An API allows software systems to communicate. JSON is a common format for exchanging structured data. Fetch can request information from a server.","fetch('/api/courses')\n .then(response => response.json())\n .then(data => console.log(data));","Find a public API and identify one piece of information it returns.","What is JSON commonly used for?",["Data exchange","Image editing only","Styling text"],0],
+["Async JavaScript","Some tasks take time, such as network requests. Promises and async/await help manage asynchronous operations without blocking the entire application.","async function loadData() {\n const response = await fetch('/api/data');\n const data = await response.json();\n console.log(data);\n}","Explain why waiting for an API response is asynchronous.","Which keyword is used inside an async function to wait for a Promise?",["await","repeat","style"],0]
+]},
+{
+title:"Level 5 — Python, Backend and Databases",
+desc:"Understand server-side programming, data storage and application architecture.",
+lessons:[
+["Introduction to Python","Python is a general-purpose programming language used in automation, backend development, data analysis and AI. Its syntax is designed to be readable.","name = 'MindBook'\nprint('Welcome to', name)","Write a Python program that displays your name.","Which function displays output in Python?",["echo()","print()","show()"],1],
+["Python Logic and Functions","Python supports conditions, loops, lists, dictionaries and reusable functions. These tools help organize program logic.","def add(a, b):\n    return a + b\n\nprint(add(2, 3))","Write a Python function that checks whether a number is positive.","Which keyword defines a function in Python?",["function","def","make"],1],
+["Backend Development","A backend handles application logic, authentication, permissions and communication with databases. A frontend communicates with the backend through requests.","Browser → Backend → Database\nBrowser ← Backend ← Database","Draw the flow of a user logging into an application.","What is a backend responsible for?",["Server-side application logic","Only font colors","Phone screen brightness"],0],
+["Databases and SQL","Databases store information in an organized way. Relational databases use tables. SQL is used to query and manage relational data.","SELECT name, email\nFROM users\nWHERE active = true;","Design a simple users table with an ID, name and email.","Which SQL command retrieves records?",["SELECT","PAINT","DISPLAY"],0],
+["Authentication and Security","Authentication verifies identity. Authorization determines what an authenticated user is allowed to do. Passwords should be securely hashed, and sensitive data should not be exposed.","User → Login → Server verification\nServer → Session or token","Explain the difference between authentication and authorization.","What does authentication verify?",["A user's identity","A website's color","A database's size"],0]
+]},
+{
+title:"Level 6 — Professional Development and Projects",
+desc:"Use professional workflows, testing, deployment and project planning.",
+lessons:[
+["Git and Version Control","Git tracks changes to project files. Commits create checkpoints. Branches allow developers to work on changes separately before merging.","git init\ngit add .\ngit commit -m 'Initial project'","Create a project repository and write a meaningful commit message.","Which command records a checkpoint?",["git commit","git paint","git open"],0],
+["Debugging and Testing","Debugging means finding and fixing problems. Testing checks whether software behaves as expected. Read error messages and reproduce problems before changing code.","function divide(a,b) {\n if (b === 0) throw new Error('Cannot divide by zero');\n return a / b;\n}","Find a simple bug in a program and explain how you would fix it.","What is debugging?",["Finding and fixing errors","Deleting every file","Changing a logo"],0],
+["Web Performance and Accessibility","Good websites load efficiently and are usable by different people. Optimize images, reduce unnecessary scripts, use semantic HTML and provide text alternatives for images.","<img src='book.jpg' alt='Open book'>\n<button type='button'>Start learning</button>","Improve a page by adding descriptive image text and clear headings.","What does alt text provide?",["A text alternative for an image","A password","A database table"],0],
+["Deployment and Hosting","Deployment makes an application available to users. Static websites can be hosted on services such as GitHub Pages. Backend applications need an appropriate server or hosting platform.","Local project → Build → Hosting → Public website","Publish a small project and test its public link on your phone.","What does deployment mean?",["Making an application available to users","Deleting source code","Writing a quiz only"],0],
+["Build Your Final Project","Professional developers combine planning, design, coding, testing and improvement. A complete project should solve a real problem and be understandable to its users.","Plan → Design → Build → Test → Improve\n\nFinal project: Build a learning website with courses, quizzes and saved progress.","Create a small portfolio project and document what problem it solves.","What should guide a useful software project?",["A real user problem","Random code only","The number of colors"],0]
+]}
+];
+
+let progress={};
+let activeLevel=0;
+
+function loadProgress(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"{}");
+  if(saved && typeof saved==="object") progress=saved;
+ }catch(e){progress={};}
+ levels.forEach((level,i)=>{
+  if(!Array.isArray(progress[i])) progress[i]=[];
+  progress[i]=progress[i].filter(n=>Number.isInteger(n)&&n>=0&&n<5);
+ });
 }
 
-function updateProgress() {
-  const completed = getCompleted();
-  const count = completed.length;
-  document.getElementById("progressText").textContent =
-    count + " of 5 lessons completed";
-  document.getElementById("progressFill").style.width =
-    (count / 5 * 100) + "%";
-
-  completed.forEach(id => {
-    const button = document.getElementById("complete" + id);
-    if (button) {
-      button.disabled = true;
-      button.textContent = "✓ Completed";
-    }
-  });
-
-  document.getElementById("levelMessage").textContent =
-    count === 5
-      ? "🎉 Congratulations! You completed Level 1: Programming Foundations."
-      : "You have completed " + count + " out of 5 lessons. Keep going!";
+function saveProgress(){
+ try{localStorage.setItem(KEY,JSON.stringify(progress));}
+ catch(e){alert("Progress could not be saved. Check browser storage.");}
 }
 
-function checkQuiz(id) {
-  const quiz = document.querySelector('.quiz[data-id="' + id + '"]');
-  const selected = quiz.querySelector('input[name="q' + id + '"]:checked');
-  const feedback = document.getElementById("feedback" + id);
-
-  if (!selected) {
-    feedback.textContent = "Choose an answer first.";
-    feedback.style.color = "#FFD700";
-    return;
-  }
-
-  if (selected.value === quiz.dataset.correct) {
-    passed[id] = true;
-    feedback.textContent = "Correct! Excellent work. 🎉";
-    feedback.style.color = "#00dd88";
-    document.getElementById("complete" + id).disabled = false;
-  } else {
-    passed[id] = false;
-    feedback.textContent = "Not quite. Review the lesson and try again.";
-    feedback.style.color = "#ff7777";
-    document.getElementById("complete" + id).disabled = true;
-  }
+function completedCount(){
+ return levels.reduce((sum,level,i)=>sum+progress[i].length,0);
 }
 
-function completeLesson(id) {
-  if (!passed[id]) return;
-
-  const completed = getCompleted();
-  if (!completed.includes(id)) {
-    completed.push(id);
-    localStorage.setItem(KEY, JSON.stringify(completed));
-  }
-  updateProgress();
+function isUnlocked(index){
+ return index===0 || progress[index-1].length===5;
 }
 
-updateProgress();
+function renderLevels(){
+ document.getElementById("lessonArea").style.display="none";
+ const list=document.getElementById("levelList");
+ list.innerHTML="";
+ levels.forEach((level,i)=>{
+  const count=progress[i].length;
+  const unlocked=isUnlocked(i);
+  const section=document.createElement("section");
+  section.className="level "+(unlocked?"active":"locked");
+  section.innerHTML=`
+   <h2>${unlocked?"🔓":"🔒"} ${level.title}</h2>
+   <p>${level.desc}</p>
+   <p>${count} / 5 lessons completed</p>
+   <div class="progress"><div class="bar" style="width:${count*20}%"></div></div>
+   <button ${unlocked?"":"disabled"} onclick="openLevel(${i})">
+   ${count===5?"Review Level":unlocked?"Start / Continue":"Locked"}
+   </button>`;
+  list.appendChild(section);
+ });
+ const total=completedCount();
+ document.getElementById("overall").textContent=total+" of 30 lessons completed — "+Math.round(total/30*100)+"%";
+ document.getElementById("overallBar").style.width=(total/30*100)+"%";
+}
+
+function openLevel(index){
+ if(!isUnlocked(index))return;
+ activeLevel=index;
+ const level=levels[index];
+ document.getElementById("levelList").style.display="none";
+ document.getElementById("lessonArea").style.display="block";
+ document.getElementById("levelTitle").textContent=level.title;
+ document.getElementById("levelDescription").textContent=level.desc;
+ renderLessons();
+ window.scrollTo(0,0);
+}
+
+function renderLessons(){
+ const level=levels[activeLevel];
+ const done=progress[activeLevel];
+ document.getElementById("levelProgress").textContent=done.length+" of 5 lessons completed";
+ document.getElementById("levelBar").style.width=(done.length*20)+"%";
+ const area=document.getElementById("lessons");
+ area.innerHTML="";
+ level.lessons.forEach((lesson,i)=>{
+  const finished=done.includes(i);
+  const card=document.createElement("section");
+  card.className="lesson";
+  const options=lesson[5].map((option,j)=>`
+   <label class="option">
+   <input type="radio" name="answer${i}" value="${j}">
+   ${String.fromCharCode(65+j)}. ${option}
+   </label>`).join("");
+  card.innerHTML=`
+   <details ${i===0?"open":""}>
+    <summary>Lesson ${i+1}: ${lesson[0]} ${finished?"✓":""}</summary>
+    <p>${lesson[1]}</p>
+    <h3>Example</h3>
+    <pre>${lesson[2]}</pre>
+    <h3>Practical Challenge</h3>
+    <p>${lesson[3]}</p>
+    <h3>Knowledge Check</h3>
+    <p>${lesson[4]}</p>
+    ${options}
+    <p class="feedback" id="feedback${i}"></p>
+    <button onclick="checkAnswer(${i})">Check Answer</button>
+    <button id="finish${i}" onclick="completeLesson(${i})" ${finished?"disabled": "disabled"}>
+    ${finished?"✓ Completed":"Mark Lesson Complete"}
+    </button>
+   </details>`;
+  area.appendChild(card);
+  if(finished){
+   card.querySelectorAll('input').forEach(input=>input.disabled=true);
+  }
+ });
+ document.getElementById("levelMessage").textContent=
+  done.length===5?"🎉 Level completed! The next level is now unlocked.":"Pass each quiz and complete all five lessons to unlock the next level.";
+}
+
+function checkAnswer(index){
+ const lesson=levels[activeLevel].lessons[index];
+ const selected=document.querySelector('input[name="answer'+index+'"]:checked');
+ const feedback=document.getElementById("feedback"+index);
+ const finish=document.getElementById("finish"+index);
+ if(!selected){
+  feedback.textContent="Choose an answer first.";
+  feedback.style.color="#FFD700";
+  return;
+ }
+ if(Number(selected.value)===lesson[6]){
+  feedback.textContent="Correct! Excellent work.";
+  feedback.style.color="#00dd88";
+  finish.disabled=false;
+ }else{
+  feedback.textContent="Incorrect. Review the lesson and try again.";
+  feedback.style.color="#ff7777";
+  finish.disabled=true;
+ }
+}
+
+function completeLesson(index){
+ if(progress[activeLevel].includes(index))return;
+ progress[activeLevel].push(index);
+ progress[activeLevel].sort((a,b)=>a-b);
+ saveProgress();
+ renderLessons();
+ renderLevels();
+ document.getElementById("lessonArea").style.display="block";
+ document.getElementById("levelList").style.display="none";
+}
+
+function showLevels(){
+ renderLevels();
+ document.getElementById("levelList").style.display="block";
+ window.scrollTo(0,0);
+}
+
+loadProgress();
+renderLevels();
 </script>
-
 </body>
 </html>
