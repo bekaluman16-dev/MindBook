@@ -1,127 +1,253 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<title>MindBook Goals</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>MindBook | My Goals</title>
 <style>
-
-body {
-    background:#000;
-    color:white;
-    font-family:Arial;
-    text-align:center;
-    padding:30px;
-}
-
-h1 {
-    color:#FFD700;
-    font-size:40px;
-}
-
-.goal {
-    background:#111;
-    border:1px solid #FFD700;
-    border-radius:20px;
-    padding:20px;
-    margin:20px;
-}
-
-.progress {
-    background:#333;
-    height:15px;
-    border-radius:20px;
-}
-
-.bar {
-    background:#FFD700;
-    height:15px;
-    width:60%;
-    border-radius:20px;
-}
-
-.nav {
-    position: fixed;
-    bottom: 20px;
-    left: 5%;
-    width: 90%;
-    height: 85px;
-    background:#111;
-    border:1px solid #FFD700;
-    border-radius:25px;
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-}
-
-.nav div {
-    flex:1;
-    text-align:center;
-    color:#FFD700;
-    font-weight:bold;
-}
-
-.nav span {
-    font-size:32px;
-}
-
-.nav p {
-    margin:3px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;padding:20px 14px 110px;line-height:1.6}
+.container{max-width:850px;margin:auto}
+h1,h2,h3{color:#FFD700}
+header{text-align:center;padding:20px 5px}
+header h1{font-size:34px;margin:5px}
+.muted{color:#aaa;font-size:13px}
+.panel,.goal{background:#111;border:1px solid #383838;border-radius:15px;padding:17px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#191919;border-radius:10px;padding:12px;text-align:center}
+.stat strong{display:block;color:#FFD700;font-size:24px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;background:#1a1a1a;color:white;border:1px solid #555;border-radius:9px;font:inherit}
+button{background:#FFD700;color:#050505;border:0;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer}
+button.secondary{background:#252525;color:#FFD700;border:1px solid #555}
+button.danger{background:#3a1717;color:#ffaaaa;border:1px solid #754444}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goal-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.goal h3{margin:3px 0}
+.progress{height:12px;background:#333;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar{height:100%;background:#FFD700;border-radius:20px;transition:width .2s}
+.goal-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.goal-actions button{flex:1}
+.percent{color:#FFD700;font-weight:bold}
+.empty{text-align:center;padding:25px;color:#aaa}
+.nav{position:fixed;bottom:10px;left:4%;width:92%;height:70px;background:#111;border:1px solid #665500;border-radius:18px;display:flex;justify-content:space-around;align-items:center;z-index:5}
+.nav a{flex:1;text-align:center;text-decoration:none;color:#FFD700;font-size:12px;font-weight:bold}
+.nav span{display:block;font-size:22px}
+@media(max-width:450px){.form-grid{grid-template-columns:1fr}.stats{gap:5px}.stat{padding:8px}.stat strong{font-size:20px}}
 </style>
-
 </head>
-
 <body>
+<div class="container">
+<header>
+<div style="color:#FFD700;font-weight:bold">🎯 MINDBOOK</div>
+<h1>My Goals</h1>
+<p class="muted">Set a direction. Take action. Track your growth.</p>
+</header>
 
-<h1>🎯 My Goals</h1>
+<section class="panel">
+<h2>My Progress Overview</h2>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong>Total Goals</div>
+<div class="stat"><strong id="active">0</strong>Active</div>
+<div class="stat"><strong id="done">0</strong>Completed</div>
+</div>
+<div style="margin-top:17px">
+<div style="display:flex;justify-content:space-between">
+<strong>Overall Progress</strong>
+<strong class="percent" id="overall">0%</strong>
+</div>
+<div class="progress"><div class="bar" id="overallBar" style="width:0%"></div></div>
+</div>
+</section>
 
-<div class="goal">
-<h2>💻 Learn Programming</h2>
-<p>Progress: 60%</p>
+<section class="panel">
+<h2>➕ Create a New Goal</h2>
+<form id="goalForm">
+<input id="goalTitle" maxlength="70" placeholder="Goal title (e.g. Learn JavaScript)" required>
+<textarea id="goalDescription" rows="2" maxlength="200" placeholder="Why is this goal important?"></textarea>
+<div class="form-grid">
+<select id="goalCategory">
+<option>Learning</option>
+<option>Programming</option>
+<option>AI & Technology</option>
+<option>Reading</option>
+<option>Career</option>
+<option>Personal Growth</option>
+<option>Finance</option>
+<option>Other</option>
+</select>
+<input id="goalTarget" type="number" min="1" max="100000" value="100" placeholder="Target amount" required>
+</div>
+<p class="muted">Example: Target 10 chapters, then increase progress as you finish each chapter.</p>
+<button type="submit" style="width:100%">Create Goal</button>
+</form>
+</section>
 
-<div class="progress">
-<div class="bar"></div>
+<section>
+<h2>My Goals</h2>
+<div id="goalList"></div>
+</section>
 </div>
 
-</div>
+<nav class="nav">
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="books.html"><span>📚</span>Books</a>
+<a href="goals.html"><span>🎯</span>Goals</a>
+<a href="profile.html"><span>👤</span>Profile</a>
+</nav>
 
+<script>
+const KEY="mindbook_goals_v2";
+let goals=[];
 
-<div class="goal">
-<h2>🤖 Learn AI</h2>
-<p>Start building future technology.</p>
-</div>
+try{
+const data=JSON.parse(localStorage.getItem(KEY)||"[]");
+if(Array.isArray(data))goals=data;
+}catch(e){goals=[];}
 
+if(goals.length===0){
+goals=[
+{id:1,title:"Learn Programming",description:"Develop practical programming skills.",category:"Programming",target:100,progress:60},
+{id:2,title:"Learn Artificial Intelligence",description:"Understand AI and build useful projects.",category:"AI & Technology",target:100,progress:0},
+{id:3,title:"Read More Books",description:"Build a consistent reading habit.",category:"Reading",target:12,progress:0}
+];
+save();
+}
 
-<div class="goal">
-<h2>📖 Read More Books</h2>
-<p>Grow your knowledge every day.</p>
-</div>
-<div class="nav">
+function save(){
+localStorage.setItem(KEY,JSON.stringify(goals));
+}
 
-<div onclick="location.href='index.html'">
-<span>🏠</span>
-<p>Home</p>
-</div>
+function render(){
+const list=document.getElementById("goalList");
+list.innerHTML="";
+let completed=0,totalProgress=0;
 
-<div onclick="location.href='books.html'">
-<span>📚</span>
-<p>Books</p>
-</div>
+goals.forEach(g=>{
+const target=Math.max(1,Number(g.target)||1);
+const progress=Math.min(target,Math.max(0,Number(g.progress)||0));
+const percent=Math.round(progress/target*100);
+if(percent===100)completed++;
+totalProgress+=percent;
 
-<div onclick="location.href='goals.html'">
-<span>🎯</span>
-<p>Goals</p>
-</div>
+const card=document.createElement("article");
+card.className="goal";
 
-<div onclick="location.href='profile.html'">
-<span>👤</span>
-<p>Profile</p>
-</div>
+const head=document.createElement("div");
+head.className="goal-head";
+const title=document.createElement("h3");
+title.textContent=g.title;
+const badge=document.createElement("span");
+badge.className="percent";
+badge.textContent=percent===100?"✓ Completed":percent+"%";
+head.append(title,badge);
 
-</div>
+const desc=document.createElement("p");
+desc.className="muted";
+desc.textContent=g.description||"Keep making progress.";
 
+const category=document.createElement("p");
+category.className="muted";
+category.textContent="Category: "+g.category+" · "+progress+" / "+target;
+
+const progressBar=document.createElement("div");
+progressBar.className="progress";
+const fill=document.createElement("div");
+fill.className="bar";
+fill.style.width=percent+"%";
+progressBar.appendChild(fill);
+
+const amount=document.createElement("input");
+amount.type="number";
+amount.min="0";
+amount.max=String(target);
+amount.value=progress;
+amount.setAttribute("aria-label","Current progress for "+g.title);
+
+const update=document.createElement("button");
+update.textContent="Update Progress";
+update.onclick=()=>{
+const value=Number(amount.value);
+if(!Number.isFinite(value)||value<0||value>target){
+alert("Enter a value between 0 and "+target);
+return;
+}
+g.progress=value;
+save();
+render();
+};
+
+const plus=document.createElement("button");
+plus.className="secondary";
+plus.textContent="+1";
+plus.onclick=()=>{
+g.progress=Math.min(target,progress+1);
+save();render();
+};
+
+const reset=document.createElement("button");
+reset.className="secondary";
+reset.textContent="Reset";
+reset.onclick=()=>{
+if(confirm("Reset progress for this goal?")){
+g.progress=0;save();render();
+}
+};
+
+const remove=document.createElement("button");
+remove.className="danger";
+remove.textContent="Delete";
+remove.onclick=()=>{
+if(confirm("Delete this goal permanently from this device?")){
+goals=goals.filter(x=>x.id!==g.id);
+save();render();
+}
+};
+
+const actions=document.createElement("div");
+actions.className="goal-actions";
+actions.append(update,plus,reset,remove);
+
+card.append(head,desc,category,progressBar,amount,actions);
+list.appendChild(card);
+});
+
+const count=goals.length;
+const active=count-completed;
+const overall=count?Math.round(totalProgress/count):0;
+document.getElementById("total").textContent=count;
+document.getElementById("active").textContent=active;
+document.getElementById("done").textContent=completed;
+document.getElementById("overall").textContent=overall+"%";
+document.getElementById("overallBar").style.width=overall+"%";
+
+if(!count){
+list.innerHTML='<div class="panel empty">No goals yet. Create your first goal above!</div>';
+}
+}
+
+document.getElementById("goalForm").addEventListener("submit",e=>{
+e.preventDefault();
+const title=document.getElementById("goalTitle").value.trim();
+const description=document.getElementById("goalDescription").value.trim();
+const category=document.getElementById("goalCategory").value;
+const target=Number(document.getElementById("goalTarget").value);
+if(!title||!Number.isInteger(target)||target<1||target>100000){
+alert("Enter a goal title and a valid target from 1 to 100000.");
+return;
+}
+goals.unshift({
+id:Date.now(),
+title,description,category,target,progress:0
+});
+save();
+e.target.reset();
+document.getElementById("goalTarget").value=100;
+render();
+});
+
+render();
+</script>
 </body>
 </html>
