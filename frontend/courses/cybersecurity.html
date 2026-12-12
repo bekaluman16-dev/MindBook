@@ -3,338 +3,243 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
-<title>Cybersecurity Foundations - MindBook</title>
-<link rel="stylesheet" href="../css/style.css?v=4">
-
+<title>Cybersecurity Academy | MindBook</title>
 <style>
-.course-wrap {
-  width: min(92%, 850px);
-  margin: 25px auto;
-}
-.progress-box, .lesson {
-  background: #111;
-  border: 1px solid #333;
-  border-radius: 14px;
-  padding: 18px;
-  margin: 16px 0;
-}
-.progress-track {
-  height: 10px;
-  background: #333;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #FFD700;
-  transition: width .3s;
-}
-.lesson h2 { color: #FFD700; }
-.lesson p, .lesson li { line-height: 1.7; }
-.lesson button {
-  display: inline-block;
-  background: #FFD700;
-  color: #050505;
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 15px;
-  margin: 6px 4px 6px 0;
-  font-weight: bold;
-  cursor: pointer;
-}
-.lesson button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-.quiz-feedback {
-  font-weight: bold;
-  margin: 12px 0;
-}
-.back-link { color: #FFD700; }
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;line-height:1.7}
+header,.container{width:min(92%,850px);margin:auto}
+header{text-align:center;padding:35px 0 15px}
+.logo{color:#FFD700;font-size:22px;font-weight:bold}
+h1,h2{color:#FFD700}
+h1{font-size:29px}
+.container{padding-bottom:35px}
+.panel,.lesson{background:#111;border:1px solid #333;border-radius:14px;padding:18px;margin:16px 0}
+.progress{height:12px;background:#333;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:#FFD700;transition:.3s}
+details summary{cursor:pointer}
+details summary h2{display:inline;font-size:19px}
+button{background:#FFD700;color:#050505;border:0;border-radius:8px;padding:12px;margin:6px 4px 6px 0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55}
+.feedback{font-weight:bold;min-height:25px}
+a{color:#FFD700}
 </style>
 </head>
-
 <body>
-<div class="course-wrap">
-
-<header class="header">
-  <div class="logo">🔐 MindBook Security Academy</div>
-  <h1 class="welcome">Cybersecurity Foundations</h1>
-  <p class="subtitle">Learn to protect systems, networks and digital information.</p>
+<header>
+<div class="logo">🔐 MINDBOOK SECURITY ACADEMY</div>
+<h1>Cybersecurity Foundations</h1>
+<p>Learn to protect the digital world.</p>
 </header>
 
-<section class="progress-box">
-  <h2>Level 1: Security Fundamentals</h2>
-  <p id="progressText">0 of 5 lessons completed — 0%</p>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
+<main class="container">
+<section class="panel">
+<h2>Level 1: Security Fundamentals</h2>
+<p id="progressText">0 of 5 lessons completed — 0%</p>
+<div class="progress"><div id="bar"></div></div>
 </section>
 
 <section class="lesson">
 <details open>
 <summary><h2>Lesson 1: Introduction to Cybersecurity</h2></summary>
-
-<p><b>Cybersecurity</b> is the practice of protecting computers, networks, applications and information from unauthorized access, damage and digital attacks.</p>
-
+<p>Cybersecurity protects computers, networks, applications and information from unauthorized access, damage and attacks.</p>
 <h3>Why is it important?</h3>
 <ul>
 <li>Protects personal information.</li>
-<li>Prevents unauthorized account access.</li>
-<li>Helps organizations protect their systems.</li>
-<li>Supports privacy and safe digital communication.</li>
+<li>Prevents unauthorized access.</li>
+<li>Protects businesses and systems.</li>
+<li>Supports privacy and safety.</li>
 </ul>
-
-<h3>Who works in cybersecurity?</h3>
+<h3>Security careers</h3>
 <ul>
-<li>Security Analyst — monitors systems for threats.</li>
-<li>Penetration Tester — tests security with permission.</li>
-<li>Security Engineer — designs and maintains protections.</li>
-<li>Incident Responder — investigates and handles security incidents.</li>
+<li>Security Analyst</li><li>Penetration Tester</li>
+<li>Security Engineer</li><li>Incident Responder</li>
 </ul>
-
-<p><b>Remember:</b> Ethical security testing requires clear permission from the system owner.</p>
-
-<h3>Knowledge Check</h3>
-<p>What is the main purpose of cybersecurity?</p>
+<p>Ethical testing requires permission from the system owner.</p>
+<h3>Quiz: What is cybersecurity?</h3>
 <div id="q1">
-<button onclick="answer(1,0)">A. Protect systems and information</button>
-<button onclick="answer(1,1)">B. Damage computer systems</button>
-<button onclick="answer(1,2)">C. Steal private information</button>
+<button type="button" onclick="mbAnswer(1,0)">A. Protecting systems and information</button>
+<button type="button" onclick="mbAnswer(1,1)">B. Damaging computers</button>
+<button type="button" onclick="mbAnswer(1,2)">C. Stealing information</button>
 </div>
-<p class="quiz-feedback" id="f1"></p>
-<button id="c1" disabled onclick="completeLesson(1)">Mark Lesson Complete</button>
+<p class="feedback" id="f1"></p>
+<button type="button" id="c1" disabled onclick="mbComplete(1)">Mark Complete</button>
 </details>
 </section>
 
 <section class="lesson">
 <details>
 <summary><h2>Lesson 2: The CIA Triad</h2></summary>
-
-<p>The CIA Triad is a fundamental model used in information security. It has three principles.</p>
-
-<h3>1. Confidentiality</h3>
-<p>Information should only be accessible to authorized people. Example: protecting private files with access controls.</p>
-
-<h3>2. Integrity</h3>
-<p>Information should remain accurate and should not be changed without authorization. Example: protecting financial records from unauthorized modification.</p>
-
-<h3>3. Availability</h3>
-<p>Systems and information should be accessible when authorized users need them. Example: keeping a website available and maintaining backups.</p>
-
-<p><b>Memory tip:</b> Confidentiality = private. Integrity = accurate. Availability = accessible.</p>
-
-<h3>Knowledge Check</h3>
-<p>Which principle ensures that information is accurate and unchanged without permission?</p>
+<p>The CIA Triad has three important security principles.</p>
+<h3>Confidentiality</h3>
+<p>Only authorized people should access information.</p>
+<h3>Integrity</h3>
+<p>Information should remain accurate and protected from unauthorized changes.</p>
+<h3>Availability</h3>
+<p>Systems and information should be accessible when needed.</p>
+<p>Remember: Confidentiality = private. Integrity = accurate. Availability = accessible.</p>
+<h3>Quiz: Which principle protects information accuracy?</h3>
 <div id="q2">
-<button onclick="answer(2,0)">A. Availability</button>
-<button onclick="answer(2,1)">B. Integrity</button>
-<button onclick="answer(2,2)">C. Confidentiality</button>
+<button type="button" onclick="mbAnswer(2,0)">A. Availability</button>
+<button type="button" onclick="mbAnswer(2,1)">B. Integrity</button>
+<button type="button" onclick="mbAnswer(2,2)">C. Confidentiality</button>
 </div>
-<p class="quiz-feedback" id="f2"></p>
-<button id="c2" disabled onclick="completeLesson(2)">Mark Lesson Complete</button>
+<p class="feedback" id="f2"></p>
+<button type="button" id="c2" disabled onclick="mbComplete(2)">Mark Complete</button>
 </details>
 </section>
 
 <section class="lesson">
 <details>
 <summary><h2>Lesson 3: Common Cyber Threats</h2></summary>
-
-<p>A cyber threat is a potential danger that can harm a system, network or digital information.</p>
-
-<h3>Common examples</h3>
-
-<p><b>1. Phishing:</b> Fake messages or websites designed to trick people into revealing passwords or sensitive information.</p>
-
-<p><b>2. Malware:</b> Malicious software designed to harm, disrupt or gain unauthorized access to systems.</p>
-
-<p><b>3. Ransomware:</b> Malware that locks or encrypts information and demands payment.</p>
-
-<p><b>4. Social Engineering:</b> Manipulating people into revealing information or performing unsafe actions.</p>
-
-<p><b>5. Denial of Service (DoS):</b> An attack that attempts to make a service unavailable to its users.</p>
-
-<h3>How to protect yourself</h3>
+<p>A cyber threat is a potential danger to computers, networks or information.</p>
+<h3>Common threats</h3>
 <ul>
-<li>Check unexpected links before opening them.</li>
-<li>Do not download unknown files.</li>
-<li>Verify suspicious requests through trusted channels.</li>
-<li>Keep your device and applications updated.</li>
+<li><b>Phishing:</b> Fake messages that trick people into sharing sensitive information.</li>
+<li><b>Malware:</b> Software designed to harm or compromise systems.</li>
+<li><b>Ransomware:</b> Malware that locks or encrypts information and demands payment.</li>
+<li><b>Social Engineering:</b> Manipulating people into unsafe actions.</li>
+<li><b>Denial of Service:</b> Attempts to make a service unavailable.</li>
 </ul>
-
-<h3>Knowledge Check</h3>
-<p>What is phishing?</p>
+<h3>Protection</h3>
+<ul>
+<li>Check suspicious links.</li>
+<li>Avoid unknown downloads.</li>
+<li>Verify unusual requests.</li>
+<li>Update your applications.</li>
+</ul>
+<h3>Quiz: What is phishing?</h3>
 <div id="q3">
-<button onclick="answer(3,0)">A. A computer repair method</button>
-<button onclick="answer(3,1)">B. A secure backup method</button>
-<button onclick="answer(3,2)">C. A trick used to steal sensitive information</button>
+<button type="button" onclick="mbAnswer(3,0)">A. Computer repair</button>
+<button type="button" onclick="mbAnswer(3,1)">B. Data backup</button>
+<button type="button" onclick="mbAnswer(3,2)">C. A trick to steal sensitive information</button>
 </div>
-<p class="quiz-feedback" id="f3"></p>
-<button id="c3" disabled onclick="completeLesson(3)">Mark Lesson Complete</button>
+<p class="feedback" id="f3"></p>
+<button type="button" id="c3" disabled onclick="mbComplete(3)">Mark Complete</button>
 </details>
 </section>
 
 <section class="lesson">
 <details>
 <summary><h2>Lesson 4: Passwords and Account Security</h2></summary>
-
-<p>Passwords help prevent unauthorized access to accounts and devices.</p>
-
-<h3>Strong password habits</h3>
+<p>Passwords help protect accounts and devices from unauthorized access.</p>
+<h3>Good security habits</h3>
 <ul>
-<li>Use long, unique passwords for different accounts.</li>
-<li>Avoid names, birthdays and predictable patterns.</li>
-<li>Use a trusted password manager when possible.</li>
-<li>Never share passwords with strangers.</li>
+<li>Use long, unique passwords.</li>
+<li>Avoid birthdays and predictable words.</li>
+<li>Use a trusted password manager.</li>
+<li>Never share verification codes.</li>
 </ul>
-
 <h3>Multi-Factor Authentication (MFA)</h3>
-<p>MFA requires more than one type of proof to access an account. For example, a password plus an authenticator app code.</p>
-
-<h3>Other important protections</h3>
-<ul>
-<li>Enable screen locks on your phone.</li>
-<li>Keep recovery information secure and updated.</li>
-<li>Never share one-time verification codes.</li>
-<li>Review account login alerts and active sessions.</li>
-</ul>
-
-<h3>Knowledge Check</h3>
-<p>What does MFA add to account security?</p>
+<p>MFA adds another verification step, such as an authenticator app code after entering a password.</p>
+<h3>Quiz: What does MFA provide?</h3>
 <div id="q4">
-<button onclick="answer(4,0)">A. An additional verification step</button>
-<button onclick="answer(4,1)">B. A shorter password</button>
-<button onclick="answer(4,2)">C. Public access to an account</button>
+<button type="button" onclick="mbAnswer(4,0)">A. An additional verification step</button>
+<button type="button" onclick="mbAnswer(4,1)">B. A shorter password</button>
+<button type="button" onclick="mbAnswer(4,2)">C. Public account access</button>
 </div>
-<p class="quiz-feedback" id="f4"></p>
-<button id="c4" disabled onclick="completeLesson(4)">Mark Lesson Complete</button>
+<p class="feedback" id="f4"></p>
+<button type="button" id="c4" disabled onclick="mbComplete(4)">Mark Complete</button>
 </details>
 </section>
 
 <section class="lesson">
 <details>
 <summary><h2>Lesson 5: Network Safety and Ethical Hacking</h2></summary>
-
-<p>A network connects devices so they can communicate and share information.</p>
-
-<h3>Basic network concepts</h3>
+<p>A network connects devices so they can communicate and exchange information.</p>
+<h3>Important concepts</h3>
 <ul>
-<li><b>IP Address:</b> An address used to identify a device on a network.</li>
-<li><b>Router:</b> A device that forwards traffic between networks.</li>
-<li><b>Firewall:</b> A security control that filters network traffic according to rules.</li>
-<li><b>HTTPS:</b> A secure form of HTTP that protects communication using encryption.</li>
+<li><b>IP Address:</b> Identifies a device on a network.</li>
+<li><b>Router:</b> Forwards traffic between networks.</li>
+<li><b>Firewall:</b> Filters network traffic using security rules.</li>
+<li><b>HTTPS:</b> Protects web communication using encryption.</li>
 </ul>
-
-<h3>Safe network habits</h3>
+<h3>Ethical Hacking</h3>
+<p>Ethical hacking is authorized security testing to identify weaknesses and help fix them.</p>
+<p><b>Golden rule:</b> Never test a network, website or device without explicit permission.</p>
+<h3>Your challenge</h3>
 <ul>
-<li>Use trusted Wi-Fi networks whenever possible.</li>
-<li>Avoid sensitive activities on untrusted public networks.</li>
-<li>Keep router software and device systems updated.</li>
-<li>Use secure passwords for your Wi-Fi network.</li>
+<li>Check that your phone has a screen lock.</li>
+<li>Update your applications.</li>
+<li>Use unique passwords.</li>
+<li>Enable MFA on important accounts.</li>
 </ul>
-
-<h3>What is Ethical Hacking?</h3>
-<p>Ethical hacking means testing computer systems for security weaknesses with authorization and within an agreed scope.</p>
-
-<p><b>Golden rule:</b> Never test a network, website or device that you do not own or have explicit permission to assess.</p>
-
-<h3>Your Challenge</h3>
-<p>Review the security of your own phone:</p>
-<ul>
-<li>Is your screen lock enabled?</li>
-<li>Are your applications updated?</li>
-<li>Do you use unique passwords?</li>
-<li>Is two-factor authentication enabled on important accounts?</li>
-</ul>
-
-<h3>Knowledge Check</h3>
-<p>When is ethical security testing acceptable?</p>
+<h3>Quiz: When is security testing ethical?</h3>
 <div id="q5">
-<button onclick="answer(5,0)">A. Whenever a network is visible</button>
-<button onclick="answer(5,1)">B. Only with proper authorization</button>
-<button onclick="answer(5,2)">C. When you want to access someone else's account</button>
+<button type="button" onclick="mbAnswer(5,0)">A. Whenever a network is visible</button>
+<button type="button" onclick="mbAnswer(5,1)">B. With proper authorization</button>
+<button type="button" onclick="mbAnswer(5,2)">C. To access someone else's account</button>
 </div>
-<p class="quiz-feedback" id="f5"></p>
-<button id="c5" disabled onclick="completeLesson(5)">Mark Lesson Complete</button>
+<p class="feedback" id="f5"></p>
+<button type="button" id="c5" disabled onclick="mbComplete(5)">Mark Complete</button>
 </details>
 </section>
 
-<section class="progress-box">
+<section class="panel">
 <h2>🏆 Level 1 Achievement</h2>
-<p id="finishMessage">Complete all five lessons to finish Cybersecurity Foundations Level 1.</p>
-<a class="back-link" href="../index.html">← Back to MindBook Home</a>
+<p id="finish">Complete all five lessons to finish Level 1.</p>
+<a href="../index.html">← Back to MindBook Home</a>
 </section>
-
-</div>
+</main>
 
 <script>
-const correctAnswers = {
-  1: 0,
-  2: 1,
-  3: 2,
-  4: 0,
-  5: 1
+(function(){
+const key="mindbook_cyber_level1";
+const answers={1:0,2:1,3:2,4:0,5:1};
+let done=[];
+
+try {
+const saved=JSON.parse(localStorage.getItem(key)||"[]");
+if(Array.isArray(saved)){
+done=saved.filter(x=>Number.isInteger(x)&&x>=1&&x<=5);
+}
+} catch(error) {
+done=[];
+}
+
+window.mbAnswer=function(lesson,choice){
+const feedback=document.getElementById("f"+lesson);
+const complete=document.getElementById("c"+lesson);
+if(choice===answers[lesson]){
+feedback.textContent="Correct! You can now complete this lesson.";
+feedback.style.color="#FFD700";
+complete.disabled=false;
+}else{
+feedback.textContent="Incorrect. Review the lesson and try again.";
+feedback.style.color="#ff7777";
+}
 };
 
-const completed = JSON.parse(
-  localStorage.getItem("mindbook_cyber_level1") || "[]"
-);
-
-function answer(lesson, choice) {
-  const feedback = document.getElementById("f" + lesson);
-  const completeButton = document.getElementById("c" + lesson);
-
-  if (choice === correctAnswers[lesson]) {
-    feedback.textContent = "Correct! Excellent work.";
-    feedback.style.color = "#FFD700";
-    completeButton.disabled = false;
-  } else {
-    feedback.textContent = "Not quite. Review the lesson and try again.";
-    feedback.style.color = "#ff7777";
-  }
+window.mbComplete=function(lesson){
+if(!done.includes(lesson)){
+done.push(lesson);
+try{localStorage.setItem(key,JSON.stringify(done));}
+catch(error){console.warn("Progress could not be saved on this browser.");}
 }
+update();
+};
 
-function completeLesson(lesson) {
-  if (!completed.includes(lesson)) {
-    completed.push(lesson);
-    localStorage.setItem(
-      "mindbook_cyber_level1",
-      JSON.stringify(completed)
-    );
-  }
-  updateProgress();
+function update(){
+const count=done.length;
+const percent=count*20;
+document.getElementById("progressText").textContent=
+count+" of 5 lessons completed — "+percent+"%";
+document.getElementById("bar").style.width=percent+"%";
+
+done.forEach(id=>{
+const button=document.getElementById("c"+id);
+button.textContent="✓ Completed";
+button.disabled=true;
+});
+
+if(count===5){
+document.getElementById("finish").textContent=
+"🎉 Congratulations! You completed Cybersecurity Foundations Level 1.";
 }
-
-function updateProgress() {
-  const count = completed.length;
-  const percent = count * 20;
-
-  document.getElementById("progressText").textContent =
-    count + " of 5 lessons completed — " + percent + "%";
-
-  document.getElementById("progressFill").style.width =
-    percent + "%";
-
-  completed.forEach(id => {
-    const button = document.getElementById("c" + id);
-    if (button) {
-      button.textContent = "✓ Completed";
-      button.disabled = true;
-    }
-  });
-
-  if (count === 5) {
-    document.getElementById("finishMessage").textContent =
-      "🎉 Congratulations! You completed Cybersecurity Foundations Level 1.";
-  }
 }
-
-updateProgress();
+update();
+})();
 </script>
-
 </body>
 </html>
