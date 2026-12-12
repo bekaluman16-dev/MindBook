@@ -2,119 +2,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050505">
-  <title>MindBook — Your Learning Home</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>MindBook — Your Learning Home</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;padding-bottom:105px;line-height:1.6}
+.container{width:min(94%,1000px);margin:auto}
+header{text-align:center;padding:28px 15px 18px}
+.logo{color:#FFD700;font-size:35px;font-weight:bold}
+.subtitle{color:#aaa}
+.quote{color:#FFD700;font-style:italic;font-size:13px;margin-top:12px}
+h2,h3{color:#FFD700}
+.panel,.card{background:#111;border:1px solid #383838;border-radius:15px;padding:17px;margin:14px 0}
+.welcome{border-color:#806900;background:linear-gradient(135deg,#171300,#111)}
+.welcome h1{color:#FFD700;font-size:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.stat{background:#1b1b1b;border-radius:10px;padding:10px;text-align:center}
+.stat strong{display:block;color:#FFD700;font-size:22px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick a{display:block;text-decoration:none;background:#171717;border:1px solid #514400;border-radius:12px;padding:15px;color:#FFD700;text-align:center;font-weight:bold}
+.quick span{display:block;font-size:27px}
+input{width:100%;padding:13px;background:#191919;border:1px solid #555;border-radius:10px;color:white;font-size:16px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{margin:0}
+.card h3{margin:4px 0 8px}
+.card p{color:#bbb;font-size:14px;min-height:42px}
+.card a{display:inline-block;text-decoration:none;background:#FFD700;color:#050505;padding:9px 15px;border-radius:8px;font-weight:bold;margin-top:10px}
+.emoji{font-size:30px}
+.muted{color:#aaa;font-size:13px}
+.progress{height:9px;background:#333;border-radius:20px;overflow:hidden;margin:9px 0}
+.progress div{height:100%;background:#FFD700;width:0}
+.nav{position:fixed;bottom:10px;left:4%;width:92%;height:70px;background:#111;border:1px solid #665500;border-radius:18px;display:flex;justify-content:space-around;align-items:center;z-index:10}
+.nav a{flex:1;text-align:center;text-decoration:none;color:#FFD700;font-size:12px;font-weight:bold}
+.nav span{display:block;font-size:22px}
+@media(min-width:650px){.quick{grid-template-columns:repeat(4,1fr)}}
+</style>
 </head>
 <body>
+<header>
+<div class="logo">📚 MindBook</div>
+<p class="subtitle">Your Learning Home</p>
+<p class="quote">"Knowledge is the foundation of freedom."</p>
+</header>
 
-  <header class="header">
-    <img src="images/mindbook_logo.png"
-         alt="MindBook Logo"
-         class="logo-image">
-
-    <div class="logo">MindBook</div>
-
-    <h2 class="welcome">Welcome, Mind Builder 🚀</h2>
-    <p class="subtitle">Build Your Mind. Build Your Future.</p>
-
-    <div class="quote">
-      "Knowledge is the foundation of freedom."
-    </div>
-  </header>
-
-  <main>
-    <input
-      class="search"
-      id="courseSearch"
-      type="search"
-      placeholder="Search knowledge..."
-      aria-label="Search learning categories"
-    >
-
-    <div class="container" id="courseContainer">
-
-      <div class="card" data-search="programming coding technology">
-        <h2>💻 Programming</h2>
-        <p>Learn coding and build technology.</p>
-        <a href="courses/programming.html">
-          <button type="button">Explore</button>
-        </a>
-      </div>
-
-      <div class="card" data-search="artificial intelligence ai future">
-        <h2>🤖 Artificial Intelligence</h2>
-        <p>Understand AI and the future.</p>
-        <a href="courses/ai.html">
-          <button type="button">Explore</button>
-        </a>
-      </div>
-
-      <div class="card" data-search="cyber security cybersecurity ethical hacking">
-        <h2>🔐 Cyber Security</h2>
-        <p>Learn ethical hacking and protect systems.</p>
-        <a href="courses/cybersecurity.html">
-          <button type="button">Explore</button>
-        </a>
-      </div>
-
-<div class="card" data-search="english language grammar reading writing speaking">
-  <h2>📘 English Academy</h2>
-  <p>Master English from beginner to advanced — six learning levels.</p>
-  <a href="english.html">
-    <button type="button">Explore</button>
-  </a>
+<main class="container">
+<section class="panel welcome">
+<p class="muted">WELCOME BACK</p>
+<h1 id="welcomeName">Hello, Mind Builder 🚀</h1>
+<p>Build your mind. Build your future.</p>
+<div class="stats">
+<div class="stat"><strong id="booksDone">0</strong>Books Read</div>
+<div class="stat"><strong id="goalsDone">0</strong>Goals Done</div>
+<div class="stat"><strong id="academies">0</strong>Academies Started</div>
 </div>
+</section>
 
-      <p id="noResults" hidden>No matching learning category found.</p>
-    </div>
-  </main>
+<section class="panel">
+<h2>⚡ Quick Access</h2>
+<div class="quick">
+<a href="books.html"><span>📚</span>Books</a>
+<a href="goals.html"><span>🎯</span>My Goals</a>
+<a href="#academiesSection"><span>🎓</span>Academies</a>
+<a href="profile.html"><span>👤</span>My Profile</a>
+</div>
+</section>
 
-  <nav class="nav" aria-label="Main navigation">
-    <a href="index.html">
-      <span>🏠</span>
-      <p>Home</p>
-    </a>
+<section class="panel">
+<h2>📈 Your Learning Progress</h2>
+<div style="display:flex;justify-content:space-between">
+<strong>Goal completion</strong>
+<strong id="goalPercent" style="color:#FFD700">0%</strong>
+</div>
+<div class="progress"><div id="goalBar"></div></div>
+<p class="muted" id="progressMessage">Create your first goal and start making progress.</p>
+</section>
 
-    <a href="books.html">
-      <span>📚</span>
-      <p>Books</p>
-    </a>
+<section id="academiesSection">
+<h2>🎓 Explore Learning Academies</h2>
+<p class="muted">Choose a subject and start building real skills.</p>
+<input id="search" type="search" placeholder="Search programming, AI, English...">
+<div class="grid" id="academyGrid">
+<article class="card" data-search="programming coding web development javascript python">
+<div class="emoji">💻</div>
+<h3>Programming Academy</h3>
+<p>Learn programming from foundations to professional projects.</p>
+<a href="courses/programming.html">Start Learning →</a>
+</article>
+<article class="card" data-search="artificial intelligence ai machine learning">
+<div class="emoji">🤖</div>
+<h3>AI Academy</h3>
+<p>Explore artificial intelligence, machine learning and AI projects.</p>
+<a href="courses/ai.html">Start Learning →</a>
+</article>
+<article class="card" data-search="cybersecurity security ethical hacking linux">
+<div class="emoji">🔐</div>
+<h3>Cybersecurity Academy</h3>
+<p>Learn Linux, networking, web security and ethical testing.</p>
+<a href="courses/cybersecurity.html">Start Learning →</a>
+</article>
+<article class="card" data-search="english grammar speaking writing language">
+<div class="emoji">🌍</div>
+<h3>English Academy</h3>
+<p>Improve English from beginner to advanced levels.</p>
+<a href="english.html">Start Learning →</a>
+</article>
+</div>
+<p id="noResults" class="muted" style="display:none;text-align:center">No matching academy found.</p>
+</section>
 
-    <a href="goals.html">
-      <span>🎯</span>
-      <p>Goals</p>
-    </a>
+<section class="panel">
+<h2>🌟 Keep Growing</h2>
+<p>Every expert was once a beginner. Learn consistently, practice what you learn, and keep moving forward.</p>
+<p class="muted">MindBook — Build Your Mind. Build Your Future.</p>
+</section>
+</main>
 
-    <a href="profile.html">
-      <span>👤</span>
-      <p>Profile</p>
-    </a>
-  </nav>
+<nav class="nav">
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="books.html"><span>📚</span>Books</a>
+<a href="goals.html"><span>🎯</span>Goals</a>
+<a href="profile.html"><span>👤</span>Profile</a>
+</nav>
 
-  <script>
-    const searchInput = document.getElementById("courseSearch");
-    const cards = document.querySelectorAll(".card");
-    const noResults = document.getElementById("noResults");
+<script>
+function read(key,fallback){
+try{
+const value=JSON.parse(localStorage.getItem(key)||"null");
+return value===null?fallback:value;
+}catch(e){return fallback;}
+}
 
-    searchInput.addEventListener("input", function () {
-      const query = this.value.trim().toLowerCase();
-      let visibleCount = 0;
+function updateDashboard(){
+const profile=read("mindbook_profile_v1",{});
+const name=typeof profile.name==="string"&&profile.name.trim()?profile.name.trim():"Mind Builder";
+document.getElementById("welcomeName").textContent="Hello, "+name+" 🚀";
 
-      cards.forEach(function (card) {
-        const keywords = card.dataset.search.toLowerCase();
-        const matches = keywords.includes(query);
+const library=read("mindbook_library_reader_v2",{});
+const completedBooks=Object.values(library).filter(b=>b&&b.status==="Completed").length;
+document.getElementById("booksDone").textContent=completedBooks;
 
-        card.hidden = !matches;
+const goals=read("mindbook_goals_v2",[]);
+const validGoals=Array.isArray(goals)?goals:[];
+const completed=validGoals.filter(g=>Number(g.target)>0&&Number(g.progress)>=Number(g.target)).length;
+const active=validGoals.length;
+const percent=active?Math.round(validGoals.reduce((sum,g)=>sum+Math.min(100,Math.max(0,Number(g.progress)/Math.max(1,Number(g.target))*100)),0)/active):0;
 
-        if (matches) visibleCount++;
-      });
+document.getElementById("goalsDone").textContent=completed;
+document.getElementById("goalPercent").textContent=percent+"%";
+document.getElementById("goalBar").style.width=percent+"%";
+document.getElementById("progressMessage").textContent=active?
+completed+" of "+active+" goals completed. Keep going!":
+"Create your first goal and start making progress.";
 
-      noResults.hidden = visibleCount !== 0;
-    });
-  </script>
+const keys=[
+"mindbook_programming_academy_v1",
+"mindbook_ai_academy_v2",
+"mindbook_cyber_academy_v2",
+"mindbook_english_v3"
+];
+const started=keys.filter(k=>localStorage.getItem(k)!==null).length;
+document.getElementById("academies").textContent=started;
+}
 
+document.getElementById("search").addEventListener("input",function(){
+const query=this.value.trim().toLowerCase();
+const cards=document.querySelectorAll(".card");
+let visible=0;
+cards.forEach(card=>{
+const match=(card.dataset.search+" "+card.textContent).toLowerCase().includes(query);
+card.style.display=match?"":"none";
+if(match)visible++;
+});
+document.getElementById("noResults").style.display=visible?"none":"block";
+});
+
+updateDashboard();
+</script>
 </body>
 </html>
