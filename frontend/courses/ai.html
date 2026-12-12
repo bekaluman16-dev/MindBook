@@ -3,270 +3,246 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050505">
-<title>AI Foundations - MindBook</title>
-<link rel="stylesheet" href="../css/style.css?v=3">
-
+<title>AI Academy | MindBook</title>
 <style>
-.course-wrap {
-  width: min(92%, 850px);
-  margin: 25px auto;
-}
-.progress-box, .lesson {
-  background: #111;
-  border: 1px solid #333;
-  border-radius: 14px;
-  padding: 18px;
-  margin: 16px 0;
-}
-.progress-track {
-  height: 10px;
-  background: #333;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #FFD700;
-  transition: width .3s;
-}
-.lesson h2 { color: #FFD700; }
-.lesson p, .lesson li { line-height: 1.7; }
-.lesson button {
-  background: #FFD700;
-  color: #050505;
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 15px;
-  margin: 6px 4px 6px 0;
-  font-weight: bold;
-  cursor: pointer;
-}
-.lesson button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-.quiz-feedback {
-  font-weight: bold;
-  margin: 12px 0;
-}
-.complete-status { color: #FFD700; }
-.back-link { color: #FFD700; }
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;line-height:1.7}
+.wrap{width:min(94%,850px);margin:auto;padding-bottom:35px}
+header{text-align:center;padding:28px 10px}
+.logo{color:#FFD700;font-size:25px;font-weight:bold}
+h1,h2,h3{color:#FFD700}
+.panel,.level,.lesson{background:#111;border:1px solid #333;border-radius:15px;padding:18px;margin:16px 0}
+.level.active{border-color:#FFD700}
+.level.locked{opacity:.55}
+button{background:#FFD700;color:#050505;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;margin:5px 3px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:12px;background:#333;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:#FFD700;transition:.3s}
+.lesson details summary{color:#FFD700;font-weight:bold;cursor:pointer}
+.lesson pre{background:#050505;color:#FFD700;padding:14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap}
+.option{display:block;background:#222;padding:11px;border-radius:9px;margin:8px 0;cursor:pointer}
+.feedback{font-weight:bold;min-height:24px}
+.small{color:#aaa;font-size:13px}
+a{color:#FFD700}
 </style>
 </head>
-
 <body>
-<div class="course-wrap">
-
-<header class="header">
-  <div class="logo">🤖 MindBook AI Academy</div>
-  <h1 class="welcome">AI Foundations</h1>
-  <p class="subtitle">Understand Artificial Intelligence from zero.</p>
+<div class="wrap">
+<header>
+<div class="logo">🤖 MINDBOOK</div>
+<h1>Artificial Intelligence Academy</h1>
+<p>Understand AI. Build with AI. Create the future.</p>
 </header>
 
-<section class="progress-box">
-  <h2>Level 1: AI Fundamentals</h2>
-  <p id="progressText">0 of 5 lessons completed — 0%</p>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
+<section class="panel">
+<h2>Your AI Learning Progress</h2>
+<p id="overall">0 of 30 lessons completed</p>
+<div class="progress"><div class="bar" id="overallBar"></div></div>
+<p class="small">Complete lessons and pass quizzes to unlock the next level.</p>
 </section>
 
-<section class="lesson">
-<details open>
-<summary><h2>Lesson 1: What Is Artificial Intelligence?</h2></summary>
-<p><b>Artificial Intelligence (AI)</b> is a field of computer science that develops systems capable of performing tasks that usually require human intelligence.</p>
-<p>Examples include understanding language, recognizing images, making predictions and answering questions.</p>
-<h3>Real-world examples</h3>
-<ul>
-<li>ChatGPT — answers questions and generates text.</li>
-<li>Google Maps — helps predict routes and traffic.</li>
-<li>Face recognition — identifies faces in images.</li>
-</ul>
-<p><b>Important:</b> AI does not think exactly like a human. It processes information using algorithms and learned patterns.</p>
-<h3>Knowledge Check</h3>
-<p>What is the main purpose of Artificial Intelligence?</p>
-<div id="q1">
-<button onclick="answer(1,0)">A. To make computers perform intelligent tasks</button>
-<button onclick="answer(1,1)">B. To replace electricity</button>
-<button onclick="answer(1,2)">C. To create computer hardware only</button>
-</div>
-<p class="quiz-feedback" id="f1"></p>
-<button id="c1" disabled onclick="completeLesson(1)">Mark Lesson Complete</button>
-</details>
+<div id="levelList"></div>
+
+<section id="lessonArea" class="panel" style="display:none">
+<button onclick="showLevels()">← All Levels</button>
+<h2 id="levelTitle"></h2>
+<p id="levelDescription"></p>
+<p id="levelProgress"></p>
+<div class="progress"><div class="bar" id="levelBar"></div></div>
+<div id="lessons"></div>
+<p id="levelMessage"></p>
 </section>
 
-<section class="lesson">
-<details>
-<summary><h2>Lesson 2: Types of AI</h2></summary>
-<p>AI can be classified by its capabilities.</p>
-<h3>1. Narrow AI (ANI)</h3>
-<p>Designed to perform specific tasks. Examples include voice assistants, recommendation systems and image recognition.</p>
-<h3>2. Artificial General Intelligence (AGI)</h3>
-<p>A proposed form of AI that could learn and perform a wide range of intellectual tasks at a human-like level. It has not been achieved.</p>
-<h3>3. Artificial Superintelligence (ASI)</h3>
-<p>A hypothetical AI that would exceed human intelligence across most areas. It does not currently exist.</p>
-<p>Most AI applications available today are Narrow AI.</p>
-<h3>Knowledge Check</h3>
-<p>Which type of AI is commonly used today?</p>
-<div id="q2">
-<button onclick="answer(2,0)">A. Superintelligence</button>
-<button onclick="answer(2,1)">B. Narrow AI</button>
-<button onclick="answer(2,2)">C. Human-level AGI</button>
-</div>
-<p class="quiz-feedback" id="f2"></p>
-<button id="c2" disabled onclick="completeLesson(2)">Mark Lesson Complete</button>
-</details>
+<section class="panel">
+<h2>🏆 Your AI Mission</h2>
+<p>Learn how AI works, understand its limitations, build useful applications and use it responsibly to solve real problems.</p>
+<a href="../index.html">← Back to MindBook Home</a>
 </section>
-
-<section class="lesson">
-<details>
-<summary><h2>Lesson 3: How AI Learns — Data and Training</h2></summary>
-<p>Many modern AI systems learn patterns from data through a process called <b>training</b>.</p>
-<h3>Basic process</h3>
-<ol>
-<li><b>Data:</b> Collect useful examples.</li>
-<li><b>Training:</b> The model processes examples and adjusts its internal parameters.</li>
-<li><b>Testing:</b> Evaluate the model using data it was not trained on.</li>
-<li><b>Prediction:</b> The trained model produces an output for new input.</li>
-</ol>
-<p><b>Example:</b> An image model can be trained using many labeled pictures of cats and dogs. It learns patterns that help it classify new pictures.</p>
-<p>Good-quality, relevant data matters. Biased or incorrect data can produce poor results.</p>
-<h3>Knowledge Check</h3>
-<p>What does training mean in machine learning?</p>
-<div id="q3">
-<button onclick="answer(3,0)">A. Turning off a computer</button>
-<button onclick="answer(3,1)">B. Deleting all data</button>
-<button onclick="answer(3,2)">C. Learning patterns from examples</button>
-</div>
-<p class="quiz-feedback" id="f3"></p>
-<button id="c3" disabled onclick="completeLesson(3)">Mark Lesson Complete</button>
-</details>
-</section>
-
-<section class="lesson">
-<details>
-<summary><h2>Lesson 4: Machine Learning vs Deep Learning</h2></summary>
-<p><b>Machine Learning (ML)</b> is a branch of AI that enables systems to learn patterns from data rather than relying only on explicitly programmed rules.</p>
-<p><b>Deep Learning (DL)</b> is a branch of machine learning that uses multi-layered neural networks to learn complex patterns.</p>
-<h3>Examples</h3>
-<ul>
-<li>Machine Learning: predicting house prices from property data.</li>
-<li>Deep Learning: recognizing objects in photographs.</li>
-</ul>
-<p><b>Remember:</b> Deep Learning is part of Machine Learning, and Machine Learning is part of AI.</p>
-<h3>Knowledge Check</h3>
-<p>Which statement is correct?</p>
-<div id="q4">
-<button onclick="answer(4,0)">A. AI and Deep Learning are exactly the same</button>
-<button onclick="answer(4,1)">B. Deep Learning is a branch of Machine Learning</button>
-<button onclick="answer(4,2)">C. Machine Learning is unrelated to AI</button>
-</div>
-<p class="quiz-feedback" id="f4"></p>
-<button id="c4" disabled onclick="completeLesson(4)">Mark Lesson Complete</button>
-</details>
-</section>
-
-<section class="lesson">
-<details>
-<summary><h2>Lesson 5: AI in Everyday Life</h2></summary>
-<p>AI is already used in many industries and everyday activities.</p>
-<h3>Examples</h3>
-<ul>
-<li><b>Education:</b> Personalized learning and tutoring.</li>
-<li><b>Healthcare:</b> Helping professionals analyze medical images.</li>
-<li><b>Finance:</b> Detecting unusual transactions.</li>
-<li><b>Agriculture:</b> Monitoring crops and predicting certain conditions.</li>
-<li><b>Business:</b> Customer support and data analysis.</li>
-</ul>
-<h3>Responsible AI</h3>
-<p>AI can make mistakes. Always check important information, protect personal data and consider fairness and privacy when using AI.</p>
-<h3>Your Challenge</h3>
-<p>Think of one problem in your community that AI could help solve. Write down the problem, the data needed and how an AI system might help.</p>
-<h3>Knowledge Check</h3>
-<p>What is a responsible way to use AI?</p>
-<div id="q5">
-<button onclick="answer(5,0)">A. Trust every AI answer without checking</button>
-<button onclick="answer(5,1)">B. Share private information with every AI tool</button>
-<button onclick="answer(5,2)">C. Check important outputs and protect privacy</button>
-</div>
-<p class="quiz-feedback" id="f5"></p>
-<button id="c5" disabled onclick="completeLesson(5)">Mark Lesson Complete</button>
-</details>
-</section>
-
-<section class="progress-box">
-<h2>🏆 Level 1 Achievement</h2>
-<p id="finishMessage">Complete all five lessons to finish AI Foundations Level 1.</p>
-<a class="back-link" href="../index.html">← Back to MindBook Home</a>
-</section>
-
 </div>
 
 <script>
-const correctAnswers = {
-  1: 0,
-  2: 1,
-  3: 2,
-  4: 1,
-  5: 2
-};
+const KEY="mindbook_ai_academy_v2";
 
-const completed = JSON.parse(
-  localStorage.getItem("mindbook_ai_level1") || "[]"
-);
+const levels=[
+{
+title:"Level 1 — AI Fundamentals",
+desc:"Discover artificial intelligence, machine learning and the foundations of modern AI.",
+lessons:[
+["What Is Artificial Intelligence?","Artificial Intelligence (AI) is a field of computer science focused on creating systems that perform tasks associated with human intelligence, such as recognizing patterns, understanding language and making predictions.","Examples:\nChatbots → Answer questions\nMaps → Estimate traffic\nImage recognition → Identify objects","List three ways AI is used in your daily life.","What is the main purpose of AI?",["To perform tasks that normally require human-like intelligence","To replace electricity","To manufacture keyboards"],0],
+["Types of Artificial Intelligence","Narrow AI performs specific tasks. Artificial General Intelligence (AGI) describes a proposed system with broad human-level abilities. Artificial Superintelligence is hypothetical intelligence beyond humans.","Today's examples:\nRecommendation systems\nVoice assistants\nImage classifiers","Find an AI tool and identify the specific task it performs.","Which type describes most AI systems used today?",["Artificial Superintelligence","Narrow AI","Human-level AGI"],1],
+["Machine Learning Basics","Machine Learning (ML) is a branch of AI where systems learn patterns from data to make predictions or decisions instead of relying only on explicitly written rules.","Training examples → Learning patterns → New input → Prediction","Describe how a system could learn to identify spam messages.","What does machine learning use to learn patterns?",["Data and examples","Only screen colors","Random passwords"],0],
+["Deep Learning and Neural Networks","Deep Learning uses neural networks with multiple layers to learn complex patterns. It is widely used in image recognition, speech processing and modern language systems.","AI\n└── Machine Learning\n    └── Deep Learning","Explain the relationship between AI, machine learning and deep learning.","Deep Learning is a branch of what?",["Web design","Machine Learning","Database administration"],1],
+["AI in Everyday Life","AI is used in education, agriculture, finance, healthcare, transport and business. It can help analyze information, automate tasks and support decisions, but it can make mistakes.","Examples:\nEducation → Learning support\nAgriculture → Crop analysis\nFinance → Fraud detection","Choose one problem in your community that AI might help address.","What is a responsible way to use AI?",["Trust every answer without checking","Share private data everywhere","Verify important outputs and protect privacy"],2]
+]},
+{
+title:"Level 2 — Data and Machine Learning",
+desc:"Learn how data, models, training and evaluation power machine learning.",
+lessons:[
+["Understanding Data","Data is information used by computer systems. It can be text, numbers, images, audio or video. Good data should be relevant, accurate and appropriately collected.","Example dataset:\nAge: 19\nCountry: Ethiopia\nCourse: Programming","Identify five examples of data that a learning application could collect responsibly.","Which is an example of structured data?",["A database table of users","A random sound recording","An unorganized video"],0],
+["Data Preparation","Data preparation includes cleaning errors, handling missing values, removing duplicates and transforming information into useful formats. Poor-quality data can lead to unreliable results.","Raw data → Clean data → Organized data → Model","Explain why duplicate records may cause problems in a dataset.","What is the purpose of data cleaning?",["Improve data quality","Make data less accurate","Delete every useful record"],0],
+["Supervised and Unsupervised Learning","Supervised learning uses labeled examples. Unsupervised learning looks for patterns in data without supplied labels. Both are important machine-learning approaches.","Supervised: Emails labeled spam or not spam.\nUnsupervised: Grouping customers by behavior.","Give one example of a supervised learning task.","Which approach uses labeled training examples?",["Unsupervised learning","Supervised learning","Random guessing"],1],
+["Training and Testing Models","Training adjusts a model using examples. Testing evaluates performance on separate data. Keeping test data separate helps measure how well a model handles unfamiliar examples.","Dataset → Training set → Model\nTest set → Evaluation","Explain why testing on the same examples used for training can be misleading.","Why use separate test data?",["To evaluate performance on unseen examples","To increase file size","To hide model errors"],0],
+["Model Evaluation and Overfitting","Accuracy measures the proportion of correct predictions. Precision and recall measure different aspects of classification quality. Overfitting happens when a model learns training details too closely and performs poorly on new data.","Overfitting:\nExcellent training results\nPoor results on new examples","Give an example where a model could make a harmful mistake.","What is overfitting?",["A model memorizes training patterns and generalizes poorly","A model has no input","A computer runs out of battery"],0]
+]},
+{
+title:"Level 3 — Generative AI and Prompt Engineering",
+desc:"Understand language models, image generation, prompting and responsible AI use.",
+lessons:[
+["What Is Generative AI?","Generative AI creates new content such as text, images, audio, video and code based on patterns learned during training.","Prompt → Generative model → Generated output","Identify one useful task for a generative AI tool.","What does generative AI do?",["Creates new content","Only stores files","Only repairs hardware"],0],
+["Large Language Models","Large Language Models (LLMs) are trained on large amounts of text to process and generate language. They generate responses based on learned patterns and context.","User prompt → Tokens → Model processing → Response","Ask an AI assistant to explain a difficult concept and check its explanation.","What do LLMs primarily work with?",["Language and text","Electric motors","Network cables"],0],
+["Prompt Engineering","Prompt engineering means designing clear instructions to guide AI outputs. Useful prompts provide a task, context, constraints and desired format.","Example:\nExplain HTML to a beginner.\nUse three examples.\nFinish with a short quiz.","Write a prompt that asks AI to create a beginner study plan.","Which prompt is more useful?",["Help me","Explain Python loops to a beginner with two examples"],1],
+["AI Image and Media Generation","Generative models can create images and other media from descriptions. Good instructions specify the subject, composition, style and intended result. Generated media may need review for errors.","Prompt → Image model → Generated image","Write a detailed description for an educational illustration.","What guides a text-to-image model?",["A written prompt","A keyboard brand","A database password"],0],
+["AI Limitations and Hallucinations","AI can produce incorrect or invented information, sometimes called hallucinations. It may reflect bias in training data and does not guarantee truth. Important claims need independent verification.","AI response → Verify facts → Reliable sources → Final decision","Ask an AI tool a factual question and verify the answer using a trustworthy source.","What is an AI hallucination?",["An invented or incorrect output presented as information","A computer screen effect","A type of database"],0]
+]},
+{
+title:"Level 4 — Python and AI Development",
+desc:"Start building AI-related programs using Python, libraries and APIs.",
+lessons:[
+["Python for AI","Python is widely used in AI because of its readable syntax and ecosystem of libraries. Variables, functions, loops and data structures form the foundation.","name = 'MindBook'\nprint('Hello', name)","Write a Python program that displays a welcome message.","Which language is widely used in AI development?",["Python","HTML only","CSS only"],0],
+["Python Libraries","Libraries provide reusable code. NumPy supports numerical computing, pandas helps work with data, and Matplotlib creates visualizations. Scikit-learn offers machine-learning tools.","import numpy as np\nnumbers = np.array([1,2,3])\nprint(numbers.mean())","Research one Python library and describe what it helps developers do.","Which library is commonly used for data analysis?",["pandas","HTML","CSS"],0],
+["Working with Data","Python can load, filter, transform and summarize datasets. Data analysis helps developers understand information before building models.","import pandas as pd\ndata = pd.DataFrame({'score':[70,80,90]})\nprint(data['score'].mean())","Imagine a dataset of course scores. Identify a useful question you could analyze.","What does data analysis help us do?",["Understand information and patterns","Change phone hardware","Create passwords only"],0],
+["Introduction to AI APIs","An API allows an application to communicate with an external service. AI APIs can receive prompts and return model-generated results. API keys must be kept secret on a secure server.","Application → Backend → AI API → Backend → User","Draw how MindBook could send a question to an AI service safely.","Where should a secret API key normally be stored?",["Public HTML code","Secure backend environment","A public GitHub repository"],1],
+["Build a Simple AI Application","An AI application combines a user interface, application logic and a model service. It should handle errors, validate input and explain that generated responses may be incorrect.","User question → Backend validation → AI service → Response","Plan a simple AI study assistant: describe its input, processing and output.","What is an important part of a reliable AI app?",["Error handling and input validation","Exposing secret keys","Accepting every response as true"],0]
+]},
+{
+title:"Level 5 — Advanced AI and Real-World Systems",
+desc:"Explore neural networks, natural language processing, computer vision and AI system design.",
+lessons:[
+["Neural Network Concepts","Neural networks contain connected units arranged in layers. During training, parameters are adjusted to reduce prediction errors. Neural networks can learn complex relationships.","Input layer → Hidden layers → Output layer","Describe the input and output of a simple image classifier.","What is adjusted during neural network training?",["Model parameters","Monitor brightness","Keyboard layout"],0],
+["Natural Language Processing","Natural Language Processing (NLP) helps computers work with human language. Tasks include translation, sentiment analysis, summarization and text classification.","Text → Tokenization → Model → Language result","Describe how an educational app could use NLP to summarize a lesson.","Which task is an NLP application?",["Text translation","Battery charging","Screen rotation"],0],
+["Computer Vision","Computer vision enables systems to analyze images and video. Applications include object detection, image classification and medical image analysis. Results need careful evaluation.","Image → Vision model → Detected objects","Suggest a computer vision application that could help agriculture.","What does object detection identify?",["Objects and their locations in images","User passwords","Internet prices"],0],
+["AI Agents and Automation","An AI agent can use a model, tools and instructions to work toward a goal. Automation connects steps into a workflow. Actions involving money, accounts or important data need safeguards and human oversight.","Goal → Plan → Tool use → Check result","Design a safe workflow that helps learners organize their study schedule.","Why should important agent actions have safeguards?",["To prevent harmful or unintended actions","To remove all human control","To expose private information"],0],
+["AI Ethics, Bias and Privacy","Responsible AI considers fairness, privacy, transparency, safety and accountability. Systems should minimize personal data collection and be evaluated for unequal outcomes.","Responsible AI:\nFairness\nPrivacy\nTransparency\nSafety\nAccountability","Identify one privacy risk in an AI learning platform and how to reduce it.","What does data minimization mean?",["Collect only data needed for a clear purpose","Collect everything possible","Publish private information"],0]
+]},
+{
+title:"Level 6 — AI Engineering and Final Projects",
+desc:"Learn deployment, evaluation, security and how to design useful AI products.",
+lessons:[
+["Designing an AI Product","AI product development starts with a real problem, intended users and measurable goals. Developers decide whether AI is necessary and how success will be evaluated.","Problem → Users → Requirements → Prototype → Evaluation","Write a one-paragraph idea for an AI feature in MindBook.","What should guide an AI product idea?",["A real user need","A fashionable model name","Random features"],0],
+["RAG and Knowledge-Based AI","Retrieval-Augmented Generation (RAG) combines information retrieval with text generation. A system retrieves relevant documents and supplies them as context to a model. Sources should be checked.","Question → Retrieve documents → Model context → Answer","Explain how MindBook could answer questions using its own approved course materials.","What does RAG add to a language model workflow?",["Retrieved relevant information","A new screen color","A faster keyboard"],0],
+["AI Evaluation and Reliability","AI systems need evaluation before and after deployment. Developers test accuracy, relevance, safety, bias, latency and cost. Monitoring helps detect problems over time.","Test → Measure → Improve → Monitor","Create three tests for an AI tutor that explains programming concepts.","Why monitor an AI application after launch?",["Its performance and risks can change","Testing is no longer necessary","To delete user feedback"],0],
+["AI Security and Deployment","AI systems need secure APIs, access controls, input validation, privacy protections and monitoring. Deployment makes a tested application available to users. Never expose credentials in frontend code.","Frontend → Secure backend → Model provider\nSecrets stay on the backend.","List three security controls for an AI-powered website.","Where should model API requests with secret keys be handled?",["Secure backend","Public browser source code","A public text file"],0],
+["Final Project — Build an AI Learning Assistant","Bring together your skills to design an AI learning assistant. It should accept a learner question, use approved learning content where possible, explain concepts clearly, handle errors and protect user data.","Final project stages:\n1. Define the learner problem\n2. Design the interface\n3. Build the backend\n4. Connect an AI model securely\n5. Test accuracy and safety\n6. Deploy and improve","Write a project plan for an AI learning assistant. Include its users, features, data, security and testing plan.","What makes an AI project successful?",["Solving a real problem safely and reliably","Using the biggest model available","Generating the longest answers"],0]
+]}
+];
 
-function answer(lesson, choice) {
-  const feedback = document.getElementById("f" + lesson);
-  const completeButton = document.getElementById("c" + lesson);
+let progress={};
+let activeLevel=0;
 
-  if (choice === correctAnswers[lesson]) {
-    feedback.textContent = "Correct! Excellent work.";
-    feedback.style.color = "#FFD700";
-    completeButton.disabled = false;
-  } else {
-    feedback.textContent = "Not quite. Review the lesson and try again.";
-    feedback.style.color = "#ff7777";
-  }
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"{}");
+  if(saved&&typeof saved==="object")progress=saved;
+ }catch(e){progress={};}
+ levels.forEach((l,i)=>{
+  if(!Array.isArray(progress[i]))progress[i]=[];
+  progress[i]=progress[i].filter(n=>Number.isInteger(n)&&n>=0&&n<5);
+ });
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(progress));}
+ catch(e){alert("Progress could not be saved in this browser.");}
+}
+function count(){return levels.reduce((s,l,i)=>s+progress[i].length,0);}
+function unlocked(i){return i===0||progress[i-1].length===5;}
+
+function renderLevels(){
+ document.getElementById("lessonArea").style.display="none";
+ const list=document.getElementById("levelList");
+ list.style.display="block";
+ list.innerHTML="";
+ levels.forEach((l,i)=>{
+  const n=progress[i].length;
+  const card=document.createElement("section");
+  card.className="level "+(unlocked(i)?"active":"locked");
+  card.innerHTML=`
+   <h2>${unlocked(i)?"🔓":"🔒"} ${l.title}</h2>
+   <p>${l.desc}</p>
+   <p>${n} / 5 lessons completed</p>
+   <div class="progress"><div class="bar" style="width:${n*20}%"></div></div>
+   <button ${unlocked(i)?"":"disabled"} onclick="openLevel(${i})">
+   ${n===5?"Review Level":unlocked(i)?"Start / Continue":"Locked"}
+   </button>`;
+  list.appendChild(card);
+ });
+ document.getElementById("overall").textContent=count()+" of 30 lessons completed — "+Math.round(count()/30*100)+"%";
+ document.getElementById("overallBar").style.width=(count()/30*100)+"%";
 }
 
-function completeLesson(lesson) {
-  if (!completed.includes(lesson)) {
-    completed.push(lesson);
-    localStorage.setItem(
-      "mindbook_ai_level1",
-      JSON.stringify(completed)
-    );
-  }
-  updateProgress();
+function openLevel(i){
+ if(!unlocked(i))return;
+ activeLevel=i;
+ document.getElementById("levelList").style.display="none";
+ document.getElementById("lessonArea").style.display="block";
+ document.getElementById("levelTitle").textContent=levels[i].title;
+ document.getElementById("levelDescription").textContent=levels[i].desc;
+ renderLessons();
+ window.scrollTo(0,0);
 }
 
-function updateProgress() {
-  const count = completed.length;
-  const percent = count * 20;
-
-  document.getElementById("progressText").textContent =
-    count + " of 5 lessons completed — " + percent + "%";
-
-  document.getElementById("progressFill").style.width =
-    percent + "%";
-
-  completed.forEach(id => {
-    document.getElementById("c" + id).textContent = "✓ Completed";
-    document.getElementById("c" + id).disabled = true;
-  });
-
-  if (count === 5) {
-    document.getElementById("finishMessage").textContent =
-      "🎉 Congratulations! You completed AI Foundations Level 1.";
-  }
+function renderLessons(){
+ const l=levels[activeLevel],done=progress[activeLevel];
+ document.getElementById("levelProgress").textContent=done.length+" of 5 lessons completed";
+ document.getElementById("levelBar").style.width=done.length*20+"%";
+ const area=document.getElementById("lessons");
+ area.innerHTML="";
+ l.lessons.forEach((lesson,i)=>{
+  const finished=done.includes(i);
+  const card=document.createElement("section");
+  card.className="lesson";
+  const opts=lesson[5].map((v,j)=>`
+   <label class="option"><input type="radio" name="ans${i}" value="${j}">${String.fromCharCode(65+j)}. ${v}</label>`).join("");
+  card.innerHTML=`
+   <details ${i===0?"open":""}>
+   <summary>Lesson ${i+1}: ${lesson[0]} ${finished?"✓":""}</summary>
+   <p>${lesson[1]}</p>
+   <h3>Example</h3><pre>${lesson[2]}</pre>
+   <h3>Practical Challenge</h3><p>${lesson[3]}</p>
+   <h3>Knowledge Check</h3><p>${lesson[4]}</p>
+   ${opts}
+   <p class="feedback" id="fb${i}"></p>
+   <button onclick="check(${i})">Check Answer</button>
+   <button id="done${i}" onclick="complete(${i})" disabled>${finished?"✓ Completed":"Mark Lesson Complete"}</button>
+   </details>`;
+  area.appendChild(card);
+  if(finished)card.querySelectorAll("input").forEach(x=>x.disabled=true);
+  if(finished)document.getElementById("done"+i).disabled=true;
+ });
+ document.getElementById("levelMessage").textContent=
+ done.length===5?"🎉 Level completed! The next level is unlocked.":"Pass each quiz and complete all five lessons to unlock the next level.";
 }
 
-updateProgress();
+function check(i){
+ const selected=document.querySelector('input[name="ans'+i+'"]:checked');
+ const fb=document.getElementById("fb"+i);
+ if(!selected){fb.textContent="Choose an answer first.";fb.style.color="#FFD700";return;}
+ if(Number(selected.value)===levels[activeLevel].lessons[i][6]){
+  fb.textContent="Correct! Excellent work.";
+  fb.style.color="#00dd88";
+  document.getElementById("done"+i).disabled=false;
+ }else{
+  fb.textContent="Not correct. Review the lesson and try again.";
+  fb.style.color="#ff7777";
+  document.getElementById("done"+i).disabled=true;
+ }
+}
+
+function complete(i){
+ if(progress[activeLevel].includes(i))return;
+ progress[activeLevel].push(i);
+ progress[activeLevel].sort((a,b)=>a-b);
+ save();
+ renderLessons();
+ renderLevels();
+ document.getElementById("lessonArea").style.display="block";
+ document.getElementById("levelList").style.display="none";
+}
+function showLevels(){renderLevels();window.scrollTo(0,0);}
+
+load();
+renderLevels();
 </script>
-
 </body>
 </html>
