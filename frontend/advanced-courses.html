@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>MindBook — Advanced Courses</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;line-height:1.6;padding-bottom:90px}
+main{width:min(94%,900px);margin:auto}
+header{text-align:center;padding:30px 15px}
+h1,h2,h3{color:#FFD700}
+.logo{font-size:30px;color:#FFD700;font-weight:bold}
+.sub{color:#aaa}
+.hero,.course{background:#111;border:1px solid #494000;border-radius:15px;padding:18px;margin:15px 0}
+.hero{background:linear-gradient(135deg,#211b00,#111)}
+.tag{display:inline-block;background:#302800;color:#FFD700;padding:5px 10px;border-radius:20px;font-size:12px}
+.course h3{margin-bottom:5px}
+.course p{color:#bbb}
+.details{font-size:13px;color:#aaa}
+button,.back{display:inline-block;background:#FFD700;color:#050505;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;text-decoration:none;margin-top:8px}
+button:disabled{background:#555;color:#ccc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.notice{border-left:3px solid #FFD700;padding:12px;background:#171717;color:#ccc}
+nav{position:fixed;bottom:10px;left:4%;width:92%;height:65px;background:#111;border:1px solid #665500;border-radius:16px;display:flex;justify-content:space-around;align-items:center}
+nav a{color:#FFD700;text-decoration:none;font-size:12px;text-align:center}
+nav span{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">📚 MindBook</div>
+<p class="sub">ADVANCED LEARNING CENTER</p>
+</header>
+
+<main>
+<section class="hero">
+<span class="tag">PROFESSIONAL LEARNING</span>
+<h1>Go Beyond the Basics.</h1>
+<p>Build advanced knowledge through structured lessons, practical exercises, assessments and real-world projects.</p>
+<p class="sub">Our goal is to teach skills you can actually use—not just give you course descriptions.</p>
+</section>
+
+<h2>🎓 Advanced Course Catalog</h2>
+
+<div class="grid">
+<article class="course">
+<span class="tag">COURSE 01</span>
+<h3>Professional Web Development</h3>
+<p>Build complete websites and web applications using modern frontend and backend technologies.</p>
+<div class="details">HTML • CSS • JavaScript • APIs • Backend • Database</div>
+<p><strong>Course structure:</strong> Modules, practical assignments, assessments and a final project.</p>
+<button onclick="openCourse('web')">View Course</button>
+</article>
+
+<article class="course">
+<span class="tag">COURSE 02</span>
+<h3>Advanced Artificial Intelligence</h3>
+<p>Study machine learning, generative AI, model development and practical AI applications.</p>
+<div class="details">Python • Machine Learning • LLMs • AI Engineering</div>
+<p class="details">Course development planned.</p>
+<button disabled>Coming Next</button>
+</article>
+
+<article class="course">
+<span class="tag">COURSE 03</span>
+<h3>Professional Cybersecurity</h3>
+<p>Develop defensive security skills, investigate vulnerabilities and practice in authorized labs.</p>
+<div class="details">Networking • Web Security • SOC • Incident Response</div>
+<p class="details">Course development planned.</p>
+<button disabled>Coming Next</button>
+</article>
+
+<article class="course">
+<span class="tag">COURSE 04</span>
+<h3>Business & Financial Intelligence</h3>
+<p>Learn financial analysis, business strategy, risk management and practical decision-making.</p>
+<div class="details">Finance • Analysis • Business • Risk</div>
+<p class="details">Course development planned.</p>
+<button disabled>Coming Next</button>
+</article>
+</div>
+
+<section class="notice">
+<strong>About Premium:</strong>
+<p>Advanced courses are being developed as complete learning programs. Premium access will be connected after secure accounts, subscription verification and payment integration are ready. No payment is being collected on this page.</p>
+</section>
+
+<section class="course" id="courseInfo" hidden>
+<h2>Professional Web Development</h2>
+<p>This will be our first complete advanced course. We will build it lesson by lesson with explanations, working examples, practical tasks, tests and a final portfolio project.</p>
+<h3>Planned modules</h3>
+<ol>
+<li>Professional HTML and CSS architecture</li>
+<li>Advanced JavaScript and DOM</li>
+<li>APIs and asynchronous programming</li>
+<li>Backend development and databases</li>
+<li>Authentication and application security</li>
+<li>Deployment and final real-world project</li>
+</ol>
+<p class="details">The full course lessons are not published yet. We will create the actual teaching material next.</p>
+<button onclick="document.getElementById('courseInfo').hidden=true">Close</button>
+</section>
+</main>
+
+<nav>
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="books.html"><span>📚</span>Books</a>
+<a href="goals.html"><span>🎯</span>Goals</a>
+<a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+
+<script>
+function openCourse(id){
+if(id==='web'){
+const panel=document.getElementById('courseInfo');
+panel.hidden=false;
+panel.scrollIntoView({behavior:'smooth'});
+}
+}
+</script>
+</body>
+</html>
