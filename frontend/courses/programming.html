@@ -1,60 +1,224 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Programming - MindBook</title>
-<link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programming Academy | MindBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .progress-track {
+      height: 12px;
+      background: #333;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #FFD700;
+      transition: width .3s;
+    }
+    .level {
+      border: 1px solid #444;
+      padding: 18px;
+      border-radius: 16px;
+      margin: 14px 0;
+      background: #111;
+    }
+    .level h3 { color: #FFD700; margin-bottom: 8px; }
+    .lesson-content {
+      line-height: 1.7;
+      color: #ddd;
+      margin-top: 15px;
+    }
+    .lesson-content code {
+      color: #FFD700;
+      background: #222;
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+    .answer {
+      display: block;
+      margin: 10px 0;
+      padding: 12px;
+      background: #222;
+      border-radius: 10px;
+      color: white;
+    }
+    .answer input { margin-right: 8px; }
+    #feedback { margin-top: 12px; }
+    .back-link {
+      display: inline-block;
+      color: #FFD700;
+      margin: 15px;
+      text-decoration: none;
+    }
+    .locked { color: #999; }
+    button:disabled { opacity: .5; }
+  </style>
 </head>
 
 <body>
 
-<div class="header">
+<a class="back-link" href="../index.html">← Back to MindBook</a>
 
-<div class="logo">
-💻 Programming
-</div>
+<header class="header">
+  <div class="logo">💻 Programming Academy</div>
+  <h2 class="welcome">Start Your Coding Journey 🚀</h2>
+  <p class="subtitle">Learn. Practice. Build. Become a Developer.</p>
+</header>
 
-<h2 class="welcome">
-Chapter 1: Start Your Coding Journey 🚀
-</h2>
+<section class="card">
+  <h2>🎯 Your Learning Progress</h2>
+  <p id="progressText">0 of 5 levels completed</p>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</section>
 
-<p class="subtitle">
-Learn how computers think and how to build technology.
-</p>
+<main class="container">
 
-</div>
+  <section class="level">
+    <h3>Level 1 — Programming Foundations</h3>
+    <p>Understand computers, algorithms and your first code.</p>
+    <p>📖 5 lessons · Beginner</p>
+    <details open>
+      <summary>Lesson 1: What is Programming?</summary>
+      <div class="lesson-content">
+        <h3>What is programming?</h3>
+        <p>
+          Programming is the process of writing instructions
+          that tell a computer what to do.
+        </p>
 
+        <h3>Why do we use programming?</h3>
+        <ul>
+          <li>To build websites and applications.</li>
+          <li>To automate repetitive tasks.</li>
+          <li>To solve real-world problems.</li>
+          <li>To create technology.</li>
+        </ul>
 
-<div class="card">
+        <h3>Example</h3>
+        <p>A simple instruction in JavaScript:</p>
+        <pre><code>console.log("Hello, MindBook!");</code></pre>
+        <p>This tells the computer to display a message.</p>
 
-<h2>📖 Lesson 1: What is Programming?</h2>
+        <h3>Important concept</h3>
+        <p>
+          A programmer thinks about a problem, creates
+          instructions, tests them and improves the solution.
+        </p>
 
-<p>
-Programming is the process of giving instructions to computers
-to solve problems and create software.
-</p>
+        <hr>
+        <h3>🧠 Knowledge Check</h3>
+        <p>What is programming?</p>
 
-<button>
-Start Lesson
-</button>
+        <label class="answer">
+          <input type="radio" name="quiz" value="a">
+          Playing computer games
+        </label>
+        <label class="answer">
+          <input type="radio" name="quiz" value="b">
+          Giving instructions to a computer
+        </label>
+        <label class="answer">
+          <input type="radio" name="quiz" value="c">
+          Buying a computer
+        </label>
 
-</div>
+        <button onclick="checkQuiz()">Check Answer</button>
+        <p id="feedback" aria-live="polite"></p>
 
+        <button id="completeButton" onclick="completeLesson()" disabled>
+          Mark Lesson Complete
+        </button>
+      </div>
+    </details>
+  </section>
 
-<div class="card">
+  <section class="level">
+    <h3>Level 2 — Core Programming</h3>
+    <p>Variables, data types, conditions, loops and functions.</p>
+    <p class="locked">🔒 Coming next</p>
+  </section>
 
-<h2>🧠 Practice Challenge</h2>
+  <section class="level">
+    <h3>Level 3 — Web Development</h3>
+    <p>HTML, CSS, JavaScript, DOM and responsive websites.</p>
+    <p class="locked">🔒 Coming next</p>
+  </section>
 
-<p>
-Create your first simple program and train your problem-solving mind.
-</p>
+  <section class="level">
+    <h3>Level 4 — Advanced Development</h3>
+    <p>Python, APIs, backend concepts and application development.</p>
+    <p class="locked">🔒 Coming next</p>
+  </section>
 
-<button>
-Practice
-</button>
+  <section class="level">
+    <h3>Level 5 — Professional Projects</h3>
+    <p>Build, test and publish real-world applications.</p>
+    <p class="locked">🔒 Coming next</p>
+  </section>
 
-</div>
+</main>
 
+<script>
+  const storageKey = "mindbook_programming_lesson1";
+  let quizPassed = false;
+
+  function checkQuiz() {
+    const selected = document.querySelector(
+      'input[name="quiz"]:checked'
+    );
+    const feedback = document.getElementById("feedback");
+
+    if (!selected) {
+      feedback.textContent = "Choose an answer first.";
+      feedback.style.color = "#FFD700";
+      return;
+    }
+
+    if (selected.value === "b") {
+      quizPassed = true;
+      feedback.textContent = "Correct! Excellent work. 🎉";
+      feedback.style.color = "#00dd88";
+      document.getElementById("completeButton").disabled = false;
+    } else {
+      feedback.textContent = "Not quite. Review the lesson and try again.";
+      feedback.style.color = "#ff7777";
+    }
+  }
+
+  function updateProgress() {
+    const completed = localStorage.getItem(storageKey) === "true";
+    const percent = completed ? 20 : 0;
+
+    document.getElementById("progressText").textContent =
+      completed ? "1 of 5 levels started — Lesson 1 completed" :
+      "0 of 5 levels completed";
+
+    document.getElementById("progressFill").style.width =
+      percent + "%";
+
+    if (completed) {
+      document.getElementById("completeButton").textContent =
+        "✓ Lesson Completed";
+      document.getElementById("completeButton").disabled = true;
+    }
+  }
+
+  function completeLesson() {
+    if (!quizPassed) return;
+
+    localStorage.setItem(storageKey, "true");
+    updateProgress();
+  }
+
+  updateProgress();
+</script>
 
 </body>
 </html>
