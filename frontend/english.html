@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>English Academy | MindBook</title>
+  <style>
+    :root {
+      --gold: #ffd700;
+      --bg: #050505;
+      --panel: #111;
+      --muted: #aaa;
+      --line: #292929;
+      --green: #38c982;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      line-height: 1.65;
+    }
+    header {
+      padding: 18px 6%;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { color: var(--gold); font-weight: 800; font-size: 20px; }
+    a { color: var(--gold); text-decoration: none; }
+    main { width: min(1050px, 92%); margin: auto; padding: 28px 0 60px; }
+    .hero {
+      padding: 34px 24px;
+      border: 1px solid #5b4b00;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #171400, #101010 65%);
+      margin-bottom: 26px;
+    }
+    .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 2px; font-weight: bold; }
+    h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.15; margin: 10px 0; }
+    h2 { font-size: 23px; margin-top: 0; }
+    h3 { margin: 8px 0; }
+    p { color: #ccc; }
+    .gold { color: var(--gold); }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .stat { background: #202020; border: 1px solid var(--line); padding: 8px 12px; border-radius: 9px; font-size: 13px; }
+    .section-title { margin: 30px 0 14px; }
+    .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
+    .level, .lesson-panel, .info-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .level.active { border-color: var(--gold); }
+    .level-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .tag { color: var(--gold); font-size: 12px; font-weight: bold; }
+    .status { color: var(--green); font-size: 12px; }
+    .locked { color: #999; font-size: 12px; }
+    .unit-list { padding-left: 20px; color: #bbb; font-size: 14px; }
+    .progress-track { background: #303030; height: 9px; border-radius: 20px; overflow: hidden; margin: 12px 0; }
+    .progress-fill { height: 100%; width: 0; background: var(--gold); transition: width .25s; }
+    button {
+      background: var(--gold);
+      color: #080808;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 5px 5px 5px 0;
+    }
+    button.secondary { background: #242424; color: white; border: 1px solid #444; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .lesson-panel { margin-top: 22px; }
+    .lesson-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+    .lesson-nav button { font-size: 12px; padding: 8px 10px; }
+    .lesson-nav button.selected { outline: 2px solid var(--gold); }
+    .lesson-body { border-top: 1px solid var(--line); padding-top: 15px; }
+    .example, .tip { background: #1b1b1b; border-left: 3px solid var(--gold); padding: 12px 15px; border-radius: 7px; margin: 14px 0; }
+    .question { font-weight: bold; color: white; }
+    .answer {
+      display: block; width: 100%; text-align: left;
+      background: #202020; color: white; border: 1px solid #444;
+      margin: 8px 0; font-weight: normal;
+    }
+    .answer.correct { border-color: var(--green); color: var(--green); }
+    .answer.wrong { border-color: #e36b6b; color: #ff9999; }
+    .feedback { min-height: 28px; font-weight: bold; }
+    .success { color: var(--green); }
+    .error { color: #ff9999; }
+    .small { font-size: 13px; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); text-align: center; padding: 22px; color: #888; font-size: 13px; }
+    @media (max-width: 500px) {
+      header { padding: 14px 4%; }
+      main { width: 92%; padding-top: 18px; }
+      .hero { padding: 25px 17px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">MINDBOOK</div>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">MINDBOOK ENGLISH ACADEMY</div>
+    <h1>Master English.<br><span class="gold">Open Your World.</span></h1>
+    <p>A structured journey from beginner English to advanced international communication. Learn, practise, test yourself and grow step by step.</p>
+    <div class="stats">
+      <div class="stat">6 CEFR stages: A1–C2</div>
+      <div class="stat">30 learning units</div>
+      <div class="stat">Practice + assessments</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Your learning journey</h2>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="lesson-panel" id="classroom">
+    <div class="eyebrow">YOUR CLASSROOM · LEVEL 1</div>
+    <h2>Beginner English — A1</h2>
+    <p>Build the foundations: understand simple English, introduce yourself and create clear everyday sentences.</p>
+    <div class="small" id="progressText">0 of 5 units completed</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="lesson-nav" id="lessonNav"></div>
+    <div class="lesson-body" id="lessonContent"></div>
+  </section>
+
+  <section class="info-panel" style="margin-top:22px">
+    <h3 class="gold">How MindBook English works</h3>
+    <p>Study each unit, answer its assessment and complete the practice task. Your completed units are saved on this device. Future levels will unlock as their lessons and assessments are developed.</p>
+    <p class="small">Learning note: CEFR is the Common European Framework of Reference for Languages. It describes six proficiency stages from A1 beginner to C2 mastery.</p>
+  </section>
+</main>
+
+<footer>MindBook — Build Your Mind. Build Your Future.</footer>
+
+<script>
+const levels = [
+  {name:"Beginner", code:"A1", title:"English Foundations", units:["Alphabet and pronunciation","Basic vocabulary","Simple sentence building","Introducing yourself","Everyday expressions"]},
+  {name:"Elementary", code:"A2", title:"Everyday English", units:["Daily routines and time","Past and future basics","Questions and answers","Shopping and travel","Listening to everyday English"]},
+  {name:"Intermediate", code:"B1", title:"Confident Communication", units:["Connected sentences","Telling stories and experiences","Reading for meaning","Expressing opinions","Practical emails and messages"]},
+  {name:"Upper Intermediate", code:"B2", title:"Professional English", units:["Advanced grammar accuracy","Workplace communication","Presentations and interviews","Reports and formal emails","Discussion and argument"]},
+  {name:"Advanced", code:"C1", title:"Academic and Global English", units:["Advanced vocabulary and nuance","Academic reading","Research and essay writing","Critical discussion and debate","Understanding complex speech"]},
+  {name:"Mastery", code:"C2", title:"International Fluency", units:["Precision and natural expression","Persuasive communication","Professional negotiation","Public speaking and leadership","Cultural and contextual fluency"]}
+];
+
+const lessons = [
+  {
+    title:"Meet the English Alphabet",
+    objective:"Recognise the 26 letters and understand the difference between letter names and sounds.",
+    explanation:"English uses 26 letters. They have uppercase forms (A, B, C) and lowercase forms (a, b, c). Letters combine to form words. A letter's name and its sound in a word are not always the same.",
+    example:"A a — apple | B b — book | C c — cat",
+    tip:"Say each example aloud. Listen to the first sound in each word.",
+    question:"How many letters are in the English alphabet?",
+    options:["24","26","28","30"], correct:1,
+    reason:"The modern English alphabet has 26 letters.",
+    practice:"Write five English words you know. Read each word aloud."
+  },
+  {
+    title:"Build Your Basic Vocabulary",
+    objective:"Learn useful words for people, places and everyday objects.",
+    explanation:"Vocabulary means the words you know and can use. Start with words from your daily life. Learn a word together with its meaning and an example sentence.",
+    example:"Book = a thing you read. Example: This is my book. | Water = something we drink. Example: I drink water.",
+    tip:"Learn five useful words each day and use each in your own sentence.",
+    question:"Which word names something you can read?",
+    options:["Water","Book","Run","Happy"], correct:1,
+    reason:"A book is something you can read.",
+    practice:"Write three objects around you in English and make one sentence with each."
+  },
+  {
+    title:"Create Simple Sentences",
+    objective:"Understand a basic English sentence and put words in the right order.",
+    explanation:"A simple sentence usually has a subject and a verb. The subject tells us who or what the sentence is about. The verb tells us an action or state.",
+    example:"I learn English. | She reads a book. | They are students.",
+    tip:"A useful starting pattern is Subject + Verb + Object: I + study + English.",
+    question:"Which sentence has the correct word order?",
+    options:["English I study.","Study I English.","I study English.","I English study."], correct:2,
+    reason:"The natural order is subject, verb, then object: I study English.",
+    practice:"Write three sentences about yourself using I am, I like and I study."
+  },
+  {
+    title:"Introduce Yourself",
+    objective:"Share your name, location, interests and learning goals in simple English.",
+    explanation:"Introductions help you begin conversations. Use short, clear sentences. You can say your name, where you are from, what you do and what you enjoy.",
+    example:"Hello! My name is Bekalu. I am from Ethiopia. I am a student. I enjoy learning technology.",
+    tip:"You do not need complicated words. Clear communication is more important than long sentences.",
+    question:"Which is a natural way to introduce your name?",
+    options:["I name am Bekalu.","My name is Bekalu.","Name my Bekalu.","I Bekalu name."], correct:1,
+    reason:"'My name is...' is a correct and common introduction.",
+    practice:"Write a four-sentence introduction about yourself."
+  },
+  {
+    title:"Use Everyday Expressions",
+    objective:"Use polite greetings, questions and responses in daily conversations.",
+    explanation:"Everyday expressions make conversations easier. Use greetings when meeting people, polite words when asking for help and simple responses to keep a conversation going.",
+    example:"Hello! | How are you? | I am fine, thank you. | Please. | Excuse me. | Thank you. | You are welcome.",
+    tip:"Practise both sides of a conversation: ask a question, then answer it.",
+    question:"Someone says 'Thank you.' What is a polite response?",
+    options:["Good night.","You are welcome.","I am a book.","Where are you?"], correct:1,
+    reason:"'You are welcome' is a polite response to 'Thank you.'",
+    practice:"Write a short conversation with a greeting, a question and a polite response."
+  }
+];
+
+let completed = [];
+let current = 0;
+try {
+  const saved = JSON.parse(localStorage.getItem("mindbook_english_level1") || "[]");
+  if (Array.isArray(saved)) completed = saved.filter(n => Number.isInteger(n) && n >= 0 && n < lessons.length);
+} catch (e) { completed = []; }
+
+function renderLevels() {
+  document.getElementById("levels").innerHTML = levels.map((level, i) => {
+    const active = i === 0;
+    return `
+      <article class="level ${active ? "active" : ""}">
+        <div class="level-top">
+          <span class="tag">LEVEL ${i + 1} · ${level.code}</span>
+          <span class="${active ? "status" : "locked"}">${active ? "● Available" : "○ Coming soon"}</span>
+        </div>
+        <h3>${level.title}</h3>
+        <p class="small">${level.name} English</p>
+        <ol class="unit-list">${level.units.map(unit => `<li>${unit}</li>`).join("")}</ol>
+        ${active ? '<a href="#classroom"><button type="button">Enter Level 1</button></a>' : '<button type="button" class="secondary" disabled>Locked</button>'}
+      </article>`;
+  }).join("");
+}
+
+function renderProgress() {
+  const count = completed.length;
+  document.getElementById("progressText").textContent = `${count} of 5 units completed`;
+  document.getElementById("progressFill").style.width = `${count * 20}%`;
+}
+
+function renderLesson() {
+  const lesson = lessons[current];
+  document.getElementById("lessonNav").innerHTML = lessons.map((item, i) =>
+    `<button type="button" class="secondary ${current === i ? "selected" : ""}" onclick="selectLesson(${i})">${i + 1}. ${item.title}</button>`
+  ).join("");
+
+  const done = completed.includes(current);
+  document.getElementById("lessonContent").innerHTML = `
+    <div class="tag">UNIT ${current + 1} OF 5 ${done ? "· COMPLETED ✓" : ""}</div>
+    <h2>${lesson.title}</h2>
+    <p><strong class="gold">Learning objective:</strong> ${lesson.objective}</p>
+    <p>${lesson.explanation}</p>
+    <div class="example"><strong class="gold">Examples</strong><br>${lesson.example}</div>
+    <div class="tip"><strong class="gold">Learning tip</strong><br>${lesson.tip}</div>
+    <h3>Knowledge check</h3>
+    <p class="question">${lesson.question}</p>
+    <div id="answers">${lesson.options.map((option, i) =>
+      `<button type="button" class="answer" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${option}</button>`
+    ).join("")}</div>
+    <p id="feedback" class="feedback" aria-live="polite">${done ? "You have completed this unit. You can practise again." : "Choose the best answer to complete this unit."}</p>
+    <div class="tip"><strong class="gold">Your practice task</strong><br>${lesson.practice}</div>
+    <button type="button" class="secondary" onclick="previousLesson()" ${current === 0 ? "disabled" : ""}>← Previous</button>
+    <button type="button" onclick="nextLesson()" ${current === lessons.length - 1 ? "disabled" : ""}>Next unit →</button>
+  `;
+}
+
+function selectLesson(index) {
+  current = index;
+  renderLesson();
+}
+
+function checkAnswer(index) {
+  const lesson = lessons[current];
+  const buttons = document.querySelectorAll("#answers button");
+  const feedback = document.getElementById("feedback");
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+    if (i === lesson.correct) button.classList.add("correct");
+    else if (i === index) button.classList.add("wrong");
+  });
+
+  if (index === lesson.correct) {
+    if (!completed.includes(current)) {
+      completed.push(current);
+      completed.sort((a,b) => a-b);
+      localStorage.setItem("mindbook_english_level1", JSON.stringify(completed));
+    }
+    feedback.className = "feedback success";
+    feedback.textContent = "Correct! " + lesson.reason + " Unit completed.";
+    renderProgress();
+    renderLessonNavOnly();
+  } else {
+    feedback.className = "feedback error";
+    feedback.textContent = "Not quite. " + lesson.reason + " Review the explanation and try again.";
+    buttons.forEach(button => button.disabled = false);
+  }
+}
+
+function renderLessonNavOnly() {
+  document.getElementById("lessonNav").innerHTML = lessons.map((item, i) =>
+    `<button type="button" class="secondary ${current === i ? "selected" : ""}" onclick="selectLesson(${i})">${i + 1}. ${item.title}${completed.includes(i) ? " ✓" : ""}</button>`
+  ).join("");
+}
+
+function previousLesson() {
+  if (current > 0) { current--; renderLesson(); }
+}
+function nextLesson() {
+  if (current < lessons.length - 1) { current++; renderLesson(); }
+}
+
+renderLevels();
+renderProgress();
+renderLesson();
+renderLessonNavOnly();
+</script>
+</body>
+</html>
