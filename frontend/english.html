@@ -1,323 +1,79 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050505">
-  <title>English Academy | MindBook</title>
-  <style>
-    :root {
-      --gold: #ffd700;
-      --bg: #050505;
-      --panel: #111;
-      --muted: #aaa;
-      --line: #292929;
-      --green: #38c982;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: #f5f5f5;
-      font-family: Arial, sans-serif;
-      line-height: 1.65;
-    }
-    header {
-      padding: 18px 6%;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand { color: var(--gold); font-weight: 800; font-size: 20px; }
-    a { color: var(--gold); text-decoration: none; }
-    main { width: min(1050px, 92%); margin: auto; padding: 28px 0 60px; }
-    .hero {
-      padding: 34px 24px;
-      border: 1px solid #5b4b00;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #171400, #101010 65%);
-      margin-bottom: 26px;
-    }
-    .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 2px; font-weight: bold; }
-    h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.15; margin: 10px 0; }
-    h2 { font-size: 23px; margin-top: 0; }
-    h3 { margin: 8px 0; }
-    p { color: #ccc; }
-    .gold { color: var(--gold); }
-    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .stat { background: #202020; border: 1px solid var(--line); padding: 8px 12px; border-radius: 9px; font-size: 13px; }
-    .section-title { margin: 30px 0 14px; }
-    .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
-    .level, .lesson-panel, .info-panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .level.active { border-color: var(--gold); }
-    .level-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-    .tag { color: var(--gold); font-size: 12px; font-weight: bold; }
-    .status { color: var(--green); font-size: 12px; }
-    .locked { color: #999; font-size: 12px; }
-    .unit-list { padding-left: 20px; color: #bbb; font-size: 14px; }
-    .progress-track { background: #303030; height: 9px; border-radius: 20px; overflow: hidden; margin: 12px 0; }
-    .progress-fill { height: 100%; width: 0; background: var(--gold); transition: width .25s; }
-    button {
-      background: var(--gold);
-      color: #080808;
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      margin: 5px 5px 5px 0;
-    }
-    button.secondary { background: #242424; color: white; border: 1px solid #444; }
-    button:disabled { opacity: .45; cursor: not-allowed; }
-    .lesson-panel { margin-top: 22px; }
-    .lesson-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
-    .lesson-nav button { font-size: 12px; padding: 8px 10px; }
-    .lesson-nav button.selected { outline: 2px solid var(--gold); }
-    .lesson-body { border-top: 1px solid var(--line); padding-top: 15px; }
-    .example, .tip { background: #1b1b1b; border-left: 3px solid var(--gold); padding: 12px 15px; border-radius: 7px; margin: 14px 0; }
-    .question { font-weight: bold; color: white; }
-    .answer {
-      display: block; width: 100%; text-align: left;
-      background: #202020; color: white; border: 1px solid #444;
-      margin: 8px 0; font-weight: normal;
-    }
-    .answer.correct { border-color: var(--green); color: var(--green); }
-    .answer.wrong { border-color: #e36b6b; color: #ff9999; }
-    .feedback { min-height: 28px; font-weight: bold; }
-    .success { color: var(--green); }
-    .error { color: #ff9999; }
-    .small { font-size: 13px; color: var(--muted); }
-    footer { border-top: 1px solid var(--line); text-align: center; padding: 22px; color: #888; font-size: 13px; }
-    @media (max-width: 500px) {
-      header { padding: 14px 4%; }
-      main { width: 92%; padding-top: 18px; }
-      .hero { padding: 25px 17px; }
-    }
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
+<title>English Academy | MindBook</title>
+<style>
+:root{--g:#ffd700;--bg:#050505;--p:#111;--line:#292929;--green:#38c982}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:16px/1.6 Arial,sans-serif}header{padding:15px 5%;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}a{color:var(--g);text-decoration:none}.brand,.gold,.tag{color:var(--g)}.brand{font-weight:800;font-size:20px}main{width:min(1100px,92%);margin:auto;padding:25px 0 55px}.hero,.panel,.level{background:var(--p);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px}.hero{background:linear-gradient(135deg,#201b00,#101010);border-color:#665500;padding:28px}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:8px 0}h2{margin:8px 0}.eyebrow,.tag{font-size:12px;font-weight:bold;letter-spacing:1px}.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.level.active{border-color:var(--g)}.level.done{border-color:var(--green)}.top{display:flex;justify-content:space-between;gap:8px}.status{font-size:12px;color:var(--green)}.muted,.small{color:#aaa;font-size:13px}.track{height:8px;background:#333;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;width:0;background:var(--g)}button{background:var(--g);color:#080808;border:0;border-radius:8px;padding:10px 14px;font-weight:bold;margin:4px 4px 4px 0;cursor:pointer}button.secondary,.answer{background:#242424;color:white;border:1px solid #444}button:disabled{opacity:.4}.nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.nav button{font-size:12px;padding:7px 10px}.nav .selected{outline:2px solid var(--g)}.example,.tip{background:#1c1c1c;border-left:3px solid var(--g);padding:12px;margin:12px 0;border-radius:6px}.answer{display:block;width:100%;text-align:left;margin:7px 0;font-weight:normal}.answer.correct{border-color:var(--green);color:var(--green)}.answer.wrong{border-color:#f77;color:#faa}.success{color:var(--green)}.error{color:#faa}.feedback{min-height:25px;font-weight:bold}footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#888;font-size:13px}@media(max-width:500px){main{padding-top:15px}.hero{padding:20px}}
+</style></head>
 <body>
-<header>
-  <div class="brand">MINDBOOK</div>
-  <a href="../index.html">← Back to Home</a>
-</header>
-
+<header><div class="brand">MINDBOOK</div><a href="index.html">← Back to Home</a></header>
 <main>
-  <section class="hero">
-    <div class="eyebrow">MINDBOOK ENGLISH ACADEMY</div>
-    <h1>Master English.<br><span class="gold">Open Your World.</span></h1>
-    <p>A structured journey from beginner English to advanced international communication. Learn, practise, test yourself and grow step by step.</p>
-    <div class="stats">
-      <div class="stat">6 CEFR stages: A1–C2</div>
-      <div class="stat">30 learning units</div>
-      <div class="stat">Practice + assessments</div>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Your learning journey</h2>
-    <div class="levels" id="levels"></div>
-  </section>
-
-  <section class="lesson-panel" id="classroom">
-    <div class="eyebrow">YOUR CLASSROOM · LEVEL 1</div>
-    <h2>Beginner English — A1</h2>
-    <p>Build the foundations: understand simple English, introduce yourself and create clear everyday sentences.</p>
-    <div class="small" id="progressText">0 of 5 units completed</div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="lesson-nav" id="lessonNav"></div>
-    <div class="lesson-body" id="lessonContent"></div>
-  </section>
-
-  <section class="info-panel" style="margin-top:22px">
-    <h3 class="gold">How MindBook English works</h3>
-    <p>Study each unit, answer its assessment and complete the practice task. Your completed units are saved on this device. Future levels will unlock as their lessons and assessments are developed.</p>
-    <p class="small">Learning note: CEFR is the Common European Framework of Reference for Languages. It describes six proficiency stages from A1 beginner to C2 mastery.</p>
-  </section>
-</main>
-
-<footer>MindBook — Build Your Mind. Build Your Future.</footer>
-
+<section class="hero"><div class="eyebrow">MINDBOOK ENGLISH ACADEMY</div><h1>Master English.<br><span class="gold">Open Your World.</span></h1><p>A structured journey from beginner to mastery. Learn grammar, vocabulary, reading, writing, listening and speaking.</p><div class="small" id="overall">0 of 30 lessons completed</div><div class="track"><div class="fill" id="overallFill"></div></div><div class="small">6 CEFR levels · 30 lessons · 6 assessments</div></section>
+<h2>Your learning journey</h2><div class="levels" id="levels"></div>
+<section class="panel" id="classroom"><div class="eyebrow">YOUR CLASSROOM</div><div id="head"></div><div class="small" id="progress"></div><div class="track"><div class="fill" id="levelFill"></div></div><div class="nav" id="lessonNav"></div><div id="lesson"></div></section>
+<section class="panel"><h3 class="gold">Level assessment</h3><p id="examIntro">Complete all five lessons to unlock the assessment.</p><div id="exam"></div></section>
+<button class="secondary" id="reset">Reset all progress</button>
+<p class="small">Progress is stored in this browser on this device. Listening and speaking are guided self-practice activities; audio recording and cross-device sync require future features.</p>
+</main><footer>MindBook — Build Your Mind. Build Your Future.</footer>
 <script>
-const levels = [
-  {name:"Beginner", code:"A1", title:"English Foundations", units:["Alphabet and pronunciation","Basic vocabulary","Simple sentence building","Introducing yourself","Everyday expressions"]},
-  {name:"Elementary", code:"A2", title:"Everyday English", units:["Daily routines and time","Past and future basics","Questions and answers","Shopping and travel","Listening to everyday English"]},
-  {name:"Intermediate", code:"B1", title:"Confident Communication", units:["Connected sentences","Telling stories and experiences","Reading for meaning","Expressing opinions","Practical emails and messages"]},
-  {name:"Upper Intermediate", code:"B2", title:"Professional English", units:["Advanced grammar accuracy","Workplace communication","Presentations and interviews","Reports and formal emails","Discussion and argument"]},
-  {name:"Advanced", code:"C1", title:"Academic and Global English", units:["Advanced vocabulary and nuance","Academic reading","Research and essay writing","Critical discussion and debate","Understanding complex speech"]},
-  {name:"Mastery", code:"C2", title:"International Fluency", units:["Precision and natural expression","Persuasive communication","Professional negotiation","Public speaking and leadership","Cultural and contextual fluency"]}
+const curriculum = [
+{code:"A1",name:"Beginner",title:"English Foundations",lessons:[
+["Alphabet and sounds","English has 26 letters. The five basic vowel letters are a, e, i, o and u. Letter names and sounds can differ.","A a — apple; B b — book; C c — cat.","How many letters are in the English alphabet?",["24","26","28"],1,"The modern English alphabet has 26 letters.","Read the alphabet aloud and write five words. Speaking: pronounce each word."],
+["Everyday vocabulary","Vocabulary is the collection of words you understand and use. Learn words with meanings and example sentences.","Book: something you read. Water: something you drink.","Which word names something you can read?",["Water","Book","Quickly"],1,"A book is something you read.","Name five objects near you and write a sentence for each."],
+["Be verbs: am, is, are","Use am with I, is with he/she/it, and are with you/we/they.","I am a student. She is happy. They are friends.","Choose the correct sentence.",["I is ready.","They am ready.","We are ready."],2,"We use are with we.","Write three sentences about yourself using am, is or are."],
+["Introducing yourself","A simple introduction includes your name, country, role and interests. Use short complete sentences.","Hello. My name is Hana. I am from Ethiopia. I am a student.","Which sentence introduces a name correctly?",["My name is Hana.","Name my Hana.","I am name Hana."],0,"My name is… is the natural structure.","Write a four-sentence introduction and read it aloud."],
+["Greetings and questions","Use greetings to begin conversations. Polite expressions include please, thank you and you are welcome.","Hello! How are you? I am fine, thank you.","Someone says “Thank you.” What is a polite reply?",["Good morning.","You are welcome.","How old are you?"],1,"You are welcome is a polite response.","Write a short dialogue with a greeting, question and polite reply."]
+]},
+{code:"A2",name:"Elementary",title:"Everyday English",lessons:[
+["Daily routines","Use present simple for habits. Add -s or -es with he, she and it.","I study every day. She studies every day.","Choose the correct sentence.",["He go to school.","He goes to school.","He going school."],1,"With he, use goes.","Write five sentences about your daily routine."],
+["Past simple","Use past simple for finished past actions. Regular verbs often end in -ed; irregular verbs change form.","I visited my friend. She went to school.","What is the past form of go?",["Goed","Going","Went"],2,"Went is the irregular past form.","Write three things you did yesterday."],
+["Future plans","Use going to for plans and will for decisions or predictions. Follow will with the base verb.","I am going to study. I will help you.","Tomorrow, I ___ visit my aunt.",["am going to","was","visiting"],0,"Am going to expresses a plan.","Write two plans for tomorrow."],
+["Questions and requests","Use do/does for many present simple questions. Could and can make polite requests.","Do you speak English? Could you help me, please?","Which is correct?",["You do speak English?","Do you speak English?","Does you speak English?"],1,"Use do with you.","Write three questions and three polite requests."],
+["Comparisons and travel","Use comparative adjectives to compare two things. Short adjectives often take -er.","A bus is cheaper than a taxi.","A train is usually ___ than walking.",["fast","faster","fastest"],1,"Faster compares two things.","Plan a trip and write five useful travel questions."]
+]},
+{code:"B1",name:"Intermediate",title:"Confident Communication",lessons:[
+["Present perfect","Use have/has plus a past participle for experiences or actions connected to now.","I have visited Addis Ababa. She has finished her work.","Choose the correct form.",["He have finished.","He has finished.","He has finish."],1,"He takes has, followed by finished.","Write three things you have learned."],
+["Connectors","Use because, although, however and therefore to connect ideas and show reason, contrast or result.","Although it rained, we travelled.","Which connector shows contrast?",["Because","Although","Therefore"],1,"Although introduces contrast.","Write a paragraph using three connectors."],
+["Narrating experiences","A clear story has a beginning, events in order and an ending. Use past tenses and time expressions.","First we arrived. Then we met the teacher. Finally the lesson began.","Which phrase signals the final event?",["First","Meanwhile","Finally"],2,"Finally signals the last event.","Write a short story about a memorable day."],
+["Opinions and discussion","State an opinion, give a reason and support it with an example. Respect other views.","In my view, reading is valuable because it builds knowledge.","Which phrase introduces an opinion?",["In my view","At the station","Last Monday"],0,"In my view introduces an opinion.","Write your opinion about online learning with two reasons."],
+["Practical emails","A useful email has a subject, greeting, purpose, details and polite closing. Match formality to the reader.","Dear Mr Bekele, I am writing to ask… Kind regards, Hana.","Which is a formal closing?",["See ya","Kind regards","What's up"],1,"Kind regards is a polite formal closing.","Write an email asking a teacher for an appointment."]
+]},
+{code:"B2",name:"Upper Intermediate",title:"Professional English",lessons:[
+["Passive voice","Use be plus a past participle when the action matters more than the doer.","The report was written yesterday.","Choose the passive form of “They built the bridge.”",["The bridge built them.","The bridge was built.","The bridge is building."],1,"Was built is past simple passive.","Write three passive sentences about processes."],
+["Conditionals","First conditional: if plus present simple, will plus base verb. Second conditional describes unreal or unlikely situations.","If it rains, we will stay home. If I had time, I would travel.","If she studies, she ___ pass.",["will","would have","has"],0,"The first conditional uses will in the result clause.","Write one first and one second conditional sentence."],
+["Presentations","A strong presentation has an opening, clear sections, signposting and a conclusion.","Today I will discuss three ideas. First… To conclude…","Which phrase signals a conclusion?",["For example","To conclude","On the other hand"],1,"To conclude signals the ending.","Prepare a one-minute presentation about a skill."],
+["Formal reports","Reports use headings, objective language, evidence and recommendations. Separate facts from opinions.","Finding: learners preferred mobile lessons. Recommendation: improve navigation.","What is a key feature of a report?",["Organised findings and evidence","Only jokes","No structure"],0,"Reports present organised information and evidence.","Write a short report about a problem and a recommendation."],
+["Debate and argument","Build an argument with a claim, reasons, evidence and a response to opposing views.","However, flexible access helps learners in remote areas.","What supports a strong claim?",["Evidence and reasons","Insults","Repeated slogans"],0,"Reasons and evidence strengthen an argument.","Write a balanced argument for or against online education."]
+]},
+{code:"C1",name:"Advanced",title:"Academic and Global English",lessons:[
+["Nuance and register","Adapt tone to audience and purpose. Formal, neutral and informal language are not interchangeable.","Formal: I would appreciate your response. Informal: Let me know soon.","Which suits a formal application?",["Send me the answer now.","I would appreciate your response.","What's happening?"],1,"The second option is appropriately formal.","Rewrite three informal requests formally."],
+["Academic reading","Academic reading distinguishes a claim, evidence, assumptions and implied meaning. Inference uses clues rather than direct statements.","Attendance rose after a new schedule; this alone does not prove the schedule caused it.","What is an inference?",["A conclusion drawn from clues","A copied heading","A random guess"],0,"An inference is a reasoned conclusion from evidence.","Read an article and identify its claim, evidence and one inference."],
+["Critical essay","A critical essay develops a thesis, analyses evidence, considers alternatives and reaches a reasoned conclusion.","A paragraph makes one point, supports it and explains its significance.","What should a thesis do?",["State the central argument","List unrelated facts","Replace the conclusion"],0,"A thesis states the central argument.","Write a thesis and outline three supporting paragraphs."],
+["Hedging and precision","Use cautious language when evidence is limited. May, appears and suggests avoid unsupported certainty.","The findings suggest that practice may improve accuracy.","Which phrase is cautious?",["This proves everything","The findings may suggest","It is always certain"],1,"May suggest communicates caution.","Rewrite three absolute claims using careful language."],
+["Seminar discussion","Build on ideas, politely challenge assumptions and summarise points.","I agree, and I would add… Could we consider another explanation?","Which politely introduces a different view?",["That is stupid.","I see your point; however…","Stop talking."],1,"It acknowledges another view before disagreeing.","Prepare a two-minute response to an idea you disagree with."]
+]},
+{code:"C2",name:"Mastery",title:"International Fluency",lessons:[
+["Idiomatic precision","Idioms have meanings that cannot always be understood word by word. Use them when context and audience fit.","Get the ball rolling means start an activity or process.","What does “get the ball rolling” mean?",["Start something","Stop a game","Lose an object"],0,"It means begin an activity or process.","Find three idioms and write suitable example sentences."],
+["Rhetoric and persuasion","Persuasive communication combines credible evidence, logic and audience awareness. Emotion should not replace facts.","A proposal explains the problem, evidence, benefits and next steps.","What makes a proposal credible?",["Evidence and clear reasoning","Exaggeration alone","Personal attacks"],0,"Credibility depends on evidence and reasoning.","Write a proposal to improve a service in your community."],
+["Negotiation language","Effective negotiation identifies interests, explores options and uses precise, respectful language.","Could we explore a revised timeline?","Which phrase proposes a constructive option?",["There is no discussion.","Could we explore another option?","You must lose."],1,"It invites collaboration.","Write a negotiation dialogue about a project deadline."],
+["Public speaking","Advanced speakers guide listeners with signposting, purposeful pauses, examples and a memorable close.","Let me highlight the key point. The action I recommend is…","Why use signposting?",["To guide the audience","To confuse listeners","To avoid a conclusion"],0,"Signposting helps listeners follow the structure.","Draft and practise a three-minute speech."],
+["Style and cultural awareness","Mastery includes adapting directness, humour and formality to cultural and professional context.","A concise message may suit one setting; another may require more context.","What is best in cross-cultural communication?",["Assume shared norms","Adapt respectfully and check understanding","Avoid questions"],1,"Respectful adaptation reduces miscommunication.","Write the same request in friendly and formal styles."]
+]}
 ];
-
-const lessons = [
-  {
-    title:"Meet the English Alphabet",
-    objective:"Recognise the 26 letters and understand the difference between letter names and sounds.",
-    explanation:"English uses 26 letters. They have uppercase forms (A, B, C) and lowercase forms (a, b, c). Letters combine to form words. A letter's name and its sound in a word are not always the same.",
-    example:"A a — apple | B b — book | C c — cat",
-    tip:"Say each example aloud. Listen to the first sound in each word.",
-    question:"How many letters are in the English alphabet?",
-    options:["24","26","28","30"], correct:1,
-    reason:"The modern English alphabet has 26 letters.",
-    practice:"Write five English words you know. Read each word aloud."
-  },
-  {
-    title:"Build Your Basic Vocabulary",
-    objective:"Learn useful words for people, places and everyday objects.",
-    explanation:"Vocabulary means the words you know and can use. Start with words from your daily life. Learn a word together with its meaning and an example sentence.",
-    example:"Book = a thing you read. Example: This is my book. | Water = something we drink. Example: I drink water.",
-    tip:"Learn five useful words each day and use each in your own sentence.",
-    question:"Which word names something you can read?",
-    options:["Water","Book","Run","Happy"], correct:1,
-    reason:"A book is something you can read.",
-    practice:"Write three objects around you in English and make one sentence with each."
-  },
-  {
-    title:"Create Simple Sentences",
-    objective:"Understand a basic English sentence and put words in the right order.",
-    explanation:"A simple sentence usually has a subject and a verb. The subject tells us who or what the sentence is about. The verb tells us an action or state.",
-    example:"I learn English. | She reads a book. | They are students.",
-    tip:"A useful starting pattern is Subject + Verb + Object: I + study + English.",
-    question:"Which sentence has the correct word order?",
-    options:["English I study.","Study I English.","I study English.","I English study."], correct:2,
-    reason:"The natural order is subject, verb, then object: I study English.",
-    practice:"Write three sentences about yourself using I am, I like and I study."
-  },
-  {
-    title:"Introduce Yourself",
-    objective:"Share your name, location, interests and learning goals in simple English.",
-    explanation:"Introductions help you begin conversations. Use short, clear sentences. You can say your name, where you are from, what you do and what you enjoy.",
-    example:"Hello! My name is Bekalu. I am from Ethiopia. I am a student. I enjoy learning technology.",
-    tip:"You do not need complicated words. Clear communication is more important than long sentences.",
-    question:"Which is a natural way to introduce your name?",
-    options:["I name am Bekalu.","My name is Bekalu.","Name my Bekalu.","I Bekalu name."], correct:1,
-    reason:"'My name is...' is a correct and common introduction.",
-    practice:"Write a four-sentence introduction about yourself."
-  },
-  {
-    title:"Use Everyday Expressions",
-    objective:"Use polite greetings, questions and responses in daily conversations.",
-    explanation:"Everyday expressions make conversations easier. Use greetings when meeting people, polite words when asking for help and simple responses to keep a conversation going.",
-    example:"Hello! | How are you? | I am fine, thank you. | Please. | Excuse me. | Thank you. | You are welcome.",
-    tip:"Practise both sides of a conversation: ask a question, then answer it.",
-    question:"Someone says 'Thank you.' What is a polite response?",
-    options:["Good night.","You are welcome.","I am a book.","Where are you?"], correct:1,
-    reason:"'You are welcome' is a polite response to 'Thank you.'",
-    practice:"Write a short conversation with a greeting, a question and a polite response."
-  }
-];
-
-let completed = [];
-let current = 0;
-try {
-  const saved = JSON.parse(localStorage.getItem("mindbook_english_level1") || "[]");
-  if (Array.isArray(saved)) completed = saved.filter(n => Number.isInteger(n) && n >= 0 && n < lessons.length);
-} catch (e) { completed = []; }
-
-function renderLevels() {
-  document.getElementById("levels").innerHTML = levels.map((level, i) => {
-    const active = i === 0;
-    return `
-      <article class="level ${active ? "active" : ""}">
-        <div class="level-top">
-          <span class="tag">LEVEL ${i + 1} · ${level.code}</span>
-          <span class="${active ? "status" : "locked"}">${active ? "● Available" : "○ Coming soon"}</span>
-        </div>
-        <h3>${level.title}</h3>
-        <p class="small">${level.name} English</p>
-        <ol class="unit-list">${level.units.map(unit => `<li>${unit}</li>`).join("")}</ol>
-        ${active ? '<a href="#classroom"><button type="button">Enter Level 1</button></a>' : '<button type="button" class="secondary" disabled>Locked</button>'}
-      </article>`;
-  }).join("");
-}
-
-function renderProgress() {
-  const count = completed.length;
-  document.getElementById("progressText").textContent = `${count} of 5 units completed`;
-  document.getElementById("progressFill").style.width = `${count * 20}%`;
-}
-
-function renderLesson() {
-  const lesson = lessons[current];
-  document.getElementById("lessonNav").innerHTML = lessons.map((item, i) =>
-    `<button type="button" class="secondary ${current === i ? "selected" : ""}" onclick="selectLesson(${i})">${i + 1}. ${item.title}</button>`
-  ).join("");
-
-  const done = completed.includes(current);
-  document.getElementById("lessonContent").innerHTML = `
-    <div class="tag">UNIT ${current + 1} OF 5 ${done ? "· COMPLETED ✓" : ""}</div>
-    <h2>${lesson.title}</h2>
-    <p><strong class="gold">Learning objective:</strong> ${lesson.objective}</p>
-    <p>${lesson.explanation}</p>
-    <div class="example"><strong class="gold">Examples</strong><br>${lesson.example}</div>
-    <div class="tip"><strong class="gold">Learning tip</strong><br>${lesson.tip}</div>
-    <h3>Knowledge check</h3>
-    <p class="question">${lesson.question}</p>
-    <div id="answers">${lesson.options.map((option, i) =>
-      `<button type="button" class="answer" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${option}</button>`
-    ).join("")}</div>
-    <p id="feedback" class="feedback" aria-live="polite">${done ? "You have completed this unit. You can practise again." : "Choose the best answer to complete this unit."}</p>
-    <div class="tip"><strong class="gold">Your practice task</strong><br>${lesson.practice}</div>
-    <button type="button" class="secondary" onclick="previousLesson()" ${current === 0 ? "disabled" : ""}>← Previous</button>
-    <button type="button" onclick="nextLesson()" ${current === lessons.length - 1 ? "disabled" : ""}>Next unit →</button>
-  `;
-}
-
-function selectLesson(index) {
-  current = index;
-  renderLesson();
-}
-
-function checkAnswer(index) {
-  const lesson = lessons[current];
-  const buttons = document.querySelectorAll("#answers button");
-  const feedback = document.getElementById("feedback");
-  buttons.forEach((button, i) => {
-    button.disabled = true;
-    if (i === lesson.correct) button.classList.add("correct");
-    else if (i === index) button.classList.add("wrong");
-  });
-
-  if (index === lesson.correct) {
-    if (!completed.includes(current)) {
-      completed.push(current);
-      completed.sort((a,b) => a-b);
-      localStorage.setItem("mindbook_english_level1", JSON.stringify(completed));
-    }
-    feedback.className = "feedback success";
-    feedback.textContent = "Correct! " + lesson.reason + " Unit completed.";
-    renderProgress();
-    renderLessonNavOnly();
-  } else {
-    feedback.className = "feedback error";
-    feedback.textContent = "Not quite. " + lesson.reason + " Review the explanation and try again.";
-    buttons.forEach(button => button.disabled = false);
-  }
-}
-
-function renderLessonNavOnly() {
-  document.getElementById("lessonNav").innerHTML = lessons.map((item, i) =>
-    `<button type="button" class="secondary ${current === i ? "selected" : ""}" onclick="selectLesson(${i})">${i + 1}. ${item.title}${completed.includes(i) ? " ✓" : ""}</button>`
-  ).join("");
-}
-
-function previousLesson() {
-  if (current > 0) { current--; renderLesson(); }
-}
-function nextLesson() {
-  if (current < lessons.length - 1) { current++; renderLesson(); }
-}
-
-renderLevels();
-renderProgress();
-renderLesson();
-renderLessonNavOnly();
-</script>
-</body>
-</html>
+let data={level:0,lesson:0,done:{},passed:[]};const KEY="mindbook_english_v3";
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||"{}");if(x&&typeof x==="object"){data.level=Math.max(0,Math.min(5,Number(x.level)||0));data.lesson=Math.max(0,Math.min(4,Number(x.lesson)||0));data.done=x.done||{};data.passed=Array.isArray(x.passed)?x.passed:[]}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function count(i){return Array.isArray(data.done[i])?data.done[i].length:0}function isDone(i,j){return Array.isArray(data.done[i])&&data.done[i].includes(j)}function unlocked(i){return i===0||data.passed.includes(i-1)}
+function render(){let total=curriculum.reduce((n,l,i)=>n+count(i),0);overall.textContent=total+" of 30 lessons completed";overallFill.style.width=(total/30*100)+"%";
+levels.innerHTML=curriculum.map((l,i)=>'<article class="level '+(data.passed.includes(i)?'done':i===data.level?'active':'')+'"><div class="top"><span class="tag">LEVEL '+(i+1)+' · '+l.code+'</span><span class="status">'+(data.passed.includes(i)?'✓ Passed':unlocked(i)?'Available':'🔒 Locked')+'</span></div><h3>'+l.title+'</h3><p class="small">'+l.name+' English</p><div class="small">'+count(i)+'/5 lessons · '+(count(i)*20)+'%</div><div class="track"><div class="fill" style="width:'+count(i)*20+'%"></div></div><button '+(!unlocked(i)?'disabled':'')+' onclick="openLevel('+i+')">Open '+l.code+'</button></article>').join('');
+let l=curriculum[data.level],x=l.lessons[data.lesson];head.innerHTML='<div class="tag">'+l.code+' · '+l.name.toUpperCase()+'</div><h2>'+l.title+'</h2><p>Complete all five lessons and pass the assessment to unlock the next level.</p>';progress.textContent=count(data.level)+' of 5 lessons completed';levelFill.style.width=count(data.level)*20+'%';
+lessonNav.innerHTML=l.lessons.map((v,i)=>'<button class="secondary '+(i===data.lesson?'selected':'')+'" onclick="openLesson('+i+')">'+(i+1)+(isDone(data.level,i)?' ✓':'')+'</button>').join('');
+lesson.innerHTML='<div class="tag">LESSON '+(data.lesson+1)+' OF 5 '+(isDone(data.level,data.lesson)?'· COMPLETED ✓':'')+'</div><h2>'+x[0]+'</h2><p><b class="gold">Objective:</b> '+x[1]+'</p><div class="example"><b class="gold">Explanation and example</b><br>'+x[1]+'<br>'+x[2]+'</div><div class="tip"><b class="gold">Practice task</b><br>'+x[7]+'</div><h3>Knowledge check</h3><p><b>'+x[3]+'</b></p><div id="answers">'+x[4].map((v,j)=>'<button class="answer" onclick="answer('+j+')">'+String.fromCharCode(65+j)+'. '+v+'</button>').join('')+'</div><p class="feedback" id="feedback">'+(isDone(data.level,data.lesson)?'Lesson completed. Practise again or continue.':'Choose the best answer to complete this lesson.')+'</p><button class="secondary" onclick="move(-1)" '+(data.lesson===0?'disabled':'')+'>← Previous</button><button onclick="move(1)" '+(data.lesson===4?'disabled':'')+'>Next lesson →</button>';
+renderExam()}
+function openLevel(i){if(!unlocked(i))return;data.level=i;data.lesson=0;save();render();classroom.scrollIntoView({behavior:'smooth'})}function openLesson(i){data.lesson=i;save();render()}function move(n){data.lesson=Math.max(0,Math.min(4,data.lesson+n));save();render()}
+function answer(j){let x=curriculum[data.level].lessons[data.lesson],bs=document.querySelectorAll('#answers button');bs.forEach((b,i)=>{b.disabled=true;if(i===x[5])b.classList.add('correct');else if(i===j)b.classList.add('wrong')});if(j===x[5]){data.done[data.level]=data.done[data.level]||[];if(!isDone(data.level,data.lesson))data.done[data.level].push(data.lesson);feedback.className='feedback success';feedback.textContent='Correct! '+x[6]+' Lesson completed.';save();render()}else{feedback.className='feedback error';feedback.textContent='Not quite. '+x[6]+' Try again.';bs.forEach(b=>b.disabled=false)}}
+function renderExam(){if(data.passed.includes(data.level)){examIntro.textContent='Assessment passed. The next level is unlocked.';exam.innerHTML='<p class="success">✓ '+curriculum[data.level].code+' passed.</p>';return}if(count(data.level)<5){examIntro.textContent='Complete all five lessons first. Progress: '+count(data.level)+'/5.';exam.innerHTML='<button disabled>Complete lessons first</button>';return}examIntro.textContent='Answer at least 4 of 5 questions correctly to pass.';exam.innerHTML='<button onclick="startExam()">Start '+curriculum[data.level].code+' assessment</button>'}
+function startExam(){let l=curriculum[data.level],q=0,score=0;function show(){if(q===5){if(score>=4){let passed=data.level;data.passed.push(passed);if(passed<5){data.level=passed+1;data.lesson=0}save();render();exam.innerHTML='<p class="success">Passed: '+score+'/5. Next level unlocked!</p><button onclick="openLevel('+Math.min(5,passed+1)+')">Continue</button>'}else{exam.innerHTML='<p class="error">Score: '+score+'/5. You need 4/5. Review and retry.</p><button onclick="startExam()">Retry assessment</button>'}return}let x=l.lessons[q];exam.innerHTML='<div class="tag">QUESTION '+(q+1)+' OF 5</div><p><b>'+x[3]+'</b></p>'+x[4].map((v,j)=>'<button class="answer" onclick="examAnswer('+j+')">'+String.fromCharCode(65+j)+'. '+v+'</button>').join('')+'<p id="examFeedback" class="feedback"></p>'}window.examAnswer=function(j){let x=l.lessons[q],bs=document.querySelectorAll('#exam .answer');bs.forEach((b,i)=>{b.disabled=true;if(i===x[5])b.classList.add('correct');else if(i===j)b.classList.add('wrong')});if(j===x[5])score++;examFeedback.textContent=j===x[5]?'Correct':'Incorrect';setTimeout(()=>{q++;show()},350)};show()}
+reset.onclick=()=>{if(confirm('Reset all English Academy progress? This cannot be undone.')){data={level:0,lesson:0,done:{},passed:[]};save();render()}};load();render();
+</script></body></html>
