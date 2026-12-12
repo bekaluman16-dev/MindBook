@@ -9,237 +9,517 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;line-height:1.7}
-header,.container{width:min(92%,850px);margin:auto}
-header{text-align:center;padding:35px 0 15px}
-.logo{color:#FFD700;font-size:22px;font-weight:bold}
-h1,h2{color:#FFD700}
-h1{font-size:29px}
-.container{padding-bottom:35px}
-.panel,.lesson{background:#111;border:1px solid #333;border-radius:14px;padding:18px;margin:16px 0}
+header,.container{width:min(94%,900px);margin:auto}
+header{text-align:center;padding:30px 0 15px}
+.logo{color:#FFD700;font-size:21px;font-weight:bold}
+h1,h2,h3{color:#FFD700}
+h1{font-size:27px}
+.container{padding-bottom:40px}
+.panel,.lesson,.level{background:#111;border:1px solid #333;border-radius:14px;padding:18px;margin:14px 0}
+.level{cursor:pointer;transition:.2s}
+.level:hover{border-color:#FFD700}
+.level.locked{opacity:.45;cursor:not-allowed}
+.level.active{border-color:#FFD700}
 .progress{height:12px;background:#333;border-radius:20px;overflow:hidden}
 #bar{height:100%;width:0;background:#FFD700;transition:.3s}
-details summary{cursor:pointer}
-details summary h2{display:inline;font-size:19px}
 button{background:#FFD700;color:#050505;border:0;border-radius:8px;padding:12px;margin:6px 4px 6px 0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#292929;color:#FFD700;border:1px solid #555}
 .feedback{font-weight:bold;min-height:25px}
+.lesson-content{background:#151515;border-radius:10px;padding:15px;margin-top:12px}
+.quiz button{display:block;width:100%;text-align:left;background:#222;color:#eee;border:1px solid #444}
+.quiz button:hover{border-color:#FFD700}
+.quiz button:disabled{opacity:1}
+.tag{color:#FFD700;font-size:13px;font-weight:bold}
 a{color:#FFD700}
+.hidden{display:none}
+.small{color:#aaa;font-size:14px}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">🔐 MINDBOOK SECURITY ACADEMY</div>
-<h1>Cybersecurity Foundations</h1>
-<p>Learn to protect the digital world.</p>
+<h1>Cybersecurity Professional Path</h1>
+<p>Learn to protect systems, networks, applications and information.</p>
+<p class="small">6 Levels · 30 Lessons · Quizzes · Practical Challenges</p>
 </header>
 
 <main class="container">
 <section class="panel">
-<h2>Level 1: Security Fundamentals</h2>
-<p id="progressText">0 of 5 lessons completed — 0%</p>
+<h2>Your Learning Progress</h2>
+<p id="progressText">0 of 30 lessons completed — 0%</p>
 <div class="progress"><div id="bar"></div></div>
+<p id="levelText" class="small">Level 1 is available. Complete its lessons to unlock Level 2.</p>
 </section>
 
-<section class="lesson">
-<details open>
-<summary><h2>Lesson 1: Introduction to Cybersecurity</h2></summary>
-<p>Cybersecurity protects computers, networks, applications and information from unauthorized access, damage and attacks.</p>
-<h3>Why is it important?</h3>
-<ul>
-<li>Protects personal information.</li>
-<li>Prevents unauthorized access.</li>
-<li>Protects businesses and systems.</li>
-<li>Supports privacy and safety.</li>
-</ul>
-<h3>Security careers</h3>
-<ul>
-<li>Security Analyst</li><li>Penetration Tester</li>
-<li>Security Engineer</li><li>Incident Responder</li>
-</ul>
-<p>Ethical testing requires permission from the system owner.</p>
-<h3>Quiz: What is cybersecurity?</h3>
-<div id="q1">
-<button type="button" onclick="mbAnswer(1,0)">A. Protecting systems and information</button>
-<button type="button" onclick="mbAnswer(1,1)">B. Damaging computers</button>
-<button type="button" onclick="mbAnswer(1,2)">C. Stealing information</button>
-</div>
-<p class="feedback" id="f1"></p>
-<button type="button" id="c1" disabled onclick="mbComplete(1)">Mark Complete</button>
-</details>
+<section id="levelList">
+<h2>Choose Your Learning Level</h2>
+<div id="levels"></div>
 </section>
 
-<section class="lesson">
-<details>
-<summary><h2>Lesson 2: The CIA Triad</h2></summary>
-<p>The CIA Triad has three important security principles.</p>
-<h3>Confidentiality</h3>
-<p>Only authorized people should access information.</p>
-<h3>Integrity</h3>
-<p>Information should remain accurate and protected from unauthorized changes.</p>
-<h3>Availability</h3>
-<p>Systems and information should be accessible when needed.</p>
-<p>Remember: Confidentiality = private. Integrity = accurate. Availability = accessible.</p>
-<h3>Quiz: Which principle protects information accuracy?</h3>
-<div id="q2">
-<button type="button" onclick="mbAnswer(2,0)">A. Availability</button>
-<button type="button" onclick="mbAnswer(2,1)">B. Integrity</button>
-<button type="button" onclick="mbAnswer(2,2)">C. Confidentiality</button>
+<section id="lessonArea" class="hidden">
+<div class="panel">
+<button class="secondary" onclick="showLevels()">← All Levels</button>
+<h2 id="levelTitle"></h2>
+<p id="levelDescription"></p>
+<p id="levelProgress" class="small"></p>
 </div>
-<p class="feedback" id="f2"></p>
-<button type="button" id="c2" disabled onclick="mbComplete(2)">Mark Complete</button>
-</details>
-</section>
-
-<section class="lesson">
-<details>
-<summary><h2>Lesson 3: Common Cyber Threats</h2></summary>
-<p>A cyber threat is a potential danger to computers, networks or information.</p>
-<h3>Common threats</h3>
-<ul>
-<li><b>Phishing:</b> Fake messages that trick people into sharing sensitive information.</li>
-<li><b>Malware:</b> Software designed to harm or compromise systems.</li>
-<li><b>Ransomware:</b> Malware that locks or encrypts information and demands payment.</li>
-<li><b>Social Engineering:</b> Manipulating people into unsafe actions.</li>
-<li><b>Denial of Service:</b> Attempts to make a service unavailable.</li>
-</ul>
-<h3>Protection</h3>
-<ul>
-<li>Check suspicious links.</li>
-<li>Avoid unknown downloads.</li>
-<li>Verify unusual requests.</li>
-<li>Update your applications.</li>
-</ul>
-<h3>Quiz: What is phishing?</h3>
-<div id="q3">
-<button type="button" onclick="mbAnswer(3,0)">A. Computer repair</button>
-<button type="button" onclick="mbAnswer(3,1)">B. Data backup</button>
-<button type="button" onclick="mbAnswer(3,2)">C. A trick to steal sensitive information</button>
+<div id="lessons"></div>
+<div class="panel">
+<p id="levelFinish">Complete all five lessons to finish this level.</p>
+<button id="nextLevel" class="hidden" onclick="goNext()">Continue to Next Level →</button>
 </div>
-<p class="feedback" id="f3"></p>
-<button type="button" id="c3" disabled onclick="mbComplete(3)">Mark Complete</button>
-</details>
-</section>
-
-<section class="lesson">
-<details>
-<summary><h2>Lesson 4: Passwords and Account Security</h2></summary>
-<p>Passwords help protect accounts and devices from unauthorized access.</p>
-<h3>Good security habits</h3>
-<ul>
-<li>Use long, unique passwords.</li>
-<li>Avoid birthdays and predictable words.</li>
-<li>Use a trusted password manager.</li>
-<li>Never share verification codes.</li>
-</ul>
-<h3>Multi-Factor Authentication (MFA)</h3>
-<p>MFA adds another verification step, such as an authenticator app code after entering a password.</p>
-<h3>Quiz: What does MFA provide?</h3>
-<div id="q4">
-<button type="button" onclick="mbAnswer(4,0)">A. An additional verification step</button>
-<button type="button" onclick="mbAnswer(4,1)">B. A shorter password</button>
-<button type="button" onclick="mbAnswer(4,2)">C. Public account access</button>
-</div>
-<p class="feedback" id="f4"></p>
-<button type="button" id="c4" disabled onclick="mbComplete(4)">Mark Complete</button>
-</details>
-</section>
-
-<section class="lesson">
-<details>
-<summary><h2>Lesson 5: Network Safety and Ethical Hacking</h2></summary>
-<p>A network connects devices so they can communicate and exchange information.</p>
-<h3>Important concepts</h3>
-<ul>
-<li><b>IP Address:</b> Identifies a device on a network.</li>
-<li><b>Router:</b> Forwards traffic between networks.</li>
-<li><b>Firewall:</b> Filters network traffic using security rules.</li>
-<li><b>HTTPS:</b> Protects web communication using encryption.</li>
-</ul>
-<h3>Ethical Hacking</h3>
-<p>Ethical hacking is authorized security testing to identify weaknesses and help fix them.</p>
-<p><b>Golden rule:</b> Never test a network, website or device without explicit permission.</p>
-<h3>Your challenge</h3>
-<ul>
-<li>Check that your phone has a screen lock.</li>
-<li>Update your applications.</li>
-<li>Use unique passwords.</li>
-<li>Enable MFA on important accounts.</li>
-</ul>
-<h3>Quiz: When is security testing ethical?</h3>
-<div id="q5">
-<button type="button" onclick="mbAnswer(5,0)">A. Whenever a network is visible</button>
-<button type="button" onclick="mbAnswer(5,1)">B. With proper authorization</button>
-<button type="button" onclick="mbAnswer(5,2)">C. To access someone else's account</button>
-</div>
-<p class="feedback" id="f5"></p>
-<button type="button" id="c5" disabled onclick="mbComplete(5)">Mark Complete</button>
-</details>
 </section>
 
 <section class="panel">
-<h2>🏆 Level 1 Achievement</h2>
-<p id="finish">Complete all five lessons to finish Level 1.</p>
+<h2>🛡️ Academy Rules</h2>
+<ul>
+<li>Practice only on systems you own or have explicit permission to test.</li>
+<li>Respect privacy and protect other people's information.</li>
+<li>Use your knowledge to prevent harm and improve security.</li>
+<li>Never access accounts, networks or devices without authorization.</li>
+</ul>
 <a href="../index.html">← Back to MindBook Home</a>
 </section>
 </main>
 
 <script>
-(function(){
-const key="mindbook_cyber_level1";
-const answers={1:0,2:1,3:2,4:0,5:1};
-let done=[];
+const KEY="mindbook_cyber_academy_v2";
 
-try {
-const saved=JSON.parse(localStorage.getItem(key)||"[]");
-if(Array.isArray(saved)){
-done=saved.filter(x=>Number.isInteger(x)&&x>=1&&x<=5);
-}
-} catch(error) {
-done=[];
-}
+const curriculum=[
+{
+title:"Level 1 — Security Fundamentals",
+description:"Understand cybersecurity, core security principles, threats and personal protection.",
+lessons:[
+["Introduction to Cybersecurity",
+`<p>Cybersecurity is the practice of protecting computers, networks, applications and information from unauthorized access, damage and disruption.</p>
+<h3>Why it matters</h3><ul><li>Protects personal information.</li><li>Secures businesses and organizations.</li><li>Reduces financial and privacy risks.</li><li>Helps keep digital services reliable.</li></ul>
+<h3>Career paths</h3><p>Security Analyst, Security Engineer, Penetration Tester and Incident Responder.</p>
+<p>Ethical security work always requires authorization.</p>`,
+"What is the main purpose of cybersecurity?",["Protect systems and information","Damage computers","Steal private information"],0,
+"Write down three digital assets you want to protect, such as your phone, email and personal files."],
 
-window.mbAnswer=function(lesson,choice){
-const feedback=document.getElementById("f"+lesson);
-const complete=document.getElementById("c"+lesson);
-if(choice===answers[lesson]){
-feedback.textContent="Correct! You can now complete this lesson.";
+["The CIA Triad",
+`<p>The CIA Triad is a foundation of information security.</p>
+<h3>Confidentiality</h3><p>Information is accessible only to authorized people.</p>
+<h3>Integrity</h3><p>Information remains accurate and is not changed improperly.</p>
+<h3>Availability</h3><p>Systems and information are accessible when needed.</p>
+<p>Example: A private account needs confidentiality, accurate records need integrity, and a working website needs availability.</p>`,
+"Which principle protects information from unauthorized changes?",["Availability","Integrity","Confidentiality"],1,
+"Give one real-world example of confidentiality, integrity and availability."],
+
+["Common Cyber Threats",
+`<p>A cyber threat is a possible danger to a system or information.</p>
+<ul><li><b>Phishing:</b> Fake messages designed to trick people.</li><li><b>Malware:</b> Software intended to harm or compromise systems.</li><li><b>Ransomware:</b> Malware that blocks access to data and demands payment.</li><li><b>Social engineering:</b> Manipulating people into unsafe actions.</li><li><b>Data breach:</b> Exposure of information without authorization.</li></ul>
+<h3>Basic defense</h3><p>Verify messages, avoid suspicious downloads, update software and back up important files.</p>`,
+"What is phishing?",["A computer update","A trick to steal sensitive information","A type of backup"],1,
+"Find an example of a suspicious message in a security awareness article. Identify two warning signs without clicking its links."],
+
+["Passwords and Account Security",
+`<p>Strong account security combines good passwords with additional protection.</p>
+<ul><li>Use long, unique passwords for different accounts.</li><li>Use a trusted password manager.</li><li>Never share verification codes.</li><li>Enable Multi-Factor Authentication (MFA).</li></ul>
+<h3>What is MFA?</h3><p>Multi-Factor Authentication requires another proof of identity in addition to a password, such as an authenticator app code or security key.</p>
+<p>Never approve a login request you did not initiate.</p>`,
+"What does MFA add to account security?",["An additional verification step","A public password","Automatic account sharing"],0,
+"Check whether MFA is enabled on your main email account. Do not share your password or codes."],
+
+["Network Safety and Ethical Hacking",
+`<p>A network connects devices so they can communicate.</p>
+<ul><li><b>IP address:</b> Identifies a device or network interface.</li><li><b>Router:</b> Forwards traffic between networks.</li><li><b>Firewall:</b> Filters network traffic according to rules.</li><li><b>HTTPS:</b> Protects web communication using encryption.</li></ul>
+<h3>Ethical hacking</h3><p>Authorized security testing identifies weaknesses so they can be fixed.</p>
+<p><b>Golden rule:</b> Never test a network, website or device without explicit permission.</p>`,
+"When is security testing ethical?",["Whenever a network is visible","When proper authorization is given","When accessing someone else's account"],1,
+"Review your phone's screen lock, application updates and important account security settings."]
+]
+},
+{
+title:"Level 2 — Linux and Networking",
+description:"Learn operating-system basics, Linux commands, networking concepts and safe diagnostics.",
+lessons:[
+["Operating System Fundamentals",
+`<p>An operating system manages hardware, software, files, users and processes.</p>
+<h3>Examples</h3><ul><li>Linux</li><li>Windows</li><li>Android</li><li>macOS</li></ul>
+<p>The kernel manages core system resources. A shell provides an interface for entering commands. A terminal lets you interact with a shell.</p>
+<h3>Security connection</h3><p>Understanding users, permissions and processes helps identify and prevent unsafe activity.</p>`,
+"What is the main role of an operating system?",["Manage hardware and software resources","Create internet websites automatically","Replace all applications"],0,
+"Identify the operating system and version running on your own phone."],
+
+["Linux Files and Directories",
+`<p>Linux organizes files in a hierarchical filesystem.</p>
+<ul><li><b>/</b> — root directory.</li><li><b>/home</b> — commonly stores user directories.</li><li><b>/etc</b> — system configuration files.</li><li><b>/var</b> — variable data such as logs.</li><li><b>/tmp</b> — temporary files.</li></ul>
+<h3>Useful commands</h3><p><code>pwd</code> shows your current directory. <code>ls</code> lists files. <code>cd</code> changes directory. <code>mkdir</code> creates a directory.</p>`,
+"Which command shows your current working directory?",["pwd","mkdir","clear"],0,
+"In your own Termux environment, run pwd, ls and mkdir security-practice. Do not change system files."],
+
+["Linux Permissions and Users",
+`<p>Linux permissions help control who can read, write or execute files.</p>
+<ul><li><b>Owner:</b> The user who owns the file.</li><li><b>Group:</b> Users belonging to the file's group.</li><li><b>Others:</b> Other system users.</li></ul>
+<p>Permission letters: <b>r</b> = read, <b>w</b> = write, <b>x</b> = execute.</p>
+<h3>Examples</h3><p><code>chmod 600 file.txt</code> gives the owner read/write access. <code>chmod 644 file.txt</code> gives the owner read/write and others read access.</p>
+<p>Use least privilege: give users only the access they need.</p>`,
+"What does the permission letter x mean?",["Read","Write","Execute"],2,
+"Create a practice text file in your own folder and inspect its permissions with ls -l."],
+
+["Networking Fundamentals",
+`<p>Networking allows devices to exchange data.</p>
+<ul><li><b>IP:</b> Addresses devices and routes data.</li><li><b>DNS:</b> Translates domain names into IP addresses.</li><li><b>TCP:</b> Provides reliable, ordered delivery.</li><li><b>UDP:</b> Provides a lightweight transport method.</li><li><b>Router:</b> Connects networks.</li></ul>
+<p>A private IP address is commonly used inside a local network. A public IP address is used for internet-facing communication.</p>`,
+"What does DNS do?",["Encrypts every file","Translates domain names into IP addresses","Blocks all network traffic"],1,
+"Draw a simple diagram showing your phone, Wi-Fi router and an internet website."],
+
+["Network Tools and Safe Diagnostics",
+`<p>Network diagnostic tools help understand connectivity and troubleshoot problems.</p>
+<ul><li><b>ping:</b> Tests whether a destination responds.</li><li><b>ip:</b> Displays or manages network information.</li><li><b>traceroute:</b> Shows the network path toward a destination.</li><li><b>nslookup:</b> Queries DNS information.</li></ul>
+<p>Results can vary because of firewalls, network policies and device settings. A failed ping does not always mean a service is unavailable.</p>
+<p>Only diagnose networks you own or are authorized to examine.</p>`,
+"Which tool is commonly used to query DNS records?",["nslookup","mkdir","chmod"],0,
+"Use a DNS lookup for a public domain as a learning exercise. Record the domain and the result; do not scan unrelated systems."]
+]
+},
+{
+title:"Level 3 — Python and Security Scripting",
+description:"Build programming foundations and create simple defensive security utilities.",
+lessons:[
+["Python Fundamentals",
+`<p>Python is a general-purpose programming language used in automation, data analysis and security tools.</p>
+<h3>Core concepts</h3><ul><li>Variables store values.</li><li>Strings represent text.</li><li>Numbers represent numeric values.</li><li>Booleans represent true or false.</li><li>Lists store collections of values.</li></ul>
+<pre>name = "MindBook"
+lessons = 30
+print(name, lessons)</pre>
+<p>Readable code and clear variable names make programs easier to maintain.</p>`,
+"What does a Python variable do?",["Stores a value","Connects to every Wi-Fi network","Deletes the operating system"],0,
+"Write a small Python program that stores your academy name and prints it."],
+
+["Conditions and Loops",
+`<p>Conditions allow a program to make decisions. Loops repeat instructions.</p>
+<pre>score = 80
+if score >= 50:
+    print("Pass")
+else:
+    print("Try again")
+
+for number in range(3):
+    print(number)</pre>
+<p>Use conditions to validate input and loops to process collections of data.</p>`,
+"Which Python keyword begins a conditional statement?",["if","repeat","select"],0,
+"Write a program that checks whether a number is greater than or equal to 50."],
+
+["Functions and Error Handling",
+`<p>Functions group reusable instructions.</p>
+<pre>def check_score(score):
+    return score >= 50
+
+print(check_score(75))</pre>
+<p>Error handling helps a program respond safely to unexpected input or failures.</p>
+<pre>try:
+    number = int("25")
+except ValueError:
+    print("Invalid number")</pre>
+<p>Never silently ignore important errors in security-related software.</p>`,
+"Which keyword defines a Python function?",["class","def","import"],1,
+"Create a function that accepts a number and returns whether it is positive."],
+
+["Working with Files and Hashes",
+`<p>Python can read and write files. Handle sensitive information carefully and avoid collecting data you do not need.</p>
+<pre>with open("notes.txt", "w") as file:
+    file.write("Security practice")</pre>
+<h3>Hashing</h3><p>A cryptographic hash creates a fixed-length digest from input data. SHA-256 is commonly used to check file integrity.</p>
+<pre>import hashlib
+data = b"MindBook"
+digest = hashlib.sha256(data).hexdigest()
+print(digest)</pre>
+<p>A hash is not encryption and cannot be reversed like decrypting ciphertext.</p>`,
+"What is a cryptographic hash commonly used for?",["Checking data integrity","Recovering every original password","Making files executable"],0,
+"Use Python's hashlib to calculate the SHA-256 digest of a practice text string."],
+
+["Build a Defensive Security Tool",
+`<p>Security scripting can automate safe, useful tasks.</p>
+<h3>Example project: File integrity checker</h3><p>A basic integrity checker calculates a file's SHA-256 hash. You can calculate it again later and compare the results to detect unexpected changes.</p>
+<h3>Good development practices</h3><ul><li>Use test files you own.</li><li>Validate input.</li><li>Explain what the tool does.</li><li>Protect private information.</li><li>Document limitations.</li></ul>`,
+"What does comparing file hashes help detect?",["Unexpected file changes","The user's physical location","The age of a computer"],0,
+"Build a small Python program that hashes a practice file and reports its digest."]
+]
+},
+{
+title:"Level 4 — Web Security and OWASP",
+description:"Understand websites, HTTP, authentication, common vulnerabilities and secure development.",
+lessons:[
+["How Websites Work",
+`<p>A web application usually includes a client, server and sometimes a database.</p>
+<ul><li><b>Client:</b> Browser or application making a request.</li><li><b>Server:</b> Processes requests and returns responses.</li><li><b>Database:</b> Stores and retrieves application data.</li><li><b>API:</b> Defines how software components communicate.</li></ul>
+<p>HTML structures content, CSS styles it and JavaScript adds behavior.</p>`,
+"What does a web server primarily do?",["Responds to client requests","Physically repairs a phone","Replaces the internet"],0,
+"Draw the request flow from a browser to a web server and back."],
+
+["HTTP, HTTPS and Cookies",
+`<p>HTTP is a protocol used for communication between web clients and servers. HTTPS protects that communication using TLS encryption.</p>
+<h3>Important concepts</h3><ul><li><b>GET:</b> Commonly retrieves information.</li><li><b>POST:</b> Commonly submits information.</li><li><b>Status code:</b> Describes the result of a request.</li><li><b>Cookie:</b> Stores information associated with a website session or preferences.</li></ul>
+<p>Secure cookies should use appropriate attributes such as Secure, HttpOnly and SameSite.</p>`,
+"What does HTTPS provide?",["Encrypted communication with the website","Guaranteed protection against every scam","Unlimited storage"],0,
+"Visit a website you trust and identify whether its address uses HTTPS."],
+
+["Authentication and Access Control",
+`<p>Authentication answers: Who are you? Authorization answers: What are you allowed to do?</p>
+<h3>Security principles</h3><ul><li>Use strong authentication.</li><li>Apply least privilege.</li><li>Check permissions on the server.</li><li>Protect session tokens.</li><li>Expire sessions appropriately.</li></ul>
+<p>Hiding a button in a browser is not access control. The server must enforce permissions.</p>`,
+"What is authorization?",["Checking what an authenticated user may access","Choosing a username","Encrypting a photograph"],0,
+"Design three user roles for a sample learning platform: guest, student and administrator. List what each may access."],
+
+["Common Web Application Risks",
+`<p>Web applications can contain weaknesses when they handle input, permissions or data insecurely.</p>
+<ul><li><b>Injection:</b> Untrusted input is interpreted as a command or query.</li><li><b>Cross-Site Scripting (XSS):</b> Untrusted content is executed as script in a user's browser.</li><li><b>Broken access control:</b> Users can access resources they should not.</li><li><b>Security misconfiguration:</b> Unsafe settings expose systems.</li><li><b>Cryptographic failures:</b> Sensitive data is not properly protected.</li></ul>
+<p>Use safe coding practices, validation, output encoding and server-side authorization.</p>`,
+"What can help prevent XSS?",["Output encoding and safe handling of untrusted content","Sharing administrator passwords","Disabling all updates"],0,
+"Review your own practice HTML page and identify where untrusted text should be displayed safely."],
+
+["Secure Development and OWASP",
+`<p>OWASP provides widely used resources for improving application security. Its Top 10 highlights important web application risk categories.</p>
+<h3>Secure development habits</h3><ul><li>Validate input on the server.</li><li>Use parameterized database queries.</li><li>Encode output for its context.</li><li>Keep dependencies updated.</li><li>Store secrets outside public source code.</li><li>Log security events without exposing sensitive data.</li></ul>
+<p>Security should be considered throughout the software development lifecycle.</p>`,
+"Why use parameterized database queries?",["To reduce injection risks","To make passwords public","To disable authentication"],0,
+"Write a short secure-development checklist for a website you own."]
+]
+},
+{
+title:"Level 5 — Defensive Security and Incident Response",
+description:"Learn monitoring, logs, threat detection, backups and how to respond to security incidents.",
+lessons:[
+["Security Monitoring Fundamentals",
+`<p>Security monitoring means observing systems and events to identify unusual or harmful activity.</p>
+<h3>What to monitor</h3><ul><li>Authentication events.</li><li>Unusual account activity.</li><li>Application errors.</li><li>System changes.</li><li>Network and service health.</li></ul>
+<p>Monitoring should respect privacy, follow policy and collect only necessary information.</p>`,
+"What is the main purpose of security monitoring?",["Detect unusual or harmful activity","Make every user an administrator","Remove all system logs"],0,
+"List five security events that a learning website could monitor."],
+
+["Logs and SIEM",
+`<p>Logs record events produced by applications, operating systems and services.</p>
+<p>A Security Information and Event Management (SIEM) system collects and analyzes security events from multiple sources.</p>
+<h3>Useful log fields</h3><ul><li>Timestamp.</li><li>Event type.</li><li>System or service.</li><li>Result or status.</li><li>Relevant account identifier, handled carefully.</li></ul>
+<p>Good logs support investigation, but logs must be protected against unauthorized access and tampering.</p>`,
+"What does SIEM stand for?",["Security Information and Event Management","System Internet Email Manager","Secure Internal Encryption Method"],0,
+"Create a sample security event record with a timestamp, event type and result. Use fictional information."],
+
+["Threat Detection and Risk",
+`<p>Threat detection looks for signs that something harmful may be happening.</p>
+<h3>Important terms</h3><ul><li><b>Asset:</b> Something valuable to protect.</li><li><b>Vulnerability:</b> A weakness.</li><li><b>Threat:</b> A potential cause of harm.</li><li><b>Risk:</b> The possibility and impact of harm.</li><li><b>Indicator:</b> A clue that may suggest suspicious activity.</li></ul>
+<p>An alert is not proof of an attack. Analysts investigate context before making conclusions.</p>`,
+"What is a vulnerability?",["A weakness that could be exploited","A confirmed security success","A type of computer monitor"],0,
+"Make a simple risk table for three assets in a fictional online school."],
+
+["Incident Response",
+`<p>Incident response is an organized process for handling security incidents.</p>
+<h3>Common phases</h3><ol><li><b>Preparation:</b> Establish plans, roles and backups.</li><li><b>Detection and analysis:</b> Identify and understand the incident.</li><li><b>Containment:</b> Limit further harm.</li><li><b>Eradication:</b> Remove the cause.</li><li><b>Recovery:</b> Restore services safely.</li><li><b>Lessons learned:</b> Improve defenses.</li></ol>
+<p>Follow organizational procedures and preserve evidence. Escalate serious incidents to responsible security staff.</p>`,
+"What is the purpose of containment?",["Limit further damage","Delete every backup","Publish private user data"],0,
+"Write a simple response checklist for a fictional compromised student account."],
+
+["Backups, Recovery and Business Continuity",
+`<p>Backups help restore information after accidental deletion, hardware failure or a security incident.</p>
+<h3>Good backup practices</h3><ul><li>Keep multiple copies.</li><li>Use separate storage locations.</li><li>Protect backups with encryption and access controls.</li><li>Test restoration regularly.</li><li>Keep at least one backup isolated from normal access.</li></ul>
+<p>Business continuity planning helps important services continue or recover during disruption.</p>`,
+"Why should backup restoration be tested?",["To confirm data can actually be recovered","To make backups publicly accessible","To remove all security controls"],0,
+"Design a backup plan for your own important study files."]
+]
+},
+{
+title:"Level 6 — Ethical Pentesting, Cloud and Final Projects",
+description:"Understand authorized security assessments, cloud protection and professional project delivery.",
+lessons:[
+["Ethical Penetration Testing",
+`<p>Penetration testing is an authorized assessment designed to identify security weaknesses.</p>
+<h3>Professional process</h3><ol><li>Obtain written permission.</li><li>Define scope and boundaries.</li><li>Agree on timing and safety limits.</li><li>Assess only approved systems.</li><li>Document findings responsibly.</li><li>Recommend fixes and verify them.</li></ol>
+<p>A professional tester does not access unrelated systems, disrupt services or expose private information.</p>`,
+"What must come before a penetration test?",["Written authorization and agreed scope","A random public IP address","Access to someone else's account"],0,
+"Write a sample authorization and scope checklist for a fictional test lab you own."],
+
+["Vulnerability Assessment and Reporting",
+`<p>A vulnerability assessment identifies and evaluates weaknesses in a system.</p>
+<h3>A useful report includes</h3><ul><li>Summary of the issue.</li><li>Affected system and agreed scope.</li><li>Potential impact.</li><li>Evidence collected safely.</li><li>Severity and reasoning.</li><li>Recommended remediation.</li></ul>
+<p>Use clear language. Avoid claiming that a weakness is exploitable unless the evidence supports that conclusion.</p>`,
+"What makes a security report useful?",["Clear evidence, impact and remediation advice","Only a dramatic title","Unverified claims"],0,
+"Write a short sample report about an outdated software version in a fictional test environment."],
+
+["Cloud Security Fundamentals",
+`<p>Cloud computing provides services such as virtual servers, storage, databases and applications over a network.</p>
+<h3>Cloud security principles</h3><ul><li>Use strong identity and access management.</li><li>Enable MFA for privileged accounts.</li><li>Protect stored and transmitted data.</li><li>Keep services and dependencies updated.</li><li>Monitor activity and configuration changes.</li><li>Understand the shared responsibility model.</li></ul>
+<p>Cloud providers and customers have different security responsibilities depending on the service model.</p>`,
+"What does least privilege mean in cloud security?",["Give only the access necessary for a task","Give every user administrator access","Disable all account checks"],0,
+"Design a basic cloud security checklist for a small educational website."],
+
+["Professional Security Practice",
+`<p>Security professionals need technical knowledge and strong professional habits.</p>
+<h3>Important skills</h3><ul><li>Clear communication and documentation.</li><li>Analytical thinking.</li><li>Responsible handling of evidence.</li><li>Respect for privacy and law.</li><li>Continuous learning.</li><li>Teamwork and problem solving.</li></ul>
+<h3>Build your portfolio</h3><p>Document safe labs, defensive tools, security checklists and lessons learned. Never publish private client data or confidential findings.</p>`,
+"Which is an important professional security habit?",["Responsible documentation","Testing systems without permission","Sharing confidential information"],0,
+"Plan a portfolio containing three safe cybersecurity projects and describe what each demonstrates."],
+
+["Final Project — Secure a Learning Website",
+`<p>Congratulations on reaching the final lesson. Your task is to design a security plan for a fictional learning website.</p>
+<h3>Project requirements</h3><ol><li>Identify important assets and user roles.</li><li>Design secure authentication and authorization.</li><li>Describe protection against common web risks.</li><li>Plan logging and security monitoring.</li><li>Define backup and incident response procedures.</li><li>Write a short risk assessment and remediation report.</li></ol>
+<h3>Submission standard</h3><p>Your project should be clear, practical and ethical. Use fictional data and systems you own. Explain the reasoning behind your security decisions.</p>
+<p>This project demonstrates your understanding; it does not certify you as a professional penetration tester.</p>`,
+"What is the best foundation for a responsible security project?",["Permission, clear scope and defensive objectives","Testing random public systems","Collecting private user passwords"],0,
+"Complete your security plan and save it in your portfolio. Include assets, risks, defenses, monitoring, backups and incident response."]
+]
+}
+];
+
+let progress={};
+try{
+const saved=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(saved&&typeof saved==="object"&&!Array.isArray(saved)) progress=saved;
+}catch(e){progress={};}
+
+function completed(level){
+return Array.isArray(progress[level])?progress[level]:[];
+}
+function isUnlocked(level){
+return level===0||completed(level-1).length===5;
+}
+function totalDone(){
+return curriculum.reduce((sum,_,i)=>sum+completed(i).length,0);
+}
+function save(){
+try{localStorage.setItem(KEY,JSON.stringify(progress));}
+catch(e){alert("Progress could not be saved in this browser.");}
+}
+function updateProgress(){
+const total=totalDone();
+document.getElementById("progressText").textContent=
+total+" of 30 lessons completed — "+Math.round(total/30*100)+"%";
+document.getElementById("bar").style.width=(total/30*100)+"%";
+let unlocked=curriculum.filter((_,i)=>isUnlocked(i)).length;
+document.getElementById("levelText").textContent=
+unlocked+" of 6 levels unlocked. Keep learning to unlock the next level.";
+}
+function renderLevels(){
+const root=document.getElementById("levels");
+root.innerHTML="";
+curriculum.forEach((level,i)=>{
+const done=completed(i).length;
+const unlocked=isUnlocked(i);
+const card=document.createElement("div");
+card.className="level"+(unlocked?"":" locked");
+card.innerHTML=
+'<span class="tag">'+(unlocked?"AVAILABLE":"🔒 LOCKED")+'</span>'+
+'<h3>'+level.title+'</h3>'+
+'<p>'+level.description+'</p>'+
+'<p class="small">'+done+' / 5 lessons completed</p>'+
+'<div class="progress"><div style="height:100%;width:'+(done*20)+'%;background:#FFD700"></div></div>';
+if(unlocked){
+card.onclick=()=>openLevel(i);
+}
+root.appendChild(card);
+});
+updateProgress();
+}
+let currentLevel=0;
+function openLevel(i){
+if(!isUnlocked(i))return;
+currentLevel=i;
+document.getElementById("levelList").classList.add("hidden");
+document.getElementById("lessonArea").classList.remove("hidden");
+document.getElementById("levelTitle").textContent=curriculum[i].title;
+document.getElementById("levelDescription").textContent=curriculum[i].description;
+renderLessons();
+window.scrollTo(0,0);
+}
+function showLevels(){
+document.getElementById("lessonArea").classList.add("hidden");
+document.getElementById("levelList").classList.remove("hidden");
+renderLevels();
+window.scrollTo(0,0);
+}
+function renderLessons(){
+const root=document.getElementById("lessons");
+root.innerHTML="";
+const level=curriculum[currentLevel];
+const done=completed(currentLevel);
+document.getElementById("levelProgress").textContent=
+done.length+" of 5 lessons completed";
+level.lessons.forEach((lesson,index)=>{
+const id=index+1;
+const isDone=done.includes(id);
+const card=document.createElement("article");
+card.className="lesson";
+const heading=document.createElement("h3");
+heading.textContent="Lesson "+id+": "+lesson[0];
+card.appendChild(heading);
+const content=document.createElement("div");
+content.className="lesson-content";
+content.innerHTML=lesson[1];
+card.appendChild(content);
+const quizTitle=document.createElement("h3");
+quizTitle.textContent="Knowledge Check";
+card.appendChild(quizTitle);
+const question=document.createElement("p");
+question.textContent=lesson[2];
+card.appendChild(question);
+const choices=document.createElement("div");
+choices.className="quiz";
+const feedback=document.createElement("p");
+feedback.className="feedback";
+const complete=document.createElement("button");
+complete.textContent=isDone?"✓ Completed":"Mark Lesson Complete";
+complete.disabled=true;
+let passed=isDone;
+lesson[3].forEach((choice,choiceIndex)=>{
+const btn=document.createElement("button");
+btn.type="button";
+btn.textContent=String.fromCharCode(65+choiceIndex)+". "+choice;
+btn.disabled=isDone;
+btn.onclick=()=>{
+if(choiceIndex===lesson[4]){
+feedback.textContent="Correct! You can complete this lesson.";
 feedback.style.color="#FFD700";
+passed=true;
 complete.disabled=false;
 }else{
-feedback.textContent="Incorrect. Review the lesson and try again.";
+feedback.textContent="Not quite. Review the lesson and try again.";
 feedback.style.color="#ff7777";
 }
 };
-
-window.mbComplete=function(lesson){
-if(!done.includes(lesson)){
-done.push(lesson);
-try{localStorage.setItem(key,JSON.stringify(done));}
-catch(error){console.warn("Progress could not be saved on this browser.");}
-}
-update();
-};
-
-function update(){
-const count=done.length;
-const percent=count*20;
-document.getElementById("progressText").textContent=
-count+" of 5 lessons completed — "+percent+"%";
-document.getElementById("bar").style.width=percent+"%";
-
-done.forEach(id=>{
-const button=document.getElementById("c"+id);
-button.textContent="✓ Completed";
-button.disabled=true;
+choices.appendChild(btn);
 });
-
-if(count===5){
-document.getElementById("finish").textContent=
-"🎉 Congratulations! You completed Cybersecurity Foundations Level 1.";
+card.appendChild(choices);
+card.appendChild(feedback);
+const task=document.createElement("div");
+task.innerHTML="<h3>Practical Challenge</h3><p>"+lesson[5]+"</p>";
+card.appendChild(task);
+complete.onclick=()=>{
+if(!passed)return;
+const list=completed(currentLevel);
+if(!list.includes(id)){
+list.push(id);
+progress[currentLevel]=list;
+save();
+}
+renderLessons();
+renderLevels();
+};
+card.appendChild(complete);
+root.appendChild(card);
+});
+const finished=done.length===5;
+document.getElementById("levelFinish").textContent=finished?
+"🏆 Level completed! Excellent work.": "Complete all five lessons to finish this level.";
+const next=document.getElementById("nextLevel");
+if(finished&&currentLevel<5){
+next.classList.remove("hidden");
+}else{
+next.classList.add("hidden");
+}
+if(finished&&currentLevel===5){
+document.getElementById("levelFinish").textContent=
+"🏆 Congratulations! You completed all six Cybersecurity Academy levels and 30 lessons. Keep practicing ethically!";
 }
 }
-update();
-})();
+function goNext(){
+if(currentLevel<5&&isUnlocked(currentLevel+1)){
+openLevel(currentLevel+1);
+}
+}
+renderLevels();
 </script>
 </body>
 </html>
