@@ -1,61 +1,272 @@
-<!DOCTYPE html>
-<html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Artificial Intelligence - MindBook</title>
-<link rel="stylesheet" href="../css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>AI Foundations - MindBook</title>
+<link rel="stylesheet" href="../css/style.css?v=3">
+
+<style>
+.course-wrap {
+  width: min(92%, 850px);
+  margin: 25px auto;
+}
+.progress-box, .lesson {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+}
+.progress-track {
+  height: 10px;
+  background: #333;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #FFD700;
+  transition: width .3s;
+}
+.lesson h2 { color: #FFD700; }
+.lesson p, .lesson li { line-height: 1.7; }
+.lesson button {
+  background: #FFD700;
+  color: #050505;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  margin: 6px 4px 6px 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+.lesson button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.quiz-feedback {
+  font-weight: bold;
+  margin: 12px 0;
+}
+.complete-status { color: #FFD700; }
+.back-link { color: #FFD700; }
+</style>
 </head>
 
 <body>
+<div class="course-wrap">
 
-<div class="header">
+<header class="header">
+  <div class="logo">🤖 MindBook AI Academy</div>
+  <h1 class="welcome">AI Foundations</h1>
+  <p class="subtitle">Understand Artificial Intelligence from zero.</p>
+</header>
 
-<div class="logo">
-🤖 Artificial Intelligence
+<section class="progress-box">
+  <h2>Level 1: AI Fundamentals</h2>
+  <p id="progressText">0 of 5 lessons completed — 0%</p>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</section>
+
+<section class="lesson">
+<details open>
+<summary><h2>Lesson 1: What Is Artificial Intelligence?</h2></summary>
+<p><b>Artificial Intelligence (AI)</b> is a field of computer science that develops systems capable of performing tasks that usually require human intelligence.</p>
+<p>Examples include understanding language, recognizing images, making predictions and answering questions.</p>
+<h3>Real-world examples</h3>
+<ul>
+<li>ChatGPT — answers questions and generates text.</li>
+<li>Google Maps — helps predict routes and traffic.</li>
+<li>Face recognition — identifies faces in images.</li>
+</ul>
+<p><b>Important:</b> AI does not think exactly like a human. It processes information using algorithms and learned patterns.</p>
+<h3>Knowledge Check</h3>
+<p>What is the main purpose of Artificial Intelligence?</p>
+<div id="q1">
+<button onclick="answer(1,0)">A. To make computers perform intelligent tasks</button>
+<button onclick="answer(1,1)">B. To replace electricity</button>
+<button onclick="answer(1,2)">C. To create computer hardware only</button>
+</div>
+<p class="quiz-feedback" id="f1"></p>
+<button id="c1" disabled onclick="completeLesson(1)">Mark Lesson Complete</button>
+</details>
+</section>
+
+<section class="lesson">
+<details>
+<summary><h2>Lesson 2: Types of AI</h2></summary>
+<p>AI can be classified by its capabilities.</p>
+<h3>1. Narrow AI (ANI)</h3>
+<p>Designed to perform specific tasks. Examples include voice assistants, recommendation systems and image recognition.</p>
+<h3>2. Artificial General Intelligence (AGI)</h3>
+<p>A proposed form of AI that could learn and perform a wide range of intellectual tasks at a human-like level. It has not been achieved.</p>
+<h3>3. Artificial Superintelligence (ASI)</h3>
+<p>A hypothetical AI that would exceed human intelligence across most areas. It does not currently exist.</p>
+<p>Most AI applications available today are Narrow AI.</p>
+<h3>Knowledge Check</h3>
+<p>Which type of AI is commonly used today?</p>
+<div id="q2">
+<button onclick="answer(2,0)">A. Superintelligence</button>
+<button onclick="answer(2,1)">B. Narrow AI</button>
+<button onclick="answer(2,2)">C. Human-level AGI</button>
+</div>
+<p class="quiz-feedback" id="f2"></p>
+<button id="c2" disabled onclick="completeLesson(2)">Mark Lesson Complete</button>
+</details>
+</section>
+
+<section class="lesson">
+<details>
+<summary><h2>Lesson 3: How AI Learns — Data and Training</h2></summary>
+<p>Many modern AI systems learn patterns from data through a process called <b>training</b>.</p>
+<h3>Basic process</h3>
+<ol>
+<li><b>Data:</b> Collect useful examples.</li>
+<li><b>Training:</b> The model processes examples and adjusts its internal parameters.</li>
+<li><b>Testing:</b> Evaluate the model using data it was not trained on.</li>
+<li><b>Prediction:</b> The trained model produces an output for new input.</li>
+</ol>
+<p><b>Example:</b> An image model can be trained using many labeled pictures of cats and dogs. It learns patterns that help it classify new pictures.</p>
+<p>Good-quality, relevant data matters. Biased or incorrect data can produce poor results.</p>
+<h3>Knowledge Check</h3>
+<p>What does training mean in machine learning?</p>
+<div id="q3">
+<button onclick="answer(3,0)">A. Turning off a computer</button>
+<button onclick="answer(3,1)">B. Deleting all data</button>
+<button onclick="answer(3,2)">C. Learning patterns from examples</button>
+</div>
+<p class="quiz-feedback" id="f3"></p>
+<button id="c3" disabled onclick="completeLesson(3)">Mark Lesson Complete</button>
+</details>
+</section>
+
+<section class="lesson">
+<details>
+<summary><h2>Lesson 4: Machine Learning vs Deep Learning</h2></summary>
+<p><b>Machine Learning (ML)</b> is a branch of AI that enables systems to learn patterns from data rather than relying only on explicitly programmed rules.</p>
+<p><b>Deep Learning (DL)</b> is a branch of machine learning that uses multi-layered neural networks to learn complex patterns.</p>
+<h3>Examples</h3>
+<ul>
+<li>Machine Learning: predicting house prices from property data.</li>
+<li>Deep Learning: recognizing objects in photographs.</li>
+</ul>
+<p><b>Remember:</b> Deep Learning is part of Machine Learning, and Machine Learning is part of AI.</p>
+<h3>Knowledge Check</h3>
+<p>Which statement is correct?</p>
+<div id="q4">
+<button onclick="answer(4,0)">A. AI and Deep Learning are exactly the same</button>
+<button onclick="answer(4,1)">B. Deep Learning is a branch of Machine Learning</button>
+<button onclick="answer(4,2)">C. Machine Learning is unrelated to AI</button>
+</div>
+<p class="quiz-feedback" id="f4"></p>
+<button id="c4" disabled onclick="completeLesson(4)">Mark Lesson Complete</button>
+</details>
+</section>
+
+<section class="lesson">
+<details>
+<summary><h2>Lesson 5: AI in Everyday Life</h2></summary>
+<p>AI is already used in many industries and everyday activities.</p>
+<h3>Examples</h3>
+<ul>
+<li><b>Education:</b> Personalized learning and tutoring.</li>
+<li><b>Healthcare:</b> Helping professionals analyze medical images.</li>
+<li><b>Finance:</b> Detecting unusual transactions.</li>
+<li><b>Agriculture:</b> Monitoring crops and predicting certain conditions.</li>
+<li><b>Business:</b> Customer support and data analysis.</li>
+</ul>
+<h3>Responsible AI</h3>
+<p>AI can make mistakes. Always check important information, protect personal data and consider fairness and privacy when using AI.</p>
+<h3>Your Challenge</h3>
+<p>Think of one problem in your community that AI could help solve. Write down the problem, the data needed and how an AI system might help.</p>
+<h3>Knowledge Check</h3>
+<p>What is a responsible way to use AI?</p>
+<div id="q5">
+<button onclick="answer(5,0)">A. Trust every AI answer without checking</button>
+<button onclick="answer(5,1)">B. Share private information with every AI tool</button>
+<button onclick="answer(5,2)">C. Check important outputs and protect privacy</button>
+</div>
+<p class="quiz-feedback" id="f5"></p>
+<button id="c5" disabled onclick="completeLesson(5)">Mark Lesson Complete</button>
+</details>
+</section>
+
+<section class="progress-box">
+<h2>🏆 Level 1 Achievement</h2>
+<p id="finishMessage">Complete all five lessons to finish AI Foundations Level 1.</p>
+<a class="back-link" href="../index.html">← Back to MindBook Home</a>
+</section>
+
 </div>
 
-<h2 class="welcome">
-Chapter 1: Understanding AI 🚀
-</h2>
+<script>
+const correctAnswers = {
+  1: 0,
+  2: 1,
+  3: 2,
+  4: 1,
+  5: 2
+};
 
-<p class="subtitle">
-Learn how machines think, learn, and solve problems.
-</p>
+const completed = JSON.parse(
+  localStorage.getItem("mindbook_ai_level1") || "[]"
+);
 
-</div>
+function answer(lesson, choice) {
+  const feedback = document.getElementById("f" + lesson);
+  const completeButton = document.getElementById("c" + lesson);
 
+  if (choice === correctAnswers[lesson]) {
+    feedback.textContent = "Correct! Excellent work.";
+    feedback.style.color = "#FFD700";
+    completeButton.disabled = false;
+  } else {
+    feedback.textContent = "Not quite. Review the lesson and try again.";
+    feedback.style.color = "#ff7777";
+  }
+}
 
-<div class="card">
+function completeLesson(lesson) {
+  if (!completed.includes(lesson)) {
+    completed.push(lesson);
+    localStorage.setItem(
+      "mindbook_ai_level1",
+      JSON.stringify(completed)
+    );
+  }
+  updateProgress();
+}
 
-<h2>📖 Lesson 1: What is AI?</h2>
+function updateProgress() {
+  const count = completed.length;
+  const percent = count * 20;
 
-<p>
-Artificial Intelligence is the technology that allows computers
-to perform tasks that normally require human intelligence.
-</p>
+  document.getElementById("progressText").textContent =
+    count + " of 5 lessons completed — " + percent + "%";
 
-<button>
-Start Lesson
-</button>
+  document.getElementById("progressFill").style.width =
+    percent + "%";
 
-</div>
+  completed.forEach(id => {
+    document.getElementById("c" + id).textContent = "✓ Completed";
+    document.getElementById("c" + id).disabled = true;
+  });
 
+  if (count === 5) {
+    document.getElementById("finishMessage").textContent =
+      "🎉 Congratulations! You completed AI Foundations Level 1.";
+  }
+}
 
-<div class="card">
-
-<h2>🧠 Practice Challenge</h2>
-
-<p>
-Explore how AI is changing the world and imagine future solutions.
-</p>
-
-<button>
-Practice
-</button>
-
-</div>
-
+updateProgress();
+</script>
 
 </body>
 </html>
