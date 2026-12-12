@@ -1,104 +1,112 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-
-<title>MindBook</title>
-
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>MindBook — Your Learning Home</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
-
 <body>
 
-<div class="header">
+  <header class="header">
+    <img src="images/mindbook_logo.png"
+         alt="MindBook Logo"
+         class="logo-image">
 
-<img src="images/mindbook_logo.png"
-     alt="MindBook Logo"
-     class="logo-image">
+    <div class="logo">MindBook</div>
 
-<div class="logo">
-MindBook
-</div>
+    <h2 class="welcome">Welcome, Mind Builder 🚀</h2>
+    <p class="subtitle">Build Your Mind. Build Your Future.</p>
 
-<h2 class="welcome">
-Welcome, Mind Builder 🚀
-</h2>
+    <div class="quote">
+      "Knowledge is the foundation of freedom."
+    </div>
+  </header>
 
-<p class="subtitle">
-Build Your Mind. Build Your Future.
-</p>
+  <main>
+    <input
+      class="search"
+      id="courseSearch"
+      type="search"
+      placeholder="Search knowledge..."
+      aria-label="Search learning categories"
+    >
 
-<div class="quote">
-"Knowledge is the foundation of freedom."
-</div>
+    <div class="container" id="courseContainer">
 
-</div>
+      <div class="card" data-search="programming coding technology">
+        <h2>💻 Programming</h2>
+        <p>Learn coding and build technology.</p>
+        <a href="courses/programming.html">
+          <button type="button">Explore</button>
+        </a>
+      </div>
 
-<input class="search" placeholder="Search knowledge...">
+      <div class="card" data-search="artificial intelligence ai future">
+        <h2>🤖 Artificial Intelligence</h2>
+        <p>Understand AI and the future.</p>
+        <a href="courses/ai.html">
+          <button type="button">Explore</button>
+        </a>
+      </div>
 
+      <div class="card" data-search="cyber security cybersecurity ethical hacking">
+        <h2>🔐 Cyber Security</h2>
+        <p>Learn ethical hacking and protect systems.</p>
+        <a href="courses/cybersecurity.html">
+          <button type="button">Explore</button>
+        </a>
+      </div>
 
-<div class="container">
+      <p id="noResults" hidden>No matching learning category found.</p>
+    </div>
+  </main>
 
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html">
+      <span>🏠</span>
+      <p>Home</p>
+    </a>
 
-<div class="card">
-<a href="courses/programming.html">
-<h2>💻 Programming</h2>
-<p>Learn coding and build technology.</p>
+    <a href="books.html">
+      <span>📚</span>
+      <p>Books</p>
+    </a>
 
-<a href="courses/programming.html">
-    <button>Explore</button>
-</a>
-</div>
+    <a href="goals.html">
+      <span>🎯</span>
+      <p>Goals</p>
+    </a>
 
-<div class="card">
-<h2>🤖 Artificial Intelligence</h2>
-<p>Understand AI and the future.</p>
+    <a href="profile.html">
+      <span>👤</span>
+      <p>Profile</p>
+    </a>
+  </nav>
 
-<a href="courses/ai.html">
-<button>Explore</button>
-</a>
+  <script>
+    const searchInput = document.getElementById("courseSearch");
+    const cards = document.querySelectorAll(".card");
+    const noResults = document.getElementById("noResults");
 
-</div>
+    searchInput.addEventListener("input", function () {
+      const query = this.value.trim().toLowerCase();
+      let visibleCount = 0;
 
-<div class="card">
-<h2>🔐 Cyber Security</h2>
-<p>Learn ethical hacking and protect systems.</p>
+      cards.forEach(function (card) {
+        const keywords = card.dataset.search.toLowerCase();
+        const matches = keywords.includes(query);
 
-<a href="courses/cybersecurity.html">
-<button>Explore</button>
-</a>
+        card.hidden = !matches;
 
-</div>
+        if (matches) visibleCount++;
+      });
 
-</div>
-
-
-
-<div class="nav">
-
-<div>
-<span>🏠</span>
-<p>Home</p>
-</div>
-
-<div onclick="location.href='books.html'">
-<span>📚</span>
-<p>Books</p>
-</div>
-
-<div onclick="location.href='goals.html'">
-<span>🎯</span>
-<p>Goals</p>
-</div>
-
-<div onclick="location.href='profile.html'">
-<span>👤</span>
-<p>Profile</p>
-</div>
-
-</div>
-
+      noResults.hidden = visibleCount !== 0;
+    });
+  </script>
 
 </body>
 </html>
