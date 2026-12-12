@@ -1,107 +1,242 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<title>MindBook Books</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>MindBook Library</title>
 <style>
-body {
-    background:#000;
-    color:white;
-    font-family:Arial;
-    text-align:center;
-    padding:30px;
-}
-
-h1 {
-    color:#FFD700;
-    font-size:40px;
-}
-
-.card {
-    background:#111;
-    border:1px solid #FFD700;
-    border-radius:20px;
-    padding:20px;
-    margin:20px;
-}
-
-.nav {
-    position: fixed;
-    bottom: 20px;
-    left: 5%;
-    width: 90%;
-    height: 85px;
-    background:#111;
-    border:1px solid #FFD700;
-    border-radius:25px;
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-}
-
-.nav div {
-    flex:1;
-    text-align:center;
-    color:#FFD700;
-    font-weight:bold;
-}
-
-.nav span {
-    font-size:32px;
-}
-
-.nav p {
-    margin:3px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;line-height:1.6;padding-bottom:100px}
+header{padding:30px 18px 15px;text-align:center}
+.logo{color:#FFD700;font-weight:bold;font-size:20px}
+h1,h2,h3{color:#FFD700}
+h1{font-size:30px;margin:12px 0}
+header p,.muted{color:#aaa}
+.container{width:min(94%,950px);margin:auto}
+.panel,.book{background:#111;border:1px solid #333;border-radius:15px;padding:17px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#171717;border-radius:10px;padding:12px;text-align:center}
+.stat strong{display:block;color:#FFD700;font-size:23px}
+input,select{width:100%;background:#181818;color:white;border:1px solid #555;border-radius:9px;padding:13px;font-size:15px;margin:6px 0}
+input:focus,select:focus{outline:1px solid #FFD700;border-color:#FFD700}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.book{margin:0;display:flex;flex-direction:column;gap:8px}
+.cover{height:115px;border-radius:10px;background:linear-gradient(135deg,#29220a,#111);display:flex;align-items:center;justify-content:center;font-size:43px}
+.book h3{margin:3px 0;font-size:19px}
+.author{color:#aaa;font-size:13px}
+.category{color:#FFD700;font-size:12px;font-weight:bold}
+.description{font-size:14px;color:#ddd}
+button{background:#FFD700;color:#050505;border:0;border-radius:8px;padding:11px 13px;font-weight:bold;cursor:pointer}
+button.secondary{background:#242424;color:#FFD700;border:1px solid #555}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.actions button{flex:1}
+.status{font-size:12px;color:#FFD700}
+#empty{text-align:center;padding:30px;color:#aaa}
+.nav{position:fixed;bottom:10px;left:4%;width:92%;height:70px;background:#111;border:1px solid #665500;border-radius:18px;display:flex;justify-content:space-around;align-items:center;z-index:5}
+.nav a{flex:1;text-align:center;text-decoration:none;color:#FFD700;font-size:12px;font-weight:bold}
+.nav span{display:block;font-size:22px}
+.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.show{display:flex}
+.modal-content{background:#151515;border:1px solid #FFD700;border-radius:15px;padding:22px;width:min(100%,500px);max-height:85vh;overflow:auto}
+.modal-content button{margin-top:10px}
+@media(max-width:480px){.filters{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:8px}.stat strong{font-size:20px}}
 </style>
-
 </head>
-
 <body>
+<header>
+<div class="logo">📚 MINDBOOK LIBRARY</div>
+<h1>Read. Learn. Grow.</h1>
+<p>Your personal library for knowledge and personal development.</p>
+</header>
 
-<h1>📚 Books</h1>
+<main class="container">
+<section class="panel">
+<h2>My Reading Dashboard</h2>
+<div class="stats">
+<div class="stat"><strong id="totalCount">0</strong><span class="muted">In Library</span></div>
+<div class="stat"><strong id="readingCount">0</strong><span class="muted">Reading</span></div>
+<div class="stat"><strong id="completedCount">0</strong><span class="muted">Completed</span></div>
+</div>
+</section>
 
-<div class="card">
-<h2>Atomic Habits</h2>
-<p>Build better habits and improve your life.</p>
+<section class="panel">
+<h2>Find Your Next Book</h2>
+<input id="search" type="search" placeholder="Search books, authors or topics...">
+<div class="filters">
+<select id="category">
+<option value="All">All Categories</option>
+<option>Self Development</option>
+<option>Business & Finance</option>
+<option>Psychology</option>
+<option>Programming</option>
+<option>AI & Technology</option>
+<option>Productivity</option>
+</select>
+<select id="statusFilter">
+<option value="All">All Reading Status</option>
+<option value="Want to Read">Want to Read</option>
+<option value="Reading">Reading</option>
+<option value="Completed">Completed</option>
+</select>
+</div>
+</section>
+
+<section>
+<h2>Explore Books</h2>
+<div class="grid" id="bookGrid"></div>
+<div id="empty" class="hidden">No books found. Try another search.</div>
+</section>
+
+<section class="panel">
+<h2>About MindBook Library</h2>
+<p>MindBook helps learners discover useful books, organize their reading and build a lifelong learning habit.</p>
+<p class="muted">Book descriptions and takeaways are educational summaries, not substitutes for the original books.</p>
+</section>
+</main>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h2 id="modalTitle"></h2>
+<p class="muted" id="modalAuthor"></p>
+<p id="modalDescription"></p>
+<h3>Key Learning</h3>
+<p id="modalTakeaway"></p>
+<p class="muted">Use the original book or an authorized edition to read the complete work.</p>
+<button onclick="closeDetails()">Close</button>
+</div>
 </div>
 
-<div class="card">
-<h2>Psychology of Money</h2>
-<p>Understand money and human behavior.</p>
-</div>
+<nav class="nav">
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="books.html"><span>📚</span>Books</a>
+<a href="goals.html"><span>🎯</span>Goals</a>
+<a href="profile.html"><span>👤</span>Profile</a>
+</nav>
 
-<div class="card">
-<h2>Rich Dad Poor Dad</h2>
-<p>Learn financial mindset.</p>
-</div>
+<script>
+const STORAGE="mindbook_library_v1";
 
-<div class="nav">
+const books=[
+{id:1,title:"Atomic Habits",author:"James Clear",category:"Self Development",icon:"🌱",description:"Learn how small daily improvements and better systems can create lasting behavior change.",takeaway:"Build habits through small actions, clear cues, attractive routines and consistent repetition."},
+{id:2,title:"The Psychology of Money",author:"Morgan Housel",category:"Business & Finance",icon:"💰",description:"Explore how behavior, emotions and personal experiences influence financial decisions.",takeaway:"Financial success depends not only on knowledge but also on patience, behavior and risk management."},
+{id:3,title:"Rich Dad Poor Dad",author:"Robert T. Kiyosaki",category:"Business & Finance",icon:"📈",description:"An introduction to financial education, assets, liabilities and different ways of thinking about money.",takeaway:"Understand cash flow, financial literacy and the difference between assets and liabilities. Evaluate the author's claims critically."},
+{id:4,title:"Deep Work",author:"Cal Newport",category:"Productivity",icon:"🎯",description:"Understand focused work and how to protect your attention in a distracted world.",takeaway:"Schedule focused sessions, reduce distractions and practice concentration."},
+{id:5,title:"Mindset",author:"Carol S. Dweck",category:"Psychology",icon:"🧠",description:"Explore how beliefs about ability influence learning, effort and personal development.",takeaway:"Treat challenges as opportunities to learn and improve."},
+{id:6,title:"The 7 Habits of Highly Effective People",author:"Stephen R. Covey",category:"Self Development",icon:"⭐",description:"A framework for personal responsibility, priorities, relationships and effectiveness.",takeaway:"Be proactive, set priorities and seek mutual benefit in relationships."},
+{id:7,title:"The Lean Startup",author:"Eric Ries",category:"Business & Finance",icon:"🚀",description:"Learn how entrepreneurs test ideas, measure results and improve products.",takeaway:"Build a small experiment, measure real feedback and learn before investing heavily."},
+{id:8,title:"Clean Code",author:"Robert C. Martin",category:"Programming",icon:"💻",description:"Explore principles for writing readable, maintainable and well-organized software.",takeaway:"Write code that is clear, focused, testable and easy for other developers to understand."},
+{id:9,title:"The Pragmatic Programmer",author:"David Thomas and Andrew Hunt",category:"Programming",icon:"🛠️",description:"Practical ideas for becoming a thoughtful and adaptable software developer.",takeaway:"Take responsibility, automate repetitive work and keep improving your technical skills."},
+{id:10,title:"Artificial Intelligence: A Guide for Thinking Humans",author:"Melanie Mitchell",category:"AI & Technology",icon:"🤖",description:"An accessible exploration of AI, its capabilities, limitations and open questions.",takeaway:"Understand what AI systems can do and why their limitations matter."},
+{id:11,title:"The Almanack of Naval Ravikant",author:"Eric Jorgenson",category:"Business & Finance",icon:"🧭",description:"Collected ideas on wealth creation, judgment, learning and personal happiness.",takeaway:"Develop valuable skills, improve judgment and think long term."},
+{id:12,title:"Essentialism",author:"Greg McKeown",category:"Productivity",icon:"📌",description:"Learn to focus on what matters most and reduce unnecessary commitments.",takeaway:"Choose fewer important priorities and give them your best effort."}
+];
 
-<div onclick="location.href='index.html'">
-<span>🏠</span>
-<p>Home</p>
-</div>
+let reading={};
+try{
+const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");
+if(saved&&typeof saved==="object"&&!Array.isArray(saved))reading=saved;
+}catch(e){reading={};}
 
-<div onclick="location.href='books.html'">
-<span>📚</span>
-<p>Books</p>
-</div>
-
-<div onclick="location.href='goals.html'">
-<span>🎯</span>
-<p>Goals</p>
-</div>
-
-<div onclick="location.href='profile.html'">
-<span>👤</span>
-<p>Profile</p>
-</div>
-
-</div>
-
+function getStatus(id){
+return ["Want to Read","Reading","Completed"].includes(reading[id])?reading[id]:"Want to Read";
+}
+function save(){
+try{localStorage.setItem(STORAGE,JSON.stringify(reading));}
+catch(e){alert("Could not save reading progress in this browser.");}
+}
+function updateStats(){
+document.getElementById("totalCount").textContent=
+books.filter(b=>reading[b.id]).length;
+document.getElementById("readingCount").textContent=
+books.filter(b=>getStatus(b.id)==="Reading").length;
+document.getElementById("completedCount").textContent=
+books.filter(b=>getStatus(b.id)==="Completed").length;
+}
+function render(){
+const query=document.getElementById("search").value.toLowerCase().trim();
+const category=document.getElementById("category").value;
+const status=document.getElementById("statusFilter").value;
+const grid=document.getElementById("bookGrid");
+grid.innerHTML="";
+const filtered=books.filter(book=>{
+const matchesText=(book.title+" "+book.author+" "+book.category+" "+book.description).toLowerCase().includes(query);
+return matchesText&&(category==="All"||book.category===category)&&(status==="All"||getStatus(book.id)===status);
+});
+filtered.forEach(book=>{
+const card=document.createElement("article");
+card.className="book";
+const cover=document.createElement("div");
+cover.className="cover";
+cover.textContent=book.icon;
+card.appendChild(cover);
+const cat=document.createElement("div");
+cat.className="category";
+cat.textContent=book.category.toUpperCase();
+card.appendChild(cat);
+const title=document.createElement("h3");
+title.textContent=book.title;
+card.appendChild(title);
+const author=document.createElement("div");
+author.className="author";
+author.textContent="By "+book.author;
+card.appendChild(author);
+const desc=document.createElement("p");
+desc.className="description";
+desc.textContent=book.description;
+card.appendChild(desc);
+const statusText=document.createElement("div");
+statusText.className="status";
+statusText.textContent="Status: "+getStatus(book.id);
+card.appendChild(statusText);
+const actions=document.createElement("div");
+actions.className="actions";
+const details=document.createElement("button");
+details.textContent="Details";
+details.onclick=()=>showDetails(book.id);
+actions.appendChild(details);
+const select=document.createElement("select");
+select.setAttribute("aria-label","Reading status for "+book.title);
+["Want to Read","Reading","Completed"].forEach(s=>{
+const option=document.createElement("option");
+option.value=s;
+option.textContent=s;
+select.appendChild(option);
+});
+select.value=getStatus(book.id);
+select.onchange=()=>{
+reading[book.id]=select.value;
+save();
+render();
+};
+actions.appendChild(select);
+card.appendChild(actions);
+grid.appendChild(card);
+});
+document.getElementById("empty").style.display=filtered.length?"none":"block";
+updateStats();
+}
+function showDetails(id){
+const book=books.find(b=>b.id===id);
+if(!book)return;
+document.getElementById("modalTitle").textContent=book.title;
+document.getElementById("modalAuthor").textContent="By "+book.author+" · "+book.category;
+document.getElementById("modalDescription").textContent=book.description;
+document.getElementById("modalTakeaway").textContent=book.takeaway;
+document.getElementById("modal").classList.add("show");
+}
+function closeDetails(){
+document.getElementById("modal").classList.remove("show");
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("category").addEventListener("change",render);
+document.getElementById("statusFilter").addEventListener("change",render);
+document.getElementById("modal").addEventListener("click",e=>{
+if(e.target.id==="modal")closeDetails();
+});
+render();
+</script>
 </body>
 </html>
